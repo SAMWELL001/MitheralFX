@@ -1,0 +1,1525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trading Level - MitheralFX</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0b1e;
+      --bg-secondary: #151933;
+      --bg-card: #1a1f3a;
+      --bg-hover: #252b4a;
+      --text-primary: #ffffff;
+      --text-secondary: #a0a9c9;
+      --text-muted: #6b7280;
+      --primary: #ffcc00;
+      --primary-dark: #e6b800;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --info: #3b82f6;
+      --border: #2a3050;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.25);
+      --gradient-primary: linear-gradient(135deg, #ffcc00 0%, #ff9500 100%);
+      --gradient-bg: linear-gradient(135deg, #0a0b1e 0%, #151933 100%);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--gradient-bg);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .back-btn:hover {
+      background: var(--bg-hover);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* Page Title */
+    .page-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .page-title h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-title p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient-primary);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(255, 204, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Current Level Card */
+    .current-level {
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 0 30px rgba(255, 204, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .current-level::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: var(--gradient-primary);
+    }
+
+    .level-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+
+    .level-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .level-badge {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--bg-primary);
+      font-weight: 800;
+    }
+
+    .level-details h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .level-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .level-reward {
+      background: rgba(255, 204, 0, 0.1);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 204, 0, 0.3);
+      text-align: center;
+    }
+
+    .reward-label {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .reward-value {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* Progress Bar */
+    .progress-section {
+      margin: 2rem 0;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .progress-text {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .progress-percent {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .progress-container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      height: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--gradient-primary);
+      border-radius: 12px;
+      transition: width 1s ease-in-out;
+      position: relative;
+    }
+
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Level Grid */
+    .levels-section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      color: var(--text-primary);
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .level-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .level-card.current {
+      border-color: var(--primary);
+      background: rgba(255, 204, 0, 0.05);
+      box-shadow: 0 0 20px rgba(255, 204, 0, 0.1);
+    }
+
+    .level-card.completed {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    .level-card.locked {
+      opacity: 0.6;
+    }
+
+    .level-card:hover:not(.locked) {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .level-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .level-number {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .level-card.completed .level-number {
+      background: var(--success);
+    }
+
+    .level-card.locked .level-number {
+      background: var(--text-muted);
+    }
+
+    .level-status {
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-current {
+      background: rgba(255, 204, 0, 0.2);
+      color: var(--primary);
+    }
+
+    .status-completed {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--success);
+    }
+
+    .status-locked {
+      background: rgba(107, 114, 128, 0.2);
+      color: var(--text-muted);
+    }
+
+    .level-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .level-requirement {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .level-benefits {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .benefit-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .benefit-icon {
+      color: var(--primary);
+      font-size: 0.8rem;
+    }
+
+    /* Achievement Section */
+    .achievements-section {
+      margin-bottom: 3rem;
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .achievement {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .achievement.unlocked {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.05);
+    }
+
+    .achievement:hover {
+      transform: translateY(-3px);
+    }
+
+    .achievement-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+
+    .achievement.unlocked .achievement-icon {
+      color: var(--success);
+    }
+
+    .achievement-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .achievement-desc {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0.75rem;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .page-title h1 {
+        font-size: 2rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .stat-card {
+        padding: 1.5rem;
+      }
+
+      .current-level {
+        padding: 1.5rem;
+      }
+
+      .level-header {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+      }
+
+      .level-info {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .level-badge {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+      }
+
+      .level-details h2 {
+        font-size: 1.5rem;
+      }
+
+      .levels-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .level-card {
+        padding: 1.5rem;
+      }
+
+      .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .achievement {
+        padding: 1rem;
+      }
+
+      .achievement-icon {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-title h1 {
+        font-size: 1.75rem;
+      }
+
+      .stat-value {
+        font-size: 2rem;
+      }
+
+      .level-card-header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .achievements-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Loading animation */
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem;
+    }
+
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+      max-width: 350px;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast.success {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a href="trading-dashboard.html" class="logo">
+        <i class="fas fa-chart-line"></i>
+        <span>MitheralFX</span>
+      </a>
+      <a href="trading-dashboard.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        Back to Dashboard
+      </a>
+    </header>
+
+    <div class="page-title">
+      <h1><i class="fas fa-trophy"></i> Trading Levels</h1>
+      <p>Advance through the ranks based on your profitable live trading performance</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+        </div>
+        <div class="stat-value" id="totalTrades">0</div>
+        <div class="stat-label">Total Live Trades</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon">
+            <i class="fas fa-trophy"></i>
+          </div>
+        </div>
+        <div class="stat-value" id="profitableTrades">0</div>
+        <div class="stat-label">Profitable Live Trades</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon">
+            <i class="fas fa-percentage"></i>
+          </div>
+        </div>
+        <div class="stat-value" id="winRate">0%</div>
+        <div class="stat-label">Win Rate</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon">
+            <i class="fas fa-dollar-sign"></i>
+          </div>
+        </div>
+        <div class="stat-value" id="totalProfit">$0</div>
+        <div class="stat-label">Total Live Profit</div>
+      </div>
+    </div>
+
+    <div class="current-level">
+      <div class="level-header">
+        <div class="level-info">
+          <div class="level-badge" id="currentLevelBadge">1</div>
+          <div class="level-details">
+            <h2 id="currentLevelName">Beginner</h2>
+            <div class="level-subtitle" id="currentLevelSubtitle">Start your trading journey</div>
+          </div>
+        </div>
+        <div class="level-reward">
+          <div class="reward-label">Current Reward</div>
+          <div class="reward-value" id="currentReward">Welcome Bonus: $10</div>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-info">
+          <span class="progress-text" id="progressText">0 / 1 profitable trades</span>
+          <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-container">
+          <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="levels-section">
+      <h2 class="section-title">
+        <i class="fas fa-layer-group"></i>
+        All Trading Levels
+      </h2>
+      <div class="levels-grid" id="levelsGrid">
+        <!-- Levels will be populated here -->
+      </div>
+    </div>
+
+    <div class="achievements-section">
+      <h2 class="section-title">
+        <i class="fas fa-medal"></i>
+        Achievements
+      </h2>
+      <div class="achievements-grid" id="achievementsGrid">
+        <!-- Achievements will be populated here -->
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="public/js/api.js"></script>
+  <script>
+    // Trading levels configuration (based on live profitable trades only)
+    const TRADING_LEVELS = [
+      {
+        id: 1,
+        name: "Beginner",
+        subtitle: "Start your trading journey",
+        minProfitableTrades: 0,
+        maxProfitableTrades: 0,
+        reward: "Welcome Bonus: $10",
+        benefits: [
+          "Access to basic market analysis",
+          "Educational resources",
+          "Demo account access",
+          "Email support"
+        ]
+      },
+      {
+        id: 2,
+        name: "First Victory",
+        subtitle: "First successful live trade",
+        minProfitableTrades: 1,
+        maxProfitableTrades: 9,
+        reward: "First Win Bonus: $25",
+        benefits: [
+          "First Victory Achievement Unlocked",
+          "Advanced market indicators",
+          "Live webinar access",
+          "Priority email support"
+        ]
+      },
+      {
+        id: 3,
+        name: "Apprentice Trader",
+        subtitle: "Hot streak performance",
+        minProfitableTrades: 10,
+        maxProfitableTrades: 49,
+        reward: "Hot Streak Bonus: $50",
+        benefits: [
+          "Hot Streak Achievement",
+          "25% fee reduction",
+          "Advanced trading tools",
+          "Weekly market analysis"
+        ]
+      },
+      {
+        id: 4,
+        name: "Skilled Trader",
+        subtitle: "Proven profitability",
+        minProfitableTrades: 50,
+        maxProfitableTrades: 99,
+        reward: "Personal Trading Advisor",
+        benefits: [
+          "Personal trading advisor",
+          "35% fee reduction",
+          "Exclusive market research",
+          "Phone support access"
+        ]
+      },
+      {
+        id: 5,
+        name: "Expert Trader",
+        subtitle: "Advanced strategies",
+        minProfitableTrades: 100,
+        maxProfitableTrades: 249,
+        reward: "VIP Trading Tools",
+        benefits: [
+          "VIP trading tools access",
+          "50% fee reduction",
+          "Direct market maker access",
+          "24/7 priority support"
+        ]
+      },
+      {
+        id: 6,
+        name: "Master Trader",
+        subtitle: "Elite performance",
+        minProfitableTrades: 250,
+        maxProfitableTrades: Infinity,
+        reward: "Zero Fees + Profit Share",
+        benefits: [
+          "Zero trading fees",
+          "Profit sharing program",
+          "Institutional tools access",
+          "Dedicated account manager"
+        ]
+      }
+    ];
+
+    // Achievements configuration
+    const ACHIEVEMENTS = [
+      { id: 1, icon: "fa-star", title: "First Victory", desc: "First profitable live trade", requirement: 1 },
+      { id: 2, icon: "fa-fire", title: "Hot Streak", desc: "10 profitable live trades", requirement: 10 },
+      { id: 3, icon: "fa-chart-line", title: "Consistent", desc: "25 profitable live trades", requirement: 25 },
+      { id: 4, icon: "fa-trophy", title: "Champion", desc: "50 profitable live trades", requirement: 50 },
+      { id: 5, icon: "fa-crown", title: "Elite", desc: "100 profitable live trades", requirement: 100 },
+      { id: 6, icon: "fa-gem", title: "Master", desc: "250 profitable live trades", requirement: 250 },
+      { id: 7, icon: "fa-rocket", title: "Legend", desc: "500 profitable live trades", requirement: 500 },
+      { id: 8, icon: "fa-diamond", title: "Immortal", desc: "1000 profitable live trades", requirement: 1000 }
+    ];
+
+    let userStats = {
+      totalTrades: 0,
+      profitableTrades: 0,
+      totalProfit: 0,
+      winRate: 0,
+      currentLevel: 1,
+      unlockedAchievements: []
+    };
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+      loadUserStats();
+      renderLevels();
+      renderAchievements();
+    });
+
+    // Get current user from localStorage
+    function getCurrentUser() {
+      try {
+        return JSON.parse(localStorage.getItem('userData'));
+      } catch (error) {
+        console.error('Error getting current user:', error);
+        return null;
+      }
+    }
+
+    // Get all possible trade storage keys for current user
+    function getAllUserTradeKeys() {
+      const currentUser = getCurrentUser();
+      if (!currentUser) {
+        return ['mitheral_trades', 'mitheralFX_persistent_data', 'mitheralFX_trades'];
+      }
+
+      return [
+        `mitheralFX_data_${currentUser.id}`,
+        `mitheral_trades_${currentUser.id}`,
+        `mitheralFX_trades_${currentUser.id}`,
+        'mitheralFX_trades',
+        'mitheral_trades',
+        'mitheralFX_persistent_data'
+      ];
+    }
+
+    // Helper function to load trades from various storage locations
+    async function loadTradesFromStorage() {
+      const currentUser = getCurrentUser();
+      let allTrades = [];
+
+      try {
+        const tradeKeys = getAllUserTradeKeys();
+        console.log('Loading trades for level calculation:', tradeKeys);
+
+        for (const key of tradeKeys) {
+          try {
+            const storedData = localStorage.getItem(key);
+            if (storedData) {
+              console.log(`Found data in ${key}`);
+              
+              if (key.includes('_data_')) {
+                // This is persistent data format
+                const persistentData = JSON.parse(storedData);
+                const keyTrades = persistentData.allTrades || persistentData.trades || [];
+                console.log(`${key} contains ${keyTrades.length} trades`);
+                if (keyTrades.length > allTrades.length) {
+                  allTrades = keyTrades;
+                }
+              } else {
+                // This is direct trades array
+                const keyTrades = JSON.parse(storedData);
+                if (Array.isArray(keyTrades)) {
+                  console.log(`${key} contains ${keyTrades.length} trades`);
+                  if (keyTrades.length > allTrades.length) {
+                    allTrades = keyTrades;
+                  }
+                } else if (keyTrades.allTrades && Array.isArray(keyTrades.allTrades)) {
+                  console.log(`${key} contains ${keyTrades.allTrades.length} trades in allTrades`);
+                  if (keyTrades.allTrades.length > allTrades.length) {
+                    allTrades = keyTrades.allTrades;
+                  }
+                }
+              }
+            }
+          } catch (parseError) {
+            console.error(`Error parsing storage key ${key}:`, parseError);
+          }
+        }
+
+        console.log(`Total trades loaded for level calculation: ${allTrades.length}`);
+        return allTrades;
+      } catch (error) {
+        console.error('Error loading trades from storage:', error);
+        return [];
+      }
+    }
+
+    // Load user statistics and achievement data
+    async function loadUserStats() {
+      try {
+        const currentUser = getCurrentUser();
+        if (!currentUser) {
+          console.log('No user logged in');
+          showToast('Please log in to view achievements', 'error');
+          return;
+        }
+
+        let backendData = null;
+        
+        // Try to fetch from backend first
+        try {
+          if (window.API && window.API.token) {
+            const response = await fetch('/api/user/achievements', {
+              headers: {
+                'Authorization': `Bearer ${window.API.token}`
+              }
+            });
+            
+            if (response.ok) {
+              backendData = await response.json();
+              console.log('Backend achievement data:', backendData);
+            }
+          }
+        } catch (error) {
+          console.log('Backend API not available, calculating from trades');
+        }
+
+        // Load trades from storage for live account only
+        const allTrades = await loadTradesFromStorage();
+        console.log('All trades loaded:', allTrades.length);
+        
+        // Filter for live account trades only
+        const liveTrades = allTrades.filter(trade => {
+          const tradeAccountType = trade.accountType || trade.account || trade.mode || 'demo';
+          const isLive = tradeAccountType === 'live' || tradeAccountType === 'Live';
+          return isLive;
+        });
+        console.log('Live trades filtered:', liveTrades.length);
+
+        const closedLiveTrades = liveTrades.filter(trade => {
+          const status = trade.status || trade.state || 'open';
+          return status === 'closed' || status === 'Closed';
+        });
+        console.log('Closed live trades:', closedLiveTrades.length);
+
+        const profitableLiveTrades = closedLiveTrades.filter(trade => {
+          const profit = parseFloat(trade.pnl || trade.profit || trade.netProfit || 0);
+          return profit > 0;
+        });
+        console.log('Profitable live trades:', profitableLiveTrades.length);
+        
+        const totalProfit = profitableLiveTrades.reduce((sum, trade) => {
+          const profit = parseFloat(trade.pnl || trade.profit || trade.netProfit || 0);
+          return sum + profit;
+        }, 0);
+
+        console.log('Live trade statistics:', {
+          totalLiveTrades: closedLiveTrades.length,
+          profitableLiveTrades: profitableLiveTrades.length,
+          totalProfit: totalProfit
+        });
+
+        const currentProfitableCount = profitableLiveTrades.length;
+        console.log('Current profitable trade count for calculations:', currentProfitableCount);
+
+        // Use backend data if available, otherwise calculate from trades
+        if (backendData && backendData.achievements) {
+          const backendProfitableTrades = backendData.achievements.liveProfitableTrades || currentProfitableCount;
+          userStats = {
+            totalTrades: closedLiveTrades.length,
+            profitableTrades: Math.max(backendProfitableTrades, currentProfitableCount),
+            totalProfit: totalProfit,
+            winRate: closedLiveTrades.length > 0 ? (profitableLiveTrades.length / closedLiveTrades.length) * 100 : 0,
+            currentLevel: calculateCurrentLevel(Math.max(backendProfitableTrades, currentProfitableCount)),
+            currentLevelName: getLevelName(Math.max(backendProfitableTrades, currentProfitableCount)),
+            currentReward: getLevelReward(Math.max(backendProfitableTrades, currentProfitableCount)),
+            unlockedAchievements: calculateUnlockedAchievements(Math.max(backendProfitableTrades, currentProfitableCount))
+          };
+        } else {
+          // Calculate from local trades data
+          userStats = {
+            totalTrades: closedLiveTrades.length,
+            profitableTrades: currentProfitableCount,
+            totalProfit: totalProfit,
+            winRate: closedLiveTrades.length > 0 ? (profitableLiveTrades.length / closedLiveTrades.length) * 100 : 0,
+            currentLevel: calculateCurrentLevel(currentProfitableCount),
+            currentLevelName: getLevelName(currentProfitableCount),
+            currentReward: getLevelReward(currentProfitableCount),
+            unlockedAchievements: calculateUnlockedAchievements(currentProfitableCount)
+          };
+        }
+
+        // Check for level upgrades
+        const storedLevel = parseInt(localStorage.getItem('userTradingLevel') || '1');
+        if (userStats.currentLevel > storedLevel) {
+          localStorage.setItem('userTradingLevel', userStats.currentLevel.toString());
+          const levelData = TRADING_LEVELS.find(l => l.id === userStats.currentLevel);
+          if (levelData) {
+            showLevelUpgradeNotification(levelData);
+          }
+        }
+
+        updateUI();
+        console.log('Level stats updated:', userStats);
+      } catch (error) {
+        console.error('Error loading user stats:', error);
+        showToast('Error loading trading statistics', 'error');
+      }
+    }
+
+    // Map level name from backend to level ID
+    function mapLevelNameToId(levelName) {
+      const levelMap = {
+        'Beginner': 1,
+        'First Victory': 2,
+        'Apprentice Trader': 3,
+        'Skilled Trader': 4,
+        'Expert Trader': 5,
+        'Master Trader': 6
+      };
+      return levelMap[levelName] || 1;
+    }
+
+    // Calculate current level based on profitable live trades
+    function calculateCurrentLevel(profitableTrades) {
+      if (profitableTrades >= 250) return 6; // Master Trader
+      if (profitableTrades >= 100) return 5; // Expert Trader
+      if (profitableTrades >= 50) return 4;  // Skilled Trader
+      if (profitableTrades >= 10) return 3;  // Apprentice Trader
+      if (profitableTrades >= 1) return 2;   // First Victory
+      return 1; // Beginner
+    }
+
+    // Get level name based on profitable trades
+    function getLevelName(profitableTrades) {
+      if (profitableTrades >= 250) return 'Master Trader';
+      if (profitableTrades >= 100) return 'Expert Trader';
+      if (profitableTrades >= 50) return 'Skilled Trader';
+      if (profitableTrades >= 10) return 'Apprentice Trader';
+      if (profitableTrades >= 1) return 'First Victory';
+      return 'Beginner';
+    }
+
+    // Get level reward based on profitable trades
+    function getLevelReward(profitableTrades) {
+      if (profitableTrades >= 250) return 'Zero Fees + Profit Share';
+      if (profitableTrades >= 100) return 'VIP Trading Tools';
+      if (profitableTrades >= 50) return 'Personal Trading Advisor';
+      if (profitableTrades >= 10) return 'Hot Streak Bonus: $50';
+      if (profitableTrades >= 1) return 'First Win Bonus: $25';
+      return 'Welcome Bonus: $10';
+    }
+
+    // Get progress to next level
+    function getProgressToNextLevel(profitableTrades) {
+      let currentRequirement = 0;
+      let nextRequirement = 1;
+      let progressText = '';
+
+      if (profitableTrades >= 250) {
+        return { current: 250, next: 250, text: 'Maximum level reached!', percent: 100 };
+      } else if (profitableTrades >= 100) {
+        currentRequirement = 100;
+        nextRequirement = 250;
+        progressText = `${profitableTrades} / ${nextRequirement} profitable live trades`;
+      } else if (profitableTrades >= 50) {
+        currentRequirement = 50;
+        nextRequirement = 100;
+        progressText = `${profitableTrades} / ${nextRequirement} profitable live trades`;
+      } else if (profitableTrades >= 10) {
+        currentRequirement = 10;
+        nextRequirement = 50;
+        progressText = `${profitableTrades} / ${nextRequirement} profitable live trades`;
+      } else if (profitableTrades >= 1) {
+        currentRequirement = 1;
+        nextRequirement = 10;
+        progressText = `${profitableTrades} / ${nextRequirement} profitable live trades`;
+      } else {
+        currentRequirement = 0;
+        nextRequirement = 1;
+        progressText = `${profitableTrades} / ${nextRequirement} profitable live trades`;
+      }
+
+      const progress = profitableTrades - currentRequirement;
+      const total = nextRequirement - currentRequirement;
+      const percent = total > 0 ? Math.min((progress / total) * 100, 100) : 0;
+
+      return { 
+        current: currentRequirement, 
+        next: nextRequirement, 
+        text: progressText, 
+        percent: Math.round(percent) 
+      };
+    }
+
+    // Calculate unlocked achievements
+    function calculateUnlockedAchievements(profitableTrades) {
+      return ACHIEVEMENTS.filter(achievement => profitableTrades >= achievement.requirement).map(a => a.id);
+    }
+
+    // Show level upgrade notification
+    function showLevelUpgradeNotification(levelData) {
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: linear-gradient(135deg, #ffcc00 0%, #ff9500 100%);
+        color: #0a0b1e;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        z-index: 10000;
+        text-align: center;
+        max-width: 450px;
+        width: 90%;
+        animation: levelUpAnimation 0.5s ease-out;
+      `;
+
+      notification.innerHTML = `
+        <div style="font-size: 3rem; margin-bottom: 1rem;">🏆</div>
+        <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">Level Up!</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">You've reached Level ${levelData.id}</p>
+        <p style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;">${levelData.name}</p>
+        <p style="font-size: 0.9rem; margin-bottom: 1rem;">🎁 New Reward: ${levelData.reward}</p>
+        <button onclick="this.parentElement.remove()" style="
+          background: rgba(10, 11, 30, 0.2);
+          color: #0a0b1e;
+          border: none;
+          padding: 0.75rem 1.5rem;
+          border-radius: 8px;
+          font-weight: 600;
+          cursor: pointer;
+          font-size: 0.9rem;
+        ">Continue Trading</button>
+        <style>
+          @keyframes levelUpAnimation {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+          }
+        </style>
+      `;
+
+      document.body.appendChild(notification);
+
+      setTimeout(() => {
+        if (notification.parentElement) {
+          notification.remove();
+        }
+      }, 10000);
+
+      showToast(`🎉 Congratulations! You've reached ${levelData.name}!`, 'success');
+    }
+
+    // Update UI with current statistics
+    function updateUI() {
+      // Update stats cards
+      document.getElementById('totalTrades').textContent = userStats.totalTrades;
+      document.getElementById('profitableTrades').textContent = userStats.profitableTrades;
+      document.getElementById('winRate').textContent = `${Math.round(userStats.winRate)}%`;
+      document.getElementById('totalProfit').textContent = `$${userStats.totalProfit.toFixed(2)}`;
+
+      // Get current level based on profitable trades
+      const currentLevelId = calculateCurrentLevel(userStats.profitableTrades);
+      const currentLevel = TRADING_LEVELS.find(level => level.id === currentLevelId) || TRADING_LEVELS[0];
+      const nextLevel = TRADING_LEVELS.find(level => level.id === currentLevelId + 1);
+
+      // Update current level display
+      document.getElementById('currentLevelBadge').textContent = currentLevel.id;
+      document.getElementById('currentLevelName').textContent = currentLevel.name;
+      document.getElementById('currentLevelSubtitle').textContent = currentLevel.subtitle;
+      document.getElementById('currentReward').textContent = currentLevel.reward;
+
+      // Update progress bar
+      const progress = getProgressToNextLevel(userStats.profitableTrades);
+      document.getElementById('progressText').textContent = progress.text;
+      document.getElementById('progressPercent').textContent = `${progress.percent}%`;
+      document.getElementById('progressBar').style.width = `${progress.percent}%`;
+
+      // Update userStats with calculated values
+      userStats.currentLevel = currentLevelId;
+      userStats.currentLevelName = currentLevel.name;
+      userStats.currentReward = currentLevel.reward;
+
+      console.log('UI Updated:', {
+        profitableTrades: userStats.profitableTrades,
+        currentLevel: currentLevel.name,
+        levelId: currentLevelId,
+        progress: progress
+      });
+    }
+
+    // Render all trading levels
+    function renderLevels() {
+      const levelsGrid = document.getElementById('levelsGrid');
+      levelsGrid.innerHTML = '';
+
+      const currentLevelId = calculateCurrentLevel(userStats.profitableTrades);
+
+      TRADING_LEVELS.forEach(level => {
+        const hasReachedLevel = userStats.profitableTrades >= level.minProfitableTrades;
+        const isCurrent = level.id === currentLevelId;
+        const isCompleted = userStats.profitableTrades > level.maxProfitableTrades && level.maxProfitableTrades !== Infinity;
+        const isLocked = !hasReachedLevel;
+
+        let statusClass = 'locked';
+        let statusText = 'Locked';
+        let requirementText = '';
+
+        if (isCurrent) {
+          statusClass = 'current';
+          statusText = 'Current Level';
+          if (level.minProfitableTrades === 0) {
+            requirementText = 'Starting level - Complete your first profitable trade to advance!';
+          } else {
+            requirementText = `You're at this level! ${userStats.profitableTrades} profitable live trades completed`;
+          }
+        } else if (isCompleted) {
+          statusClass = 'completed';
+          statusText = 'Completed';
+          requirementText = `✅ Level completed with ${userStats.profitableTrades} profitable trades`;
+        } else if (hasReachedLevel && !isCurrent) {
+          statusClass = 'completed';
+          statusText = 'Completed';
+          requirementText = `✅ Level completed - Advanced to ${getLevelName(userStats.profitableTrades)}`;
+        } else {
+          statusClass = 'locked';
+          statusText = 'Locked';
+          if (level.minProfitableTrades === 1) {
+            requirementText = 'Complete 1 profitable live trade to unlock';
+          } else {
+            requirementText = `${level.minProfitableTrades}+ profitable live trades required to unlock`;
+          }
+        }
+
+        const levelCard = document.createElement('div');
+        levelCard.className = `level-card ${statusClass}`;
+
+        // Show progress for current level
+        let progressIndicator = '';
+        if (isCurrent && level.maxProfitableTrades !== Infinity) {
+          const progress = userStats.profitableTrades - level.minProfitableTrades;
+          const total = level.maxProfitableTrades - level.minProfitableTrades;
+          const progressPercent = total > 0 ? Math.min((progress / total) * 100, 100) : 100;
+          
+          progressIndicator = `
+            <div style="margin-top: 15px; padding: 10px; background: rgba(255, 204, 0, 0.1); border-radius: 8px; border: 1px solid rgba(255, 204, 0, 0.3);">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 5px; font-weight: 600;">
+                <span>Progress to next level:</span>
+                <span style="color: var(--primary);">${Math.round(progressPercent)}%</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 8px; color: var(--text-secondary);">
+                <span>${userStats.profitableTrades} trades completed</span>
+                <span>${level.maxProfitableTrades} trades needed</span>
+              </div>
+              <div style="background: rgba(255,255,255,0.2); height: 6px; border-radius: 3px; overflow: hidden;">
+                <div style="background: var(--primary); height: 100%; width: ${progressPercent}%; transition: width 0.5s ease; border-radius: 3px;"></div>
+              </div>
+            </div>
+          `;
+        } else if (isCurrent && level.maxProfitableTrades === Infinity) {
+          progressIndicator = `
+            <div style="margin-top: 15px; padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.3); text-align: center;">
+              <div style="color: var(--success); font-size: 1.1rem; font-weight: 700; margin-bottom: 5px;">
+                🏆 Maximum Level Achieved!
+              </div>
+              <div style="color: var(--text-secondary); font-size: 0.85rem;">
+                You've reached the highest trading level with ${userStats.profitableTrades} profitable trades!
+              </div>
+            </div>
+          `;
+        } else if (statusClass === 'locked' && level.minProfitableTrades > 0) {
+          const tradesNeeded = level.minProfitableTrades - userStats.profitableTrades;
+          progressIndicator = `
+            <div style="margin-top: 15px; padding: 10px; background: rgba(107, 114, 128, 0.1); border-radius: 8px; border: 1px solid rgba(107, 114, 128, 0.3);">
+              <div style="font-size: 0.8rem; color: var(--text-muted); text-align: center;">
+                <i class="fas fa-lock" style="margin-right: 5px;"></i>
+                ${tradesNeeded} more profitable live trade${tradesNeeded === 1 ? '' : 's'} needed
+              </div>
+            </div>
+          `;
+        }
+
+        levelCard.innerHTML = `
+          <div class="level-card-header">
+            <div class="level-number">${level.id}</div>
+            <div class="level-status status-${statusClass}">${statusText}</div>
+          </div>
+          <div class="level-name">${level.name}</div>
+          <div class="level-requirement" style="min-height: 40px;">${requirementText}</div>
+          <div class="level-benefits">
+            <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--text-secondary);">
+              Level Benefits:
+            </div>
+            ${level.benefits.map(benefit => `
+              <div class="benefit-item">
+                <i class="fas fa-check-circle benefit-icon"></i>
+                <span>${benefit}</span>
+              </div>
+            `).join('')}
+          </div>
+          ${progressIndicator}
+        `;
+
+        levelsGrid.appendChild(levelCard);
+      });
+    }
+
+    // Render achievements
+    function renderAchievements() {
+      const achievementsGrid = document.getElementById('achievementsGrid');
+      achievementsGrid.innerHTML = '';
+
+      const storedUnlockedAchievements = JSON.parse(localStorage.getItem('unlockedAchievements') || '[]');
+
+      ACHIEVEMENTS.forEach((achievement, index) => {
+        const isUnlocked = userStats.profitableTrades >= achievement.requirement;
+        const progress = Math.min(userStats.profitableTrades, achievement.requirement);
+        const progressPercent = (progress / achievement.requirement) * 100;
+        
+        // Check if this achievement was just unlocked
+        const wasJustUnlocked = isUnlocked && !storedUnlockedAchievements.includes(achievement.id);
+
+        const achievementCard = document.createElement('div');
+        achievementCard.className = `achievement ${isUnlocked ? 'unlocked' : ''}`;
+
+        // Add glow effect for newly unlocked achievements
+        if (wasJustUnlocked) {
+          achievementCard.style.animation = 'achievementUnlock 1s ease-out';
+          achievementCard.style.boxShadow = '0 0 20px rgba(16, 185, 129, 0.5)';
+          
+          // Store the newly unlocked achievement
+          storedUnlockedAchievements.push(achievement.id);
+          localStorage.setItem('unlockedAchievements', JSON.stringify(storedUnlockedAchievements));
+        }
+
+        // Add progress indicator
+        let progressIndicator = '';
+        if (!isUnlocked) {
+          const remaining = achievement.requirement - userStats.profitableTrades;
+          progressIndicator = `
+            <div style="margin-top: 12px; padding: 8px; background: rgba(255, 255, 255, 0.05); border-radius: 6px;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 4px;">
+                <span style="color: var(--text-secondary);">${progress}/${achievement.requirement} trades</span>
+                <span style="color: var(--primary); font-weight: 600;">${Math.round(progressPercent)}%</span>
+              </div>
+              <div style="background: rgba(255,255,255,0.1); height: 4px; border-radius: 2px; overflow: hidden;">
+                <div style="background: linear-gradient(90deg, var(--primary), var(--primary-dark)); height: 100%; width: ${progressPercent}%; transition: width 0.5s ease; border-radius: 2px;"></div>
+              </div>
+              <div style="font-size: 0.7rem; color: var(--text-muted); text-align: center; margin-top: 4px;">
+                ${remaining} more trade${remaining === 1 ? '' : 's'} needed
+              </div>
+            </div>
+          `;
+        } else {
+          const unlockDate = new Date().toLocaleDateString();
+          progressIndicator = `
+            <div style="margin-top: 12px; padding: 8px; background: rgba(16, 185, 129, 0.1); border-radius: 6px; border: 1px solid rgba(16, 185, 129, 0.3);">
+              <div style="text-align: center; color: var(--success); font-size: 0.8rem; font-weight: 700;">
+                ✅ Achievement Unlocked!
+              </div>
+              <div style="font-size: 0.7rem; color: var(--text-secondary); text-align: center; margin-top: 2px;">
+                Unlocked with ${userStats.profitableTrades} profitable trades
+              </div>
+            </div>
+          `;
+        }
+
+        achievementCard.innerHTML = `
+          <div class="achievement-icon">
+            <i class="fas ${achievement.icon}"></i>
+          </div>
+          <div class="achievement-title">${achievement.title}</div>
+          <div class="achievement-desc">${achievement.desc}</div>
+          ${progressIndicator}
+        `;
+
+        // Add click interaction
+        achievementCard.addEventListener('click', () => {
+          if (isUnlocked) {
+            showToast(`🎉 ${achievement.title} - ${achievement.desc}`, 'success');
+          } else {
+            const remaining = achievement.requirement - userStats.profitableTrades;
+            showToast(`${remaining} more profitable live trade${remaining === 1 ? '' : 's'} needed for ${achievement.title}`, 'info');
+          }
+        });
+
+        // Add hover effects for better interactivity
+        achievementCard.addEventListener('mouseenter', () => {
+          if (isUnlocked) {
+            achievementCard.style.transform = 'translateY(-5px) scale(1.02)';
+          }
+        });
+
+        achievementCard.addEventListener('mouseleave', () => {
+          achievementCard.style.transform = 'translateY(0) scale(1)';
+        });
+
+        achievementsGrid.appendChild(achievementCard);
+
+        // Show notification for newly unlocked achievement
+        if (wasJustUnlocked) {
+          setTimeout(() => {
+            showToast(`🎉 Achievement Unlocked: ${achievement.title}!`, 'success');
+          }, 500);
+        }
+      });
+
+      // Update unlocked achievements in userStats
+      userStats.unlockedAchievements = ACHIEVEMENTS.filter(a => userStats.profitableTrades >= a.requirement).map(a => a.id);
+
+      // Add CSS for achievement unlock animation
+      if (!document.getElementById('achievementStyles')) {
+        const styles = document.createElement('style');
+        styles.id = 'achievementStyles';
+        styles.textContent = `
+          @keyframes achievementUnlock {
+            0% { transform: scale(1); box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(16, 185, 129, 0.8); }
+            100% { transform: scale(1); box-shadow: 0 0 20px rgba(16, 185, 129, 0.5); }
+          }
+          
+          .achievement {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+          }
+        `;
+        document.head.appendChild(styles);
+      }
+    }
+
+    // Show toast notification
+    function showToast(message, type = 'info') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast ${type} show`;
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Listen for trade updates
+    window.addEventListener('tradeHistoryUpdated', function(event) {
+      console.log('Trade history updated, refreshing level data');
+      setTimeout(loadUserStats, 1000); // Add small delay to ensure data is saved
+    });
+
+    // Listen for storage changes from other tabs/windows
+    window.addEventListener('storage', function(event) {
+      if (event.key && (event.key.includes('trades') || event.key.includes('mitheralFX'))) {
+        console.log('Trade storage updated, refreshing level data');
+        setTimeout(loadUserStats, 500);
+      }
+    });
+
+    // Listen for custom events from trading dashboard
+    window.addEventListener('tradesUpdated', function(event) {
+      console.log('Trades updated event received, refreshing level data');
+      setTimeout(loadUserStats, 1000);
+    });
+
+    // Auto-refresh data every 30 seconds
+    setInterval(loadUserStats, 30000);
+
+    // Force refresh when page becomes visible
+    document.addEventListener('visibilitychange', function() {
+      if (!document.hidden) {
+        console.log('Page became visible, refreshing level data');
+        loadUserStats();
+      }
+    });
+  </script>
+</body>
+</html>

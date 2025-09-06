@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account Frozen - MitheralFX</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #ffcc00;
+        --primary-dark: #e6b800;
+        --secondary: #302b63;
+        --dark: #0f0c29;
+        --light: #f8f9fa;
+        --danger: #ef4444;
+        --info: #3b82f6;
+        --card-bg: rgba(46, 46, 80, 0.95);
+        --text-light: #ddd;
+        --text-muted: #aaa;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          var(--dark),
+          var(--secondary),
+          #24243e
+        );
+        color: #fff;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      .container {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 3rem;
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .container::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 150px;
+        height: 150px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 204, 0, 0.1) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+      }
+
+      .frozen-icon {
+        font-size: 4rem;
+        color: var(--info);
+        margin-bottom: 1.5rem;
+        animation: shake 2s infinite;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+
+      .title {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+
+      .message {
+        font-size: 1.2rem;
+        color: var(--text-light);
+        margin-bottom: 2rem;
+        line-height: 1.6;
+      }
+
+      .info-box {
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 2rem 0;
+        text-align: left;
+      }
+
+      .info-box h3 {
+        color: var(--info);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .info-box ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .info-box li {
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .info-box li i {
+        color: var(--primary);
+        margin-top: 0.2rem;
+      }
+
+      .contact-form {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 2rem;
+        margin-top: 2rem;
+        text-align: left;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-light);
+        font-weight: 500;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 0.8rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        color: #fff;
+        font-size: 1rem;
+        transition: all 0.3s;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(255, 204, 0, 0.2);
+      }
+
+      textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .btn {
+        background: var(--primary);
+        color: var(--dark);
+        padding: 0.9rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        width: 100%;
+      }
+
+      .btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+      }
+
+      .btn:disabled {
+        background: var(--text-muted);
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        margin-top: 1rem;
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .success-message {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: #10b981;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-top: 1rem;
+        display: none;
+      }
+
+      .success-message.show {
+        display: block;
+        animation: fadeIn 0.5s;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Review Status Styles */
+      .review-status {
+        background: rgba(16, 185, 129, 0.1);
+        border: 2px solid rgba(16, 185, 129, 0.3);
+        border-radius: 20px;
+        padding: 3rem;
+        text-align: center;
+        margin-top: 2rem;
+        animation: slideIn 0.8s ease-out;
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .review-icon {
+        font-size: 4rem;
+        color: #10b981;
+        margin-bottom: 1.5rem;
+        animation: checkmark 1s ease-out;
+      }
+
+      @keyframes checkmark {
+        0% {
+          transform: scale(0) rotate(45deg);
+          opacity: 0;
+        }
+        50% {
+          transform: scale(1.2) rotate(45deg);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1) rotate(0deg);
+          opacity: 1;
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      .review-status h3 {
+        color: #10b981;
+        margin-bottom: 1.5rem;
+        font-weight: 800;
+        font-size: 2rem;
+      }
+
+      .review-status > p {
+        color: var(--text-light);
+        margin-bottom: 1.5rem;
+        font-size: 1.1rem;
+      }
+
+      .review-details {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        text-align: left;
+      }
+
+      .detail-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .detail-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+      }
+
+      .detail-item i {
+        color: var(--primary);
+        margin-right: 1rem;
+        width: 20px;
+        text-align: center;
+      }
+
+      .detail-item span {
+        color: var(--text-light);
+        flex: 1;
+      }
+
+      .detail-item strong {
+        color: #fff;
+      }
+
+      .review-message {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        border-radius: 12px;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        text-align: left;
+        margin-top: 1.5rem;
+      }
+
+      .review-message i {
+        color: #10b981;
+        margin-right: 1rem;
+        font-size: 1.5rem;
+      }
+
+      .review-message p {
+        color: var(--text-light);
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      @media (max-width: 1024px) {
+            .container {
+                max-width: 500px;
+                padding: 2.5rem;
+                margin: 1.5rem;
+            }
+
+            .title {
+                font-size: 2.2rem;
+            }
+
+            .frozen-icon {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+                min-height: 100vh;
+                align-items: flex-start;
+                padding-top: 2rem;
+            }
+
+            .container {
+                padding: 2rem;
+                margin: 0;
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .title {
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+
+            .message {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+
+            .frozen-icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+
+            .info-box {
+                padding: 1.2rem;
+                margin: 1.5rem 0;
+            }
+
+            .info-box h3 {
+                font-size: 1rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .info-box li {
+                font-size: 0.9rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+                margin-top: 1.5rem;
+            }
+
+            .form-control {
+                padding: 0.75rem;
+                font-size: 1rem;
+            }
+
+            textarea.form-control {
+                min-height: 80px;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.95rem;
+            }
+
+            .review-status {
+                padding: 2rem;
+                margin-top: 1.5rem;
+            }
+
+            .review-icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+
+            .review-status h3 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .review-status > p {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .review-details {
+                padding: 1.2rem;
+            }
+
+            .detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+                gap: 0.3rem;
+            }
+
+            .detail-item i {
+                margin-right: 0;
+            }
+
+            .review-message {
+                flex-direction: column;
+                text-align: left;
+            }
+
+            .review-message i {
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+                align-self: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.5rem;
+                padding-top: 1rem;
+            }
+
+            .container {
+                padding: 1.5rem;
+                border-radius: 15px;
+            }
+
+            .title {
+                font-size: 1.8rem;
+            }
+
+            .message {
+                font-size: 0.95rem;
+            }
+
+            .frozen-icon {
+                font-size: 2.5rem;
+            }
+
+            .info-box {
+                padding: 1rem;
+                border-radius: 10px;
+            }
+
+            .info-box h3 {
+                font-size: 0.9rem;
+            }
+
+            .info-box li {
+                font-size: 0.85rem;
+            }
+
+            .contact-form {
+                padding: 1.2rem;
+                border-radius: 12px;
+            }
+
+            .form-group {
+                margin-bottom: 1.2rem;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+                margin-bottom: 0.4rem;
+            }
+
+            .form-control {
+                padding: 0.7rem;
+                font-size: 0.95rem;
+                border-radius: 6px;
+            }
+
+            textarea.form-control {
+                min-height: 70px;
+            }
+
+            .btn {
+                padding: 0.75rem 1.2rem;
+                font-size: 0.9rem;
+                border-radius: 6px;
+            }
+
+            .review-status {
+                padding: 1.5rem;
+                border-radius: 15px;
+            }
+
+            .review-icon {
+                font-size: 2.5rem;
+            }
+
+            .review-status h3 {
+                font-size: 1.3rem;
+            }
+
+            .review-status > p {
+                font-size: 0.95rem;
+            }
+
+            .review-details {
+                padding: 1rem;
+                border-radius: 10px;
+            }
+
+            .detail-item {
+                padding: 0.4rem 0;
+                font-size: 0.9rem;
+            }
+
+            .review-message {
+                padding: 1rem;
+                border-radius: 10px;
+            }
+
+            .review-message p {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .container {
+                padding: 1.2rem;
+            }
+
+            .title {
+                font-size: 1.6rem;
+            }
+
+            .frozen-icon {
+                font-size: 2.2rem;
+            }
+
+            .info-box,
+            .contact-form,
+            .review-details,
+            .review-message {
+                padding: 0.8rem;
+            }
+
+            .form-control {
+                padding: 0.6rem;
+            }
+
+            .btn {
+                padding: 0.65rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="frozen-icon">
+        <i class="fas fa-snowflake"></i>
+      </div>
+
+      <h1 class="title">Account Frozen</h1>
+
+      <p class="message">
+        Your account has been temporarily frozen. This action was taken to
+        protect your account security.
+      </p>
+
+      <div class="info-box">
+        <h3><i class="fas fa-info-circle"></i> What does this mean?</h3>
+        <ul>
+          <li>
+            <i class="fas fa-lock"></i> Your account access is temporarily
+            suspended
+          </li>
+          <li>
+            <i class="fas fa-ban"></i> Trading and withdrawal functions are
+            disabled
+          </li>
+          <li>
+            <i class="fas fa-shield-alt"></i> Your funds remain secure and
+            protected
+          </li>
+          <li>
+            <i class="fas fa-headset"></i> Customer care can help restore your
+            access
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact-form" id="unfreezeFormContainer">
+        <h3
+          style="
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+          "
+        >
+          <i class="fas fa-envelope"></i> Contact Customer Care
+        </h3>
+
+        <form id="unfreezeForm">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              class="form-control"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              class="form-control"
+              placeholder="Enter your registered email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="reason">Reason for Unfreeze Request</label>
+            <textarea
+              id="reason"
+              class="form-control"
+              placeholder="Please explain why you would like to unfreeze your account..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn" id="submitBtn">
+            <i class="fas fa-paper-plane"></i> Submit Unfreeze Request
+          </button>
+
+          <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i>
+            <strong>Request Submitted Successfully!</strong><br />
+            You will receive a response within 24 hours. Thank you for your
+            patience.
+          </div>
+        </form>
+
+        <button
+          class="btn btn-secondary"
+          onclick="window.location.href='login.html'"
+        >
+          <i class="fas fa-arrow-left"></i> Back to Login
+        </button>
+      </div>
+
+      <!-- Review Status Section (initially hidden) -->
+      <div class="review-status" id="reviewStatusSection" style="display: none">
+        <div class="review-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h3>Request Submitted Successfully!</h3>
+        <p>
+          <strong>Your unfreeze request has been sent to our team.</strong><br>
+          Please check back in 24 hours for an update on your account status.
+        </p>
+        <div class="review-details">
+          <div class="detail-item">
+            <i class="fas fa-user"></i>
+            <span><strong>Name:</strong> <span id="reviewName"></span></span>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-envelope"></i>
+            <span><strong>Email:</strong> <span id="reviewEmail"></span></span>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-comment-dots"></i>
+            <span
+              ><strong>Reason:</strong> <span id="reviewReason"></span
+            ></span>
+          </div>
+        </div>
+        <div class="review-message">
+          <i class="fas fa-info-circle"></i>
+          <p><strong>What happens next?</strong> Our customer care team will review your request and contact you within 24 hours. Your account access will be restored upon successful review.</p>
+        </div>
+
+        <div style="margin-top: 2rem; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 8px; font-size: 0.9rem; color: var(--text-muted);">
+          <p><i class="fas fa-clock" style="margin-right: 0.5rem;"></i> You will be redirected to login in <span id="countdown">5</span> seconds...</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("unfreezeForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const submitBtn = document.getElementById("submitBtn");
+          const successMessage = document.getElementById("successMessage");
+          const unfreezeFormContainer = document.getElementById(
+            "unfreezeFormContainer",
+          );
+          const reviewStatusSection = document.getElementById(
+            "reviewStatusSection",
+          );
+
+          // Validate form
+          const fullNameInput = document.getElementById("fullName");
+          const emailInput = document.getElementById("email");
+          const reasonInput = document.getElementById("reason");
+
+          const fullName = fullNameInput.value.trim();
+          const email = emailInput.value.trim();
+          const reason = reasonInput.value.trim();
+
+          if (!fullName || !email || !reason) {
+            alert("Please fill in all fields");
+            return;
+          }
+
+          // Email validation
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            alert("Please enter a valid email address");
+            return;
+          }
+
+          // Show loading state
+          submitBtn.disabled = true;
+          submitBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+          // Submit to server
+          try {
+            const response = await fetch('/api/user/request-unfreeze', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                fullName: fullName,
+                email: email,
+                reason: reason
+              })
+            });
+
+            if (response.ok) {
+              // Hide form and show review status
+              unfreezeFormContainer.style.display = "none";
+              reviewStatusSection.style.display = "block";
+
+              // Populate review status details
+              document.getElementById("reviewName").textContent = fullName;
+              document.getElementById("reviewEmail").textContent = email;
+              document.getElementById("reviewReason").textContent = reason;
+
+              // Start countdown and redirect
+              let countdown = 5;
+              const countdownElement = document.getElementById("countdown");
+
+              const countdownInterval = setInterval(() => {
+                countdown--;
+                if (countdownElement) {
+                  countdownElement.textContent = countdown;
+                }
+
+                if (countdown <= 0) {
+                  clearInterval(countdownInterval);
+                  window.location.href = "login.html";
+                }
+              }, 1000);
+            } else {
+              const errorData = await response.json();
+              alert("Error: " + (errorData.error || "Failed to submit request. Please try again."));
+
+              // Reset button
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Unfreeze Request';
+            }
+          } catch (error) {
+            console.error("Error submitting unfreeze request:", error);
+            alert("Network error. Please try again.");
+
+            // Reset button
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Unfreeze Request';
+          }
+        });
+
+      // Check unfreeze request status when page loads
+      window.addEventListener("DOMContentLoaded", async () => {
+        const unfreezeFormContainer = document.getElementById("unfreezeFormContainer");
+        const reviewStatusSection = document.getElementById("reviewStatusSection");
+
+        // Get email from localStorage or URL params
+        const rememberedEmail = localStorage.getItem("rememberedEmail");
+        const urlParams = new URLSearchParams(window.location.search);
+        const emailFromUrl = urlParams.get('email');
+        const userEmail = rememberedEmail || emailFromUrl;
+
+        if (userEmail) {
+          document.getElementById("email").value = userEmail;
+
+          try {
+            // Check if user has pending unfreeze request
+            const response = await fetch(`/api/user/unfreeze-status/${encodeURIComponent(userEmail)}`);
+            const data = await response.json();
+
+            if (data.hasPendingRequest) {
+              // User already has pending request - show review status instead of form
+              unfreezeFormContainer.style.display = "none";
+              reviewStatusSection.style.display = "block";
+
+              // Populate with existing request details
+              document.getElementById("reviewName").textContent = data.fullName;
+              document.getElementById("reviewEmail").textContent = userEmail;
+              document.getElementById("reviewReason").textContent = data.reason;
+
+              // Remove countdown since this is existing request - add permanent message
+              const countdownElement = document.getElementById("countdown");
+              if (countdownElement) {
+                countdownElement.parentElement.innerHTML = '<p><i class="fas fa-clock" style="margin-right: 0.5rem;"></i> Check back later for updates on your request status.</p>';
+              }
+            }
+          } catch (error) {
+            console.error('Error checking unfreeze status:', error);
+            // Continue showing form if there's an error
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

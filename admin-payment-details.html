@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Payment Details - Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-primary: #050714;
+      --bg-secondary: #0a0e27;
+      --bg-card: #0f1428;
+      --bg-hover: #151b3d;
+      --text-primary: #ffffff;
+      --text-secondary: #a8b2d1;
+      --text-muted: #64748b;
+      --primary: #6366f1;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: rgba(0, 0, 0, 0.4);
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --rounded: 20px;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    .header {
+      background: var(--bg-card);
+      padding: 1.5rem;
+      border-radius: var(--rounded);
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 32px var(--shadow);
+    }
+    
+    .page-title {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .back-btn {
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+    
+    .back-btn:hover {
+      background: #4f46e5;
+      transform: translateY(-2px);
+    }
+    
+    .search-bar {
+      background: var(--bg-card);
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+    }
+    
+    .search-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-size: 1rem;
+    }
+    
+    .user-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .user-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px var(--shadow);
+      transition: var(--transition);
+    }
+    
+    .user-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px var(--shadow);
+    }
+    
+    .user-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    
+    .user-info h3 {
+      margin-bottom: 0.25rem;
+      color: var(--text-primary);
+    }
+    
+    .user-info p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    
+    .payment-methods {
+      space-y: 1rem;
+    }
+    
+    .payment-method {
+      background: var(--bg-secondary);
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+    
+    .method-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .method-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+    
+    .method-icon.card { background: rgba(99, 102, 241, 0.15); color: var(--primary); }
+    .method-icon.bank { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+    .method-icon.crypto { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+    .method-icon.wallet { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
+    
+    .method-title {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .method-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    
+    .method-details {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    
+    .no-methods {
+      text-align: center;
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+    }
+    
+    .spinner {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      border: 3px solid var(--border);
+      border-radius: 50%;
+      border-top-color: var(--primary);
+      animation: spin 1s ease-in-out infinite;
+      margin-bottom: 1rem;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+      
+      .user-cards {
+        grid-template-columns: 1fr;
+      }
+      
+      .header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 class="page-title">User Payment Details</h1>
+      <a href="admin-access.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        Back to Admin
+      </a>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="Search users by name or email..." oninput="filterUsers()">
+    </div>
+
+    <div id="userCardsContainer">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading user payment details...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allUsers = [];
+    let filteredUsers = [];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      loadUserPaymentDetails();
+      // Refresh every 30 seconds
+      setInterval(loadUserPaymentDetails, 30000);
+    });
+
+    async function loadUserPaymentDetails() {
+      try {
+        // Load users data
+        const response = await fetch('/api/admin/users', {
+          headers: {
+            'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+          }
+        });
+
+        if (response.ok) {
+          allUsers = await response.json();
+        } else {
+          throw new Error('Failed to load users');
+        }
+
+        // Get payment methods for each user from localStorage simulation
+        // In real implementation, this would come from the backend
+        allUsers.forEach(user => {
+          // Simulate getting user-specific payment methods
+          const allPaymentMethods = JSON.parse(localStorage.getItem('allPaymentMethods')) || {};
+          user.paymentMethods = allPaymentMethods[user.email] || [];
+        });
+
+        filteredUsers = [...allUsers];
+        renderUserCards();
+      } catch (error) {
+        console.error('Error loading user payment details:', error);
+        document.getElementById('userCardsContainer').innerHTML = `
+          <div class="loading">
+            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: var(--danger); margin-bottom: 1rem;"></i>
+            <p>Failed to load user payment details</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderUserCards() {
+      const container = document.getElementById('userCardsContainer');
+      
+      if (filteredUsers.length === 0) {
+        container.innerHTML = `
+          <div class="loading">
+            <i class="fas fa-users" style="font-size: 2rem; color: var(--text-muted); margin-bottom: 1rem;"></i>
+            <p>No users found</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredUsers.map(user => `
+        <div class="user-card">
+          <div class="user-header">
+            <div class="user-avatar">${user.firstName?.charAt(0) || 'U'}</div>
+            <div class="user-info">
+              <h3>${user.firstName || 'Unknown'} ${user.lastName || 'User'}</h3>
+              <p>${user.email}</p>
+            </div>
+          </div>
+          
+          <div class="payment-methods">
+            ${user.paymentMethods && user.paymentMethods.length > 0 ? 
+              user.paymentMethods.map(method => renderPaymentMethod(method)).join('') : 
+              '<div class="no-methods">No payment methods saved</div>'
+            }
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPaymentMethod(method) {
+      const icons = {
+        card: { icon: 'fas fa-credit-card', class: 'card' },
+        bank: { icon: 'fas fa-university', class: 'bank' },
+        bitcoin: { icon: 'fab fa-bitcoin', class: 'crypto' },
+        ethereum: { icon: 'fab fa-ethereum', class: 'crypto' },
+        litecoin: { icon: 'fas fa-coins', class: 'crypto' },
+        usdt: { icon: 'fas fa-dollar-sign', class: 'crypto' },
+        paypal: { icon: 'fab fa-paypal', class: 'wallet' },
+        skrill: { icon: 'fas fa-wallet', class: 'wallet' }
+      };
+
+      const iconData = icons[method.type] || { icon: 'fas fa-credit-card', class: 'card' };
+
+      let details = '';
+      switch (method.type) {
+        case 'card':
+          details = `**** **** **** ${method.lastFour || '****'}<br>Expires: ${method.expiry || 'N/A'}<br>Name: ${method.cardholderName || 'N/A'}`;
+          break;
+        case 'bank':
+          details = `Bank: ${method.bankName || 'N/A'}<br>Account: ${method.accountNumber ? '****' + method.accountNumber.slice(-4) : 'N/A'}<br>Name: ${method.accountHolderName || 'N/A'}`;
+          break;
+        case 'paypal':
+        case 'skrill':
+          details = `Email: ${method.email || 'N/A'}`;
+          break;
+        case 'bitcoin':
+        case 'ethereum':
+        case 'litecoin':
+        case 'usdt':
+          details = `Address: ${method.address ? method.address.substring(0, 15) + '...' + method.address.slice(-8) : 'N/A'}<br>Label: ${method.label || 'N/A'}`;
+          break;
+        default:
+          details = method.displayName || 'Payment method details';
+      }
+
+      return `
+        <div class="payment-method">
+          <div class="method-header">
+            <div class="method-icon ${iconData.class}">
+              <i class="${iconData.icon}"></i>
+            </div>
+            <div>
+              <div class="method-title">${method.type.charAt(0).toUpperCase() + method.type.slice(1)}</div>
+              <div class="method-subtitle">Added: ${new Date(method.addedDate).toLocaleDateString()}</div>
+            </div>
+          </div>
+          <div class="method-details">${details}</div>
+        </div>
+      `;
+    }
+
+    function filterUsers() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      filteredUsers = allUsers.filter(user => 
+        (user.firstName && user.firstName.toLowerCase().includes(searchTerm)) ||
+        (user.lastName && user.lastName.toLowerCase().includes(searchTerm)) ||
+        (user.email && user.email.toLowerCase().includes(searchTerm))
+      );
+      renderUserCards();
+    }
+  </script>
+</body>
+</html>

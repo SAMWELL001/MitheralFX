@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - MitheralFX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      /* Dark Theme Colors */
+      --bg-primary: #050714;
+      --bg-secondary: #0a0e27;
+      --bg-card: #0f1428;
+      --bg-hover: #151b3d;
+      --bg-glass: rgba(255, 255, 255, 0.03);
+      
+      /* Text Colors */
+      --text-primary: #ffffff;
+      --text-secondary: #a8b2d1;
+      --text-muted: #64748b;
+      
+      /* Accent Colors */
+      --primary: #6366f1;
+      --secondary: #8b5cf6;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --gold: #ffd700;
+      
+      /* Gradients */
+      --gradient-primary: linear-gradient(135deg, #6366f1, #8b5cf6);
+      --gradient-gold: linear-gradient(135deg, #ffd700, #ffed4e);
+      
+      /* Borders and Shadows */
+      --border: rgba(255, 255, 255, 0.1);
+      --shadow: rgba(0, 0, 0, 0.4);
+      
+      /* Transitions */
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --rounded: 20px;
+    }
+    
+    /* Light Theme */
+    body.light-mode {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-hover: #f8fafc;
+      --bg-glass: rgba(0, 0, 0, 0.03);
+      
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      
+      --border: rgba(0, 0, 0, 0.1);
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.7;
+      transition: var(--transition);
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    /* Theme Toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 100;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    
+    .theme-toggle:hover {
+      background: var(--bg-hover);
+      transform: translateY(-2px);
+    }
+    
+    .theme-toggle i {
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+    
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2rem 0;
+    }
+    
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+    
+    .title {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .subtitle {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    
+    .last-updated {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.8rem 1.2rem;
+      border-radius: 30px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    /* Main Content */
+    .content {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 3rem;
+      box-shadow: 0 10px 30px var(--shadow);
+      margin-bottom: 2rem;
+    }
+    
+    /* Table of Contents */
+    .toc {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 2rem;
+      margin-bottom: 3rem;
+    }
+    
+    .toc-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 0.8rem;
+    }
+    
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem;
+      background: var(--bg-hover);
+      border-radius: 12px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    
+    .toc-item:hover {
+      background: var(--bg-card);
+      transform: translateX(5px);
+    }
+    
+    .toc-number {
+      background: var(--primary);
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    
+    .toc-text {
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    
+    /* Sections */
+    .section {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    
+    .section-number {
+      background: var(--gradient-primary);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    
+    .subsection {
+      margin-bottom: 2rem;
+    }
+    
+    .subsection-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--secondary);
+    }
+    
+    p {
+      margin-bottom: 1.2rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Lists */
+    ul {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+    }
+    
+    li {
+      margin-bottom: 0.8rem;
+      color: var(--text-secondary);
+    }
+    
+    /* Emphasis */
+    strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    
+    em {
+      color: var(--primary);
+      font-style: normal;
+      font-weight: 500;
+    }
+    
+    /* Important Notes */
+    .important-note {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .important-note i {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-top: 0.2rem;
+    }
+    
+    .important-note-content {
+      flex: 1;
+    }
+    
+    .important-note-title {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Contact Section */
+    .contact-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 2rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+    
+    .contact-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-secondary);
+    }
+    
+    .contact-item i {
+      color: var(--primary);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+      }
+      
+      .content {
+        padding: 2rem 1.5rem;
+      }
+      
+      .title {
+        font-size: 2.2rem;
+      }
+      
+      .toc-list {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-info {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" onclick="toggleTheme()">
+    <i class="fas fa-moon" id="theme-icon"></i>
+  </button>
+  
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">MitheralFX</div>
+      <h1 class="title">Privacy Policy</h1>
+      <p class="subtitle">
+        Your privacy is important to us. This Privacy Policy explains how we collect, use, and protect your information when you use our trading platform.
+      </p>
+      <div class="last-updated">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Last Updated: November 2024</span>
+      </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="content">
+      <!-- Table of Contents -->
+      <div class="toc">
+        <div class="toc-title">
+          <i class="fas fa-list"></i>
+          Table of Contents
+        </div>
+        <ul class="toc-list">
+          <li class="toc-item" onclick="scrollToSection('information-collection')">
+            <div class="toc-number">1</div>
+            <div class="toc-text">Information We Collect</div>
+          </li>
+          <li class="toc-item" onclick="scrollToSection('how-we-use')">
+            <div class="toc-number">2</div>
+            <div class="toc-text">How We Use Your Information</div>
+          </li>
+          <li class="toc-item" onclick="scrollToSection('information-sharing')">
+            <div class="toc-number">3</div>
+            <div class="toc-text">Information Sharing and Disclosure</div>
+          </li>
+          <li class="toc-item" onclick="scrollToSection('data-security')">
+            <div class="toc-number">4</div>
+            <div class="toc-text">Data Security</div>
+          </li>
+          <li class="toc-item" onclick="scrollToSection('cookies')">
+            <div class="toc-number">5</div>
+            <div class="toc-text">Cookies and Tracking</div>
+          </li>
+          <li class="toc-item" onclick="scrollToSection('your-rights')">
+            <div class="toc-number">6</div>
+            <div class="toc-text">Your Rights and Choices</div>
+          </li>
+          <li class="toc-item" onclick="scrollToSection('data-retention')">
+            <div class="toc-number">7</div>
+            <div class="toc-text">Data Retention</div>
+          </li>
+          <li class="toc-item" onclick="scrollToSection('international-transfers')">
+            <div class="toc-number">8</div>
+            <div class="toc-text">International Data Transfers</div>
+          </li>
+          <li class="toc-item" onclick="scrollToSection('children-privacy')">
+            <div class="toc-number">9</div>
+            <div class="toc-text">Children's Privacy</div>
+          </li>
+          <li class="toc-item" onclick="scrollToSection('policy-updates')">
+            <div class="toc-number">10</div>
+            <div class="toc-text">Policy Updates</div>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Section 1: Information We Collect -->
+      <div class="section" id="information-collection">
+        <h2 class="section-title">
+          <div class="section-number">1</div>
+          Information We Collect
+        </h2>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">1.1 Personal Information</h3>
+          <p>When you register for a MitheralFX account or use our services, we collect personal information that you voluntarily provide, including:</p>
+          <ul>
+            <li><strong>Identity Information:</strong> Full name, date of birth, nationality, and government-issued identification documents</li>
+            <li><strong>Contact Information:</strong> Email address, phone number, and physical address</li>
+            <li><strong>Financial Information:</strong> Bank account details, payment method information, trading history, and account balances</li>
+            <li><strong>Employment Information:</strong> Occupation, employer details, and income information for compliance verification</li>
+            <li><strong>Trading Experience:</strong> Previous trading experience, investment knowledge, and risk tolerance assessments</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">1.2 Automatically Collected Information</h3>
+          <p>We automatically collect certain information when you use our platform:</p>
+          <ul>
+            <li><strong>Device Information:</strong> IP address, browser type and version, operating system, device identifiers</li>
+            <li><strong>Usage Data:</strong> Pages visited, time spent on platform, trading activities, and interaction patterns</li>
+            <li><strong>Location Data:</strong> General geographic location based on IP address for compliance and security purposes</li>
+            <li><strong>Technical Data:</strong> Log files, error reports, and system performance data</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">1.3 Third-Party Information</h3>
+          <p>We may obtain information from third-party sources for verification and compliance purposes:</p>
+          <ul>
+            <li>Credit reporting agencies for financial verification</li>
+            <li>Identity verification services for KYC compliance</li>
+            <li>Payment processors for transaction processing</li>
+            <li>Regulatory databases for compliance screening</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Section 2: How We Use Your Information -->
+      <div class="section" id="how-we-use">
+        <h2 class="section-title">
+          <div class="section-number">2</div>
+          How We Use Your Information
+        </h2>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">2.1 Service Provision</h3>
+          <p>We use your information to provide and maintain our trading services:</p>
+          <ul>
+            <li>Account registration, verification, and management</li>
+            <li>Processing deposits, withdrawals, and trading transactions</li>
+            <li>Providing real-time market data and trading tools</li>
+            <li>Calculating and distributing trading bonuses and rewards</li>
+            <li>Managing VIP programs and special account features</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">2.2 Legal and Regulatory Compliance</h3>
+          <p>We process your information to comply with legal obligations:</p>
+          <ul>
+            <li>Know Your Customer (KYC) and Anti-Money Laundering (AML) procedures</li>
+            <li>Regulatory reporting and record-keeping requirements</li>
+            <li>Tax reporting obligations in applicable jurisdictions</li>
+            <li>Sanctions screening and politically exposed persons (PEP) checks</li>
+            <li>Market conduct surveillance and trade reporting</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">2.3 Communication and Support</h3>
+          <p>We use your contact information for:</p>
+          <ul>
+            <li>Account notifications and security alerts</li>
+            <li>Customer support and technical assistance</li>
+            <li>Market updates and educational content</li>
+            <li>Important policy and service changes</li>
+            <li>Marketing communications (with your consent)</li>
+          </ul>
+        </div>
+        
+        <div class="important-note">
+          <i class="fas fa-shield-alt"></i>
+          <div class="important-note-content">
+            <div class="important-note-title">Data Processing Legal Basis</div>
+            <p>We process your personal data based on: (1) your consent, (2) performance of our contract with you, (3) compliance with legal obligations, and (4) our legitimate interests in providing secure and efficient trading services.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Section 3: Information Sharing -->
+      <div class="section" id="information-sharing">
+        <h2 class="section-title">
+          <div class="section-number">3</div>
+          Information Sharing and Disclosure
+        </h2>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">3.1 Service Providers</h3>
+          <p>We share information with trusted third-party service providers who assist in our operations:</p>
+          <ul>
+            <li><strong>Payment Processors:</strong> For processing deposits and withdrawals</li>
+            <li><strong>Identity Verification Services:</strong> For KYC and compliance checks</li>
+            <li><strong>Cloud Infrastructure Providers:</strong> For secure data storage and processing</li>
+            <li><strong>Customer Support Tools:</strong> For providing efficient customer service</li>
+            <li><strong>Analytics Providers:</strong> For platform improvement and user experience optimization</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">3.2 Regulatory and Legal Requirements</h3>
+          <p>We may disclose your information when required by law or regulation:</p>
+          <ul>
+            <li>To regulatory authorities and government agencies</li>
+            <li>To law enforcement agencies for legitimate investigations</li>
+            <li>To tax authorities for tax compliance purposes</li>
+            <li>In response to valid legal process (subpoenas, court orders)</li>
+            <li>To prevent fraud, money laundering, or other illegal activities</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">3.3 Business Transfers</h3>
+          <p>In the event of a merger, acquisition, or sale of assets, your information may be transferred as part of the transaction. We will notify you of any such transfer and any changes to this Privacy Policy.</p>
+        </div>
+        
+        <div class="important-note">
+          <i class="fas fa-user-shield"></i>
+          <div class="important-note-content">
+            <div class="important-note-title">No Sale of Personal Data</div>
+            <p>We do not sell, rent, or lease your personal information to third parties for their marketing purposes. All data sharing is limited to the purposes described in this policy.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Section 4: Data Security -->
+      <div class="section" id="data-security">
+        <h2 class="section-title">
+          <div class="section-number">4</div>
+          Data Security
+        </h2>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">4.1 Security Measures</h3>
+          <p>We implement comprehensive security measures to protect your information:</p>
+          <ul>
+            <li><strong>Encryption:</strong> All data transmissions are encrypted using TLS 1.3 or higher</li>
+            <li><strong>Data Storage:</strong> Personal data is encrypted at rest using AES-256 encryption</li>
+            <li><strong>Access Controls:</strong> Role-based access controls limit employee access to personal data</li>
+            <li><strong>Authentication:</strong> Multi-factor authentication required for sensitive operations</li>
+            <li><strong>Monitoring:</strong> 24/7 security monitoring and intrusion detection systems</li>
+            <li><strong>Regular Audits:</strong> Independent security audits and penetration testing</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">4.2 Employee Training</h3>
+          <p>All employees with access to personal data undergo regular privacy and security training. Access is limited to those who need it for legitimate business purposes and is regularly reviewed and updated.</p>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">4.3 Incident Response</h3>
+          <p>In the unlikely event of a data breach, we have established procedures to:</p>
+          <ul>
+            <li>Contain and assess the breach within 24 hours</li>
+            <li>Notify affected users within 72 hours where required</li>
+            <li>Report to relevant data protection authorities as required</li>
+            <li>Implement additional safeguards to prevent future incidents</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Section 5: Cookies -->
+      <div class="section" id="cookies">
+        <h2 class="section-title">
+          <div class="section-number">5</div>
+          Cookies and Tracking Technologies
+        </h2>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">5.1 Types of Cookies We Use</h3>
+          <ul>
+            <li><strong>Essential Cookies:</strong> Required for basic platform functionality and security</li>
+            <li><strong>Performance Cookies:</strong> Help us understand how users interact with our platform</li>
+            <li><strong>Functional Cookies:</strong> Remember your preferences and settings</li>
+            <li><strong>Marketing Cookies:</strong> Used for targeted advertising (with your consent)</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">5.2 Managing Cookie Preferences</h3>
+          <p>You can control cookie settings through your browser or our cookie preference center. Note that disabling certain cookies may affect platform functionality.</p>
+        </div>
+      </div>
+      
+      <!-- Section 6: Your Rights -->
+      <div class="section" id="your-rights">
+        <h2 class="section-title">
+          <div class="section-number">6</div>
+          Your Rights and Choices
+        </h2>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">6.1 Data Subject Rights</h3>
+          <p>You have the following rights regarding your personal data:</p>
+          <ul>
+            <li><strong>Access:</strong> Request a copy of the personal data we hold about you</li>
+            <li><strong>Rectification:</strong> Correct inaccurate or incomplete personal data</li>
+            <li><strong>Erasure:</strong> Request deletion of your personal data (subject to legal obligations)</li>
+            <li><strong>Portability:</strong> Receive your data in a structured, commonly used format</li>
+            <li><strong>Restriction:</strong> Request limitation of processing in certain circumstances</li>
+            <li><strong>Objection:</strong> Object to processing based on legitimate interests</li>
+            <li><strong>Withdraw Consent:</strong> Withdraw consent where processing is based on consent</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">6.2 Exercising Your Rights</h3>
+          <p>To exercise any of these rights, please contact us using the information provided at the end of this policy. We will respond to your request within 30 days and may require verification of your identity.</p>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">6.3 Complaints</h3>
+          <p>If you believe we have not handled your personal data in accordance with this policy, you have the right to lodge a complaint with your local data protection authority.</p>
+        </div>
+      </div>
+      
+      <!-- Section 7: Data Retention -->
+      <div class="section" id="data-retention">
+        <h2 class="section-title">
+          <div class="section-number">7</div>
+          Data Retention
+        </h2>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">7.1 Retention Periods</h3>
+          <p>We retain your personal data for different periods depending on the purpose:</p>
+          <ul>
+            <li><strong>Account Data:</strong> For the duration of your account plus 7 years for regulatory compliance</li>
+            <li><strong>Trading Records:</strong> 7 years from the transaction date as required by financial regulations</li>
+            <li><strong>Communication Records:</strong> 3 years from the date of communication</li>
+            <li><strong>Marketing Data:</strong> Until you withdraw consent or 2 years of inactivity</li>
+            <li><strong>Website Analytics:</strong> 2 years from collection</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">7.2 Secure Deletion</h3>
+          <p>When retention periods expire, we securely delete or anonymize your personal data using industry-standard methods to ensure it cannot be recovered or reconstructed.</p>
+        </div>
+      </div>
+      
+      <!-- Section 8: International Transfers -->
+      <div class="section" id="international-transfers">
+        <h2 class="section-title">
+          <div class="section-number">8</div>
+          International Data Transfers
+        </h2>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">8.1 Cross-Border Processing</h3>
+          <p>Your personal data may be transferred to and processed in countries outside your residence for the purposes described in this policy. We ensure appropriate safeguards are in place:</p>
+          <ul>
+            <li>Adequacy decisions by relevant data protection authorities</li>
+            <li>Standard contractual clauses approved by the European Commission</li>
+            <li>Binding corporate rules for intra-group transfers</li>
+            <li>Certification schemes and codes of conduct</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">8.2 Data Processing Locations</h3>
+          <p>We primarily process data in secure facilities located in jurisdictions with strong data protection laws. A list of current processing locations is available upon request.</p>
+        </div>
+      </div>
+      
+      <!-- Section 9: Children's Privacy -->
+      <div class="section" id="children-privacy">
+        <h2 class="section-title">
+          <div class="section-number">9</div>
+          Children's Privacy
+        </h2>
+        
+        <div class="subsection">
+          <p>Our services are not intended for individuals under 18 years of age. We do not knowingly collect personal information from children under 18. If we become aware that we have collected personal data from a child under 18, we will take steps to delete such information promptly.</p>
+          
+          <p>If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately.</p>
+        </div>
+      </div>
+      
+      <!-- Section 10: Policy Updates -->
+      <div class="section" id="policy-updates">
+        <h2 class="section-title">
+          <div class="section-number">10</div>
+          Policy Updates
+        </h2>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">10.1 Notification of Changes</h3>
+          <p>We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors. When we make material changes, we will:</p>
+          <ul>
+            <li>Notify you by email at least 30 days before the changes take effect</li>
+            <li>Display a prominent notice on our platform</li>
+            <li>Update the "Last Updated" date at the top of this policy</li>
+            <li>Request your consent where required by applicable law</li>
+          </ul>
+        </div>
+        
+        <div class="subsection">
+          <h3 class="subsection-title">10.2 Continued Use</h3>
+          <p>Your continued use of our services after the effective date of any changes constitutes acceptance of the updated Privacy Policy, unless additional consent is required by law.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Contact Section -->
+    <div class="contact-section">
+      <h2 class="contact-title">Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy or our data practices, please contact us:</p>
+      
+      <div class="contact-info">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <span>privacy@mitheralfx.com</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>+1 (555) 123-4567</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>MitheralFX Data Protection Office</span>
+        </div>
+      </div>
+      
+      <div class="important-note" style="margin-top: 2rem; text-align: left;">
+        <i class="fas fa-clock"></i>
+        <div class="important-note-content">
+          <div class="important-note-title">Response Time</div>
+          <p>We will respond to privacy-related inquiries within 30 days. For urgent matters related to data breaches or security concerns, contact us immediately at security@mitheralfx.com.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Theme toggle functionality
+    function toggleTheme() {
+      const body = document.body;
+      const themeIcon = document.getElementById('theme-icon');
+      
+      body.classList.toggle('light-mode');
+      
+      if (body.classList.contains('light-mode')) {
+        themeIcon.className = 'fas fa-sun';
+        localStorage.setItem('theme', 'light');
+      } else {
+        themeIcon.className = 'fas fa-moon';
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+    
+    // Scroll to section functionality
+    function scrollToSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.scrollIntoView({ 
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    }
+    
+    // Load saved theme
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.body.classList.add('light-mode');
+        document.getElementById('theme-icon').className = 'fas fa-sun';
+      }
+      
+      // Add smooth scrolling animation to TOC items
+      const tocItems = document.querySelectorAll('.toc-item');
+      tocItems.forEach((item, index) => {
+        item.style.animationDelay = `${index * 0.1}s`;
+        item.style.animation = 'fadeInUp 0.5s ease forwards';
+      });
+    });
+    
+    // Add CSS animation for fade in effect
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

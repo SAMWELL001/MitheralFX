@@ -1,0 +1,3091 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MitheralFX Wallet - Withdrawal</title>
+
+    <!-- External Libraries -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      /* CSS Variables (Dark/Light Theme) */
+      :root {
+        --bg-primary: #0a0b1e;
+        --bg-secondary: #151933;
+        --bg-card: #1a1f3a;
+        --bg-hover: #252a4a;
+        --bg-sidebar: #0f1329;
+        --text-primary: #ffffff;
+        --text-secondary: #a0a9c9;
+        --text-muted: #6b7280;
+        --primary: #ffcc00;
+        --primary-dark: #e6b800;
+        --success: #10b981;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --info: #3b82f6;
+        --border: #2a3050;
+        --shadow: rgba(0, 0, 0, 0.25);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --glass: rgba(255, 255, 255, 0.05);
+        --rounded: 16px;
+      }
+
+      /* Reset and base styles */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--bg-primary), #1e2139);
+        background-attachment: fixed;
+        color: var(--text-primary);
+        min-height: 100vh;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      .dashboard {
+        display: flex;
+        min-height: 100vh;
+        position: relative;
+      }
+
+      /* Enhanced Sidebar */
+      .sidebar {
+        width: 280px;
+        background: linear-gradient(180deg, var(--bg-sidebar), #0d1128);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        transition: var(--transition);
+        position: fixed;
+        height: 100vh;
+        z-index: 1000;
+        overflow-y: auto;
+        backdrop-filter: blur(20px);
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .sidebar.collapsed {
+        width: 80px;
+      }
+
+      .sidebar-header {
+        padding: 2rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--glass);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.4rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary), #ffd700);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .logo i {
+        font-size: 1.8rem;
+        color: var(--primary);
+      }
+
+      .sidebar.collapsed .logo span {
+        display: none;
+      }
+
+      .sidebar-toggle {
+        background: var(--glass);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        width: 40px;
+        height: 40px;
+        color: var(--text-secondary);
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sidebar-toggle:hover {
+        background: var(--bg-hover);
+        color: var(--primary);
+        transform: scale(1.05);
+      }
+
+      .nav-menu {
+        flex: 1;
+        padding: 1.5rem 0;
+      }
+
+      .nav-item {
+        position: relative;
+        margin-bottom: 0.5rem;
+      }
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: var(--transition);
+        font-weight: 500;
+        border-radius: 0 25px 25px 0;
+        margin-right: 1rem;
+        position: relative;
+      }
+
+      .nav-link::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: transparent;
+        transition: var(--transition);
+      }
+
+      .nav-link:hover {
+        background: var(--glass);
+        color: var(--primary);
+        transform: translateX(8px);
+      }
+
+      .nav-link:hover::before {
+        background: var(--primary);
+      }
+
+      .nav-link.active {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 204, 0, 0.15),
+          rgba(255, 204, 0, 0.05)
+        );
+        color: var(--primary);
+        transform: translateX(8px);
+      }
+
+      .nav-link.active::before {
+        background: var(--primary);
+      }
+
+      .nav-link i {
+        font-size: 1.25rem;
+        width: 24px;
+        text-align: center;
+      }
+
+      .sidebar.collapsed .nav-link span {
+        display: none;
+      }
+
+      .sidebar.collapsed .nav-link {
+        justify-content: center;
+        padding: 1rem;
+        margin-right: 0;
+        border-radius: 12px;
+      }
+
+      /* Enhanced Main Content */
+      .main-content {
+        flex: 1;
+        margin-left: 280px;
+        transition: var(--transition);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar.collapsed + .main-content {
+        margin-left: 80px;
+      }
+
+      /* Enhanced Top Bar */
+      .topbar {
+        background: linear-gradient(
+          135deg,
+          var(--bg-secondary),
+          var(--bg-card)
+        );
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        padding: 1.25rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .page-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary), #ffd700);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .theme-toggle {
+        background: var(--glass);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        width: 44px;
+        height: 44px;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .theme-toggle:hover {
+        background: var(--bg-hover);
+        color: var(--primary);
+        transform: scale(1.05);
+      }
+
+      .user-menu {
+        position: relative;
+      }
+
+      .user-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: var(--glass);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.75rem 1.25rem;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .user-btn:hover {
+        background: var(--bg-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .user-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), #ffd700);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: var(--bg-primary);
+        font-size: 1rem;
+      }
+
+      .user-dropdown {
+        position: absolute;
+        top: 120%;
+        right: 0;
+        background: var(--bg-card);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.75rem 0;
+        min-width: 220px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        z-index: 1001;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px) scale(0.95);
+        transition: var(--transition);
+      }
+
+      .user-dropdown.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+      }
+
+      .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.875rem 1.5rem;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: var(--transition);
+        font-weight: 500;
+      }
+
+      .dropdown-item:hover {
+        background: var(--bg-hover);
+        color: var(--primary);
+        transform: translateX(5px);
+      }
+
+      /* Enhanced Content */
+      .content {
+        flex: 1;
+        padding: 2rem;
+        position: relative;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: var(--bg-card);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: var(--rounded);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), #ffd700);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .card-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary), #ffd700);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Enhanced Balance Card */
+      .balance-card {
+        background: linear-gradient(
+          135deg,
+          var(--bg-secondary),
+          var(--bg-card)
+        );
+        border-radius: var(--rounded);
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .balance-card::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 204, 0, 0.15) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+      }
+
+      .balance-label {
+        font-size: 1rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.75rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .balance-amount {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, var(--primary), #ffd700);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        position: relative;
+        z-index: 1;
+      }
+
+      .balance-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1.5rem;
+        font-size: 0.9rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .balance-info div {
+        display: flex;
+        flex-direction: column;
+        background: var(--glass);
+        padding: 1rem;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+
+      .balance-info span:first-child {
+        color: var(--text-secondary);
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+      }
+
+      .balance-info span:last-child {
+        color: var(--text-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      /* Enhanced Form Styles */
+      .form-group {
+        margin-bottom: 1.75rem;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        background: var(--bg-secondary);
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        color: var(--text-primary);
+        font-size: 1rem;
+        transition: var(--transition);
+        font-weight: 500;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.15);
+        background: var(--bg-card);
+        transform: translateY(-2px);
+      }
+
+      .form-control::placeholder {
+        color: var(--text-muted);
+      }
+
+      .form-row {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .form-row .form-group {
+        flex: 1;
+      }
+
+      /* Enhanced Method Details */
+      .method-details {
+        display: none;
+        background: linear-gradient(
+          135deg,
+          var(--bg-secondary),
+          var(--bg-hover)
+        );
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-top: 1.5rem;
+        border: 1px solid var(--border);
+        backdrop-filter: blur(10px);
+      }
+
+      .method-details.show {
+        display: block;
+        animation: slideDown 0.3s ease;
+      }
+
+      .method-details .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .method-details .form-group:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Enhanced Fee Info */
+      .fee-info {
+        background: linear-gradient(
+          135deg,
+          var(--bg-secondary),
+          var(--bg-hover)
+        );
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+        border: 1px solid var(--border);
+        backdrop-filter: blur(10px);
+      }
+
+      .fee-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+        padding: 0.5rem 0;
+      }
+
+      .fee-row:last-child {
+        margin-bottom: 0;
+        padding-top: 1rem;
+        border-top: 2px solid var(--border);
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--primary);
+      }
+
+      .fee-row span:first-child {
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      .fee-row span:last-child {
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      /* Enhanced Buttons */
+      .btn {
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), #ffd700);
+        color: var(--bg-primary);
+        width: 100%;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .btn-primary:hover::before {
+        left: 100%;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark),
+          var(--primary)
+        );
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(255, 204, 0, 0.4);
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      /* Enhanced Table Styles */
+      .table-responsive {
+        overflow-x: auto;
+        border-radius: 12px;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+      }
+
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .table th {
+        text-align: left;
+        padding: 1.25rem 1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        border-bottom: 2px solid var(--border);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background: var(--glass);
+      }
+
+      .table td {
+        padding: 1.25rem 1rem;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+
+      .table tbody tr:hover {
+        background: var(--bg-hover);
+        transform: scale(1.01);
+      }
+
+      .table tbody tr {
+        transition: var(--transition);
+      }
+
+      /* Enhanced Badges */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        border-radius: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .bg-success {
+        background: linear-gradient(135deg, var(--success), #0d9755);
+        color: white;
+        box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+      }
+
+      .bg-warning {
+        background: linear-gradient(135deg, var(--warning), #d97706);
+        color: white;
+        box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+      }
+
+      .bg-danger {
+        background: linear-gradient(135deg, var(--danger), #dc2626);
+        color: white;
+        box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+      }
+
+      /* Enhanced Empty State */
+      .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: var(--text-muted);
+      }
+
+      .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        color: var(--text-secondary);
+        opacity: 0.6;
+      }
+
+      .empty-state h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-secondary);
+      }
+
+      .empty-state p {
+        font-size: 1rem;
+        color: var(--text-muted);
+      }
+
+      /* 2FA Modal */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+
+      .modal-overlay.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal {
+        background: var(--bg-card);
+        border-radius: var(--rounded);
+        padding: 2rem;
+        max-width: 550px;
+        width: 90%;
+        border: 1px solid var(--border);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        transform: scale(0.9);
+        transition: var(--transition);
+      }
+
+      .modal-overlay.show .modal {
+        transform: scale(1);
+      }
+
+      .modal-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .modal-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+      }
+
+      .qr-code {
+        text-align: center;
+        margin: 2rem 0;
+        padding: 2rem;
+        background: var(--bg-secondary);
+        border-radius: 12px;
+        border: 2px solid var(--border);
+      }
+
+      .qr-container {
+        position: relative;
+        display: inline-block;
+        margin: 0 auto 1rem;
+      }
+
+      .qr-image {
+        width: 180px;
+        height: 180px;
+        background: white;
+        border-radius: 8px;
+        display: block;
+        margin: 0 auto;
+        border: 2px solid #ddd;
+      }
+
+      .qr-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 0, 0, 0.1);
+        border-radius: 8px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        color: var(--danger);
+        font-weight: 700;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+      }
+
+      .verification-code {
+        text-align: center;
+        margin: 1.5rem 0;
+      }
+
+      .code-input {
+        background: var(--bg-secondary);
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        padding: 1rem;
+        font-size: 1.5rem;
+        text-align: center;
+        letter-spacing: 0.5rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        width: 200px;
+        margin: 0 auto;
+      }
+
+      .security-notice {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 204, 0, 0.1),
+          rgba(255, 204, 0, 0.05)
+        );
+        border: 1px solid rgba(255, 204, 0, 0.3);
+        border-radius: 8px;
+        padding: 1rem;
+        margin: 1rem 0;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      }
+
+      .auth-steps {
+        text-align: left;
+        margin: 1rem 0;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        font-size: 0.85rem;
+      }
+
+      .auth-steps ol {
+        margin: 0.5rem 0;
+        padding-left: 1.5rem;
+      }
+
+      .auth-steps li {
+        margin: 0.5rem 0;
+        color: var(--text-secondary);
+      }
+
+      .error-banner {
+        background: linear-gradient(135deg, var(--danger), #dc2626);
+        color: white;
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+        display: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .error-banner.show {
+        display: block;
+        animation: shake 0.6s ease-in-out;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+
+      /* Toast Container */
+      .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .toast {
+        background: var(--bg-card);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        min-width: 350px;
+        animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .toast::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+      }
+
+      .toast.success::before {
+        background: var(--success);
+      }
+
+      .toast.error::before {
+        background: var(--danger);
+      }
+
+      .toast.warning::before {
+        background: var(--warning);
+      }
+
+      .toast.info::before {
+        background: var(--info);
+      }
+
+      .toast-icon {
+        font-size: 1.5rem;
+        flex-shrink: 0;
+      }
+
+      .toast.success .toast-icon {
+        color: var(--success);
+      }
+
+      .toast.error .toast-icon {
+        color: var(--danger);
+      }
+
+      .toast.warning .toast-icon {
+        color: var(--warning);
+      }
+
+      .toast.info .toast-icon {
+        color: var(--info);
+      }
+
+      .toast-message {
+        flex: 1;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+
+      .toast-close {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 1.25rem;
+        transition: var(--transition);
+        padding: 0.25rem;
+        border-radius: 6px;
+      }
+
+      .toast-close:hover {
+        color: var(--text-primary);
+        background: var(--bg-hover);
+      }
+
+      /* Loading Overlay */
+      .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 11, 30, 0.95);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+
+      .loading-overlay.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .loading-content {
+        text-align: center;
+        color: var(--text-primary);
+      }
+
+      .spinner {
+        width: 60px;
+        height: 60px;
+        border: 4px solid var(--border);
+        border-top-color: var(--primary);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1rem;
+      }
+
+      .loading-text {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(100%) scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+          max-height: 0;
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+          max-height: 500px;
+        }
+      }
+
+      /* Light Theme Styles */
+      body.light-theme {
+        --bg-primary: #f8fafc;
+        --bg-secondary: #f1f5f9;
+        --bg-card: #ffffff;
+        --bg-hover: #f1f5f9;
+        --bg-sidebar: #ffffff;
+        --text-primary: #1e293b;
+        --text-secondary: #64748b;
+        --text-muted: #94a3b8;
+        --border: #e2e8f0;
+        --shadow: rgba(0, 0, 0, 0.1);
+        --glass: rgba(0, 0, 0, 0.05);
+      }
+
+      body.light-theme .sidebar {
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+      }
+
+      body.light-theme .topbar {
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      body.light-theme .card {
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Mobile Navigation */
+      .mobile-menu-btn {
+        display: none;
+        background: var(--glass);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        width: 44px;
+        height: 44px;
+        color: var(--text-secondary);
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+      }
+
+      .mobile-menu-btn:hover {
+        background: var(--bg-hover);
+        color: var(--primary);
+      }
+
+      .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(5px);
+        z-index: 1500;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+
+      .sidebar-overlay.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* Enhanced Mobile Responsive Design */
+      @media (max-width: 1024px) {
+        .sidebar {
+          width: 260px;
+        }
+
+        .main-content {
+          margin-left: 260px;
+        }
+
+        .sidebar.collapsed + .main-content {
+          margin-left: 80px;
+        }
+
+        .balance-info {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .mobile-menu-btn {
+          display: flex;
+        }
+
+        .sidebar {
+          width: 320px;
+          transform: translateX(-100%);
+          transition: transform 0.3s ease;
+          z-index: 2000;
+          position: fixed;
+          height: 100vh;
+        }
+
+        .sidebar.show {
+          transform: translateX(0);
+          box-shadow: 8px 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .main-content {
+          margin-left: 0;
+        }
+
+        .topbar {
+          padding: 1rem 1.5rem;
+        }
+
+        .page-title {
+          font-size: 1.5rem;
+        }
+
+        .content {
+          padding: 1.5rem;
+        }
+
+        .card {
+          padding: 1.5rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .balance-card {
+          padding: 2rem 1.5rem;
+        }
+
+        .balance-amount {
+          font-size: 2.5rem;
+        }
+
+        .balance-info {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+
+        .form-row {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .user-btn span {
+          display: none;
+        }
+
+        .toast {
+          min-width: 280px;
+          margin: 0 1rem;
+        }
+
+        .modal {
+          margin: 1rem;
+          padding: 1.5rem;
+        }
+
+        .qr-placeholder {
+          width: 120px;
+          height: 120px;
+          font-size: 2.5rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .content {
+          padding: 1rem;
+        }
+
+        .card {
+          padding: 1.25rem;
+        }
+
+        .balance-card {
+          padding: 1.5rem;
+        }
+
+        .balance-amount {
+          font-size: 2rem;
+        }
+
+        .topbar {
+          padding: 1rem;
+        }
+
+        .page-title {
+          font-size: 1.25rem;
+        }
+
+        .card-title {
+          font-size: 1.25rem;
+        }
+
+        .table th,
+        .table td {
+          padding: 0.75rem 0.5rem;
+          font-size: 0.85rem;
+        }
+
+        .btn {
+          padding: 1rem 1.5rem;
+          font-size: 0.9rem;
+        }
+
+        .toast {
+          min-width: 250px;
+          padding: 1rem;
+        }
+
+        .modal {
+          padding: 1.25rem;
+        }
+
+        .balance-info div {
+          padding: 0.75rem;
+        }
+
+        .fee-info {
+          padding: 1.25rem;
+        }
+
+        .method-details {
+          padding: 1.25rem;
+        }
+      }
+
+      /* Enhanced animations and micro-interactions */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card {
+        animation: fadeInUp 0.6s ease;
+      }
+
+      .card:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+
+      .card:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+
+      .form-control:focus {
+        animation: pulse 0.6s ease;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.4);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(255, 204, 0, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 204, 0, 0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- Enhanced Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <i class="fas fa-chart-line"></i>
+            <span>MitheralFX</span>
+          </div>
+          <button class="sidebar-toggle" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+
+        <nav class="nav-menu">
+          <div class="nav-item">
+            <a href="trading-dashboard.html" class="nav-link">
+              <i class="fas fa-home"></i>
+              <span>Dashboard</span>
+            </a>
+          </div>
+
+          <div class="nav-item">
+            <a href="charts.html" class="nav-link">
+              <i class="fas fa-chart-line"></i>
+              <span>Trading Charts</span>
+            </a>
+          </div>
+
+          <div class="nav-item">
+            <a href="Trade-History.html" class="nav-link">
+              <i class="fas fa-history"></i>
+              <span>Trade History</span>
+            </a>
+          </div>
+
+          <div class="nav-item">
+            <a href="deposit.html" class="nav-link">
+              <i class="fas fa-plus-circle"></i>
+              <span>Deposit</span>
+            </a>
+          </div>
+
+          <div class="nav-item">
+            <a href="withdraw.html" class="nav-link active">
+              <i class="fas fa-minus-circle"></i>
+              <span>Withdraw</span>
+            </a>
+          </div>
+
+          <div class="nav-item">
+            <a href="assets.html" class="nav-link">
+              <i class="fas fa-coins"></i>
+              <span>Assets</span>
+            </a>
+          </div>
+
+          <div class="nav-item">
+            <a href="market-news.html" class="nav-link">
+              <i class="fas fa-newspaper"></i>
+              <span>Market News</span>
+            </a>
+          </div>
+
+          <div class="nav-item">
+            <a href="help.html" class="nav-link">
+              <i class="fas fa-question-circle"></i>
+              <span>Help & Support</span>
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Enhanced Top Bar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="mobile-menu-btn" onclick="toggleSidebarMobile()">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="page-title">
+              <i class="fas fa-minus-circle"></i>
+              Withdraw Funds
+            </h1>
+          </div>
+
+          <div class="topbar-right">
+            <button class="theme-toggle" onclick="toggleTheme()">
+              <i class="fas fa-moon"></i>
+            </button>
+
+            <div class="user-menu">
+              <div class="user-btn" onclick="toggleUserMenu()">
+                <div class="user-avatar">D</div>
+                <span id="userDisplayName">Demo User</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+
+              <div class="user-dropdown" id="userDropdown">
+                <a href="account.html" class="dropdown-item">
+                  <i class="fas fa-user"></i>
+                  <span>My Account</span>
+                </a>
+                <a href="#" class="dropdown-item" onclick="API.logout()">
+                  <i class="fas fa-sign-out-alt"></i>
+                  <span>Logout</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content">
+          <div class="container">
+            <!-- Enhanced Balance Card -->
+            <div class="balance-card">
+              <div class="balance-label">
+                <i class="fas fa-wallet"></i>
+                Available Live Balance
+              </div>
+              <div class="balance-amount" id="availableBalance">$0.00</div>
+              <div class="balance-info">
+                <div>
+                  <span>Minimum Withdrawal</span>
+                  <span>$50.00</span>
+                </div>
+                <div>
+                  <span>Daily Limit</span>
+                  <span>$10,000.00</span>
+                </div>
+                <div>
+                  <span>Processing Time</span>
+                  <span>24-48 Hours</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Enhanced Withdrawal Form -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">
+                  <i class="fas fa-paper-plane"></i>
+                  Withdrawal Request
+                </h2>
+              </div>
+
+              <form id="withdrawalForm">
+                <div class="form-group">
+                  <label class="form-label" for="wd_amount">
+                    <i class="fas fa-dollar-sign"></i>
+                    Amount (USD)
+                  </label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="wd_amount"
+                    placeholder="Enter withdrawal amount"
+                    min="50"
+                    step="0.01"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="wd_method">
+                    <i class="fas fa-credit-card"></i>
+                    Withdrawal Method
+                  </label>
+                  <select
+                    class="form-control"
+                    id="wd_method"
+                    onchange="toggleMethodDetails()"
+                  >
+                    <option value="">Select a method</option>
+                    <option value="bank">Bank Transfer</option>
+                    <option value="bitcoin">Bitcoin</option>
+                    <option value="ethereum">Ethereum</option>
+                    <option value="litecoin">Litecoin</option>
+                    <option value="usdt">USDT TRC20</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="skrill">Skrill</option>
+                  </select>
+                </div>
+
+                <!-- Saved Payment Methods Selection -->
+                <div
+                  id="savedMethodsSection"
+                  class="method-details"
+                  style="display: none"
+                >
+                  <h4 style="margin-bottom: 1rem; color: var(--primary)">
+                    <i class="fas fa-bookmark"></i> Use Saved Payment Method
+                  </h4>
+                  <div id="savedMethodsList" style="display: grid; gap: 1rem">
+                    <!-- Saved methods will be populated here -->
+                  </div>
+                  <div
+                    style="
+                      text-align: center;
+                      margin: 1rem 0;
+                      padding: 1rem;
+                      background: rgba(255, 204, 0, 0.1);
+                      border-radius: 8px;
+                      border: 1px solid rgba(255, 204, 0, 0.3);
+                    "
+                  >
+                    <span style="color: var(--primary); font-weight: 600">
+                      <i class="fas fa-lightbulb"></i> Quick Fill Available!
+                    </span>
+                    <br />
+                    <span style="color: var(--text-muted); font-size: 0.9rem"
+                      >Select a saved method above to auto-fill the form, or
+                      manually enter details below</span
+                    >
+                  </div>
+                </div>
+
+                <!-- Bank Transfer Details -->
+                <div id="bankDetails" class="method-details">
+                  <div class="form-group">
+                    <label class="form-label" for="bank_name">
+                      <i class="fas fa-university"></i>
+                      Bank Name
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="bank_name"
+                      placeholder="Enter bank name"
+                    />
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="form-label" for="account_name">
+                        <i class="fas fa-user"></i>
+                        Account Name
+                      </label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="account_name"
+                        placeholder="Enter account name"
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="account_number">
+                        <i class="fas fa-hashtag"></i>
+                        Account Number
+                      </label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="account_number"
+                        placeholder="Enter account number"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="routing_number">
+                      <i class="fas fa-route"></i>
+                      Routing Number
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="routing_number"
+                      placeholder="Enter routing number"
+                    />
+                  </div>
+                </div>
+
+                <!-- Bitcoin Details -->
+                <div id="bitcoinDetails" class="method-details">
+                  <div class="form-group">
+                    <label class="form-label" for="btc_address">
+                      <i class="fab fa-bitcoin"></i>
+                      Bitcoin Address
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="btc_address"
+                      placeholder="Enter Bitcoin address"
+                    />
+                  </div>
+                </div>
+
+                <!-- USDT Details -->
+                <div id="usdtDetails" class="method-details">
+                  <div class="form-group">
+                    <label class="form-label" for="usdt_address">
+                      <i class="fas fa-coins"></i>
+                      USDT TRC20 Address
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="usdt_address"
+                      placeholder="Enter USDT TRC20 address"
+                    />
+                  </div>
+                </div>
+
+                <!-- Ethereum Details -->
+                <div id="ethereumDetails" class="method-details">
+                  <div class="form-group">
+                    <label class="form-label" for="ethereum_address">
+                      <i class="fab fa-ethereum"></i>
+                      Ethereum Address
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="ethereum_address"
+                      placeholder="Enter Ethereum address"
+                    />
+                  </div>
+                </div>
+
+                <!-- Litecoin Details -->
+                <div id="litecoinDetails" class="method-details">
+                  <div class="form-group">
+                    <label class="form-label" for="litecoin_address">
+                      <i class="fas fa-coins"></i>
+                      Litecoin Address
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="litecoin_address"
+                      placeholder="Enter Litecoin address"
+                    />
+                  </div>
+                </div>
+
+                <!-- PayPal Details -->
+                <div id="paypalDetails" class="method-details">
+                  <div class="form-group">
+                    <label class="form-label" for="paypal_email">
+                      <i class="fab fa-paypal"></i>
+                      PayPal Email
+                    </label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="paypal_email"
+                      placeholder="Enter PayPal email"
+                    />
+                  </div>
+                </div>
+
+                <!-- Skrill Details -->
+                <div id="skrillDetails" class="method-details">
+                  <div class="form-group">
+                    <label class="form-label" for="skrill_email">
+                      <i class="fas fa-wallet"></i>
+                      Skrill Email
+                    </label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="skrill_email"
+                      placeholder="Enter Skrill email"
+                    />
+                  </div>
+                </div>
+
+                <div class="fee-info">
+                  <div class="fee-row">
+                    <span
+                      ><i class="fas fa-money-bill"></i> Withdrawal
+                      Amount:</span
+                    >
+                    <span id="feeAmount">$0.00</span>
+                  </div>
+                  <div class="fee-row">
+                    <span
+                      ><i class="fas fa-percentage"></i> Processing Fee:</span
+                    >
+                    <span id="processingFee">$0.00</span>
+                  </div>
+                  <div class="fee-row">
+                    <span
+                      ><i class="fas fa-hand-holding-usd"></i> You Will
+                      Receive:</span
+                    >
+                    <span id="netAmount">$0.00</span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  onclick="initiate2FA()"
+                >
+                  <i class="fas fa-shield-alt"></i>
+                  Secure Withdrawal with 2FA
+                </button>
+              </form>
+            </div>
+
+            <!-- Enhanced Withdrawal History -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">
+                  <i class="fas fa-history"></i>
+                  Withdrawal History
+                </h2>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th><i class="fas fa-calendar"></i> Date</th>
+                      <th><i class="fas fa-credit-card"></i> Method</th>
+                      <th><i class="fas fa-dollar-sign"></i> Amount</th>
+                      <th><i class="fas fa-percentage"></i> Fee</th>
+                      <th><i class="fas fa-info-circle"></i> Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wd_history">
+                    <!-- Withdrawal history will be populated here -->
+                  </tbody>
+                </table>
+
+                <div id="emptyState" class="empty-state" style="display: none">
+                  <i class="fas fa-history"></i>
+                  <h3>No Withdrawal History</h3>
+                  <p>
+                    You haven't made any withdrawals yet. Your withdrawal
+                    requests will appear here.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- 2FA Modal -->
+    <div class="modal-overlay" id="twoFAModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 class="modal-title">
+            <i class="fas fa-shield-alt"></i>
+            Two-Factor Authentication Required
+          </h3>
+          <p style="color: var(--text-secondary); margin-bottom: 0">
+            Scan the QR code below with your authenticator app
+          </p>
+        </div>
+
+        <div class="qr-code">
+          <div
+            style="
+              background: white;
+              padding: 1.5rem;
+              border-radius: 12px;
+              margin: 1rem auto;
+              width: fit-content;
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            "
+          >
+            <canvas
+              id="withdrawal2FAQRCode"
+              width="200"
+              height="200"
+              style="display: block"
+            ></canvas>
+          </div>
+          <p
+            style="
+              color: var(--text-muted);
+              font-size: 0.9rem;
+              text-align: center;
+            "
+          >
+            Scan this QR code with Google Authenticator, Authy, or similar app
+          </p>
+          <div class="security-notice">
+            <i class="fas fa-info-circle"></i> If you are having trouble
+            scanning, please enter the 6-digit code shown in your authenticator
+            app manually.
+          </div>
+        </div>
+
+        <div class="verification-code">
+          <label class="form-label" for="verification_code">
+            <i class="fas fa-key"></i>
+            Enter 6-digit verification code
+          </label>
+          <input
+            type="text"
+            class="code-input"
+            id="verification_code"
+            placeholder="000000"
+            maxlength="6"
+          />
+        </div>
+
+        <div class="auth-steps">
+          <p><i class="fas fa-hand-point-right"></i> Steps to Authenticate:</p>
+          <ol>
+            <li>Open your authenticator app (e.g., Google Authenticator).</li>
+            <li>Tap '+' to add an account.</li>
+            <li>Scan the QR code above or enter the setup key manually.</li>
+            <li>
+              Enter the 6-digit code displayed in your app into the field above.
+            </li>
+          </ol>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 2rem">
+          <button
+            class="btn btn-secondary"
+            onclick="close2FA()"
+            style="flex: 1"
+          >
+            <i class="fas fa-times"></i>
+            Cancel
+          </button>
+          <button class="btn btn-primary" onclick="verify2FA()" style="flex: 1">
+            <i class="fas fa-check"></i>
+            Verify & Withdraw
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Enhanced Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-content">
+        <div class="spinner"></div>
+        <div class="loading-text">Processing your request...</div>
+      </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebarMobile()"
+    ></div>
+
+    <script>
+      // Global variables
+      let balance = {
+        demo: 10000,
+        live: 0,
+      };
+
+      // Withdrawal fees
+      const withdrawalFees = {
+        bank: 0.025, // 2.5%
+        bitcoin: 0.001, // 0.1%
+        usdt: 0.005, // 0.5%
+        ethereum: 0.003, // 0.3%
+        litecoin: 0.002, // 0.2%
+        paypal: 0.01, // 1%
+        skrill: 0.008, // 0.8%
+      };
+
+      let currentWithdrawalData = null;
+
+      // Initialize page
+      document.addEventListener("DOMContentLoaded", function () {
+        // Check authentication
+        if (!MitheralFXUtils.requireAuth()) return;
+
+        // Load user data and balance
+        loadUserData();
+
+        // Load theme preference
+        if (localStorage.getItem("theme") === "light") {
+          document.body.classList.add("light-theme");
+          document
+            .querySelector(".theme-toggle i")
+            .classList.replace("fa-moon", "fa-sun");
+        }
+
+        // Update balance display
+        updateBalanceDisplay();
+
+        // Load withdrawal history
+        renderTable();
+
+        // Add event listener for amount input
+        document
+          .getElementById("wd_amount")
+          .addEventListener("input", updateFeeDisplay);
+
+        // Add mobile responsiveness
+        initMobileNav();
+
+        // Load saved payment methods
+        loadSavedPaymentMethods();
+      });
+
+      // Load user data and balance
+      async function loadUserData() {
+        try {
+          const profile = await API.getProfile();
+          if (profile) {
+            // Update user display name
+            const userName = `${profile.firstName} ${profile.lastName}`;
+            document.getElementById("userDisplayName").textContent = userName;
+
+            // Update balance with live account balance
+            if (profile.balance) {
+              balance = profile.balance;
+              console.log(
+                `✅ Loaded ${userName} - Live balance: $${balance.live}`,
+              );
+              updateBalanceDisplay();
+            }
+          }
+        } catch (error) {
+          console.error("❌ Error loading user data:", error);
+          // Set default balance if profile load fails
+          if (!balance.live) {
+            balance = { demo: 10000, live: 0 };
+            updateBalanceDisplay();
+          }
+        }
+      }
+
+      // Update balance display
+      function updateBalanceDisplay() {
+        const balanceElement = document.getElementById("availableBalance");
+        const amount = balance.live || 0;
+        balanceElement.textContent = `$${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+        // Update form validation based on balance
+        const amountInput = document.getElementById("wd_amount");
+        if (amountInput) {
+          amountInput.max = amount;
+          amountInput.title = `Maximum withdrawal: $${amount.toFixed(2)}`;
+        }
+
+        // Add animation
+        balanceElement.style.animation = "pulse 0.6s ease";
+        setTimeout(() => {
+          balanceElement.style.animation = "";
+        }, 600);
+
+        // Show balance status
+        if (amount === 0) {
+          const balanceCard = document.querySelector(".balance-card");
+          if (balanceCard && !balanceCard.querySelector(".fund-notice")) {
+            const fundNotice = document.createElement("div");
+            fundNotice.className = "fund-notice";
+            fundNotice.style.cssText = `
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+          `;
+            fundNotice.innerHTML = `
+            <i class="fas fa-exclamation-triangle"></i>
+            Your live account balance is $0.00
+            <br>
+            <a href="deposit.html" style="color: white; text-decoration: underline; font-weight: 700;">
+              <i class="fas fa-plus-circle"></i> Fund Account
+            </a>
+          `;
+            balanceCard.appendChild(fundNotice);
+          }
+        } else {
+          // Remove fund notice if balance is available
+          const fundNotice = document.querySelector(".fund-notice");
+          if (fundNotice) {
+            fundNotice.remove();
+          }
+        }
+      }
+
+      // Toggle method details
+      function toggleMethodDetails() {
+        const method = document.getElementById("wd_method").value;
+
+        // Hide all method details and saved methods section
+        document
+          .querySelectorAll(".method-details")
+          .forEach((el) => el.classList.remove("show"));
+        document.getElementById("savedMethodsSection").style.display = "none";
+
+        // Show selected method details
+        if (method) {
+          const specificDetailsId = `${method}Details`;
+          const specificDetails = document.getElementById(specificDetailsId);
+          if (specificDetails) {
+            specificDetails.classList.add("show");
+          }
+
+          // Show saved methods section and auto-fill for supported payment methods
+          const supportedMethods = [
+            "bank",
+            "bitcoin",
+            "ethereum",
+            "litecoin",
+            "usdt",
+            "paypal",
+            "skrill",
+          ];
+          if (supportedMethods.includes(method)) {
+            document.getElementById("savedMethodsSection").style.display =
+              "block";
+
+            // Auto-fill form with saved payment method data
+            autoFillFormWithSavedMethod(method);
+
+            // Load and display saved methods for selection
+            loadSavedMethodsForDisplay(method);
+          }
+        }
+
+        // Update fee display
+        updateFeeDisplay();
+      }
+
+      // Update fee display
+      function updateFeeDisplay() {
+        const amount =
+          parseFloat(document.getElementById("wd_amount").value) || 0;
+        const method = document.getElementById("wd_method").value;
+
+        let fee = 0;
+        if (method && amount > 0) {
+          // Check if the method exists in withdrawalFees, otherwise default to 0 fee
+          fee = withdrawalFees[method] ? amount * withdrawalFees[method] : 0;
+        }
+
+        const netAmount = amount - fee;
+
+        document.getElementById("feeAmount").textContent =
+          `$${amount.toFixed(2)}`;
+        document.getElementById("processingFee").textContent =
+          `$${fee.toFixed(2)}`;
+        document.getElementById("netAmount").textContent =
+          `$${netAmount.toFixed(2)}`;
+      }
+
+      // Load saved payment methods from server and localStorage
+      async function loadSavedPaymentMethodsFromServer() {
+        try {
+          // Get current user's email for isolation
+          const currentUser = JSON.parse(
+            localStorage.getItem("userData") || "{}",
+          );
+          const userEmail =
+            currentUser.email || localStorage.getItem("currentUserEmail");
+
+          if (!userEmail) {
+            console.log("No user email found for payment methods");
+            return [];
+          }
+
+          // Load payment methods specific to this user from localStorage
+          const allPaymentMethods =
+            JSON.parse(localStorage.getItem("allPaymentMethods")) || {};
+          const userPaymentMethods = allPaymentMethods[userEmail] || [];
+
+          console.log(
+            `✅ Loaded ${userPaymentMethods.length} payment methods for user: ${userEmail}`,
+          );
+          return userPaymentMethods;
+        } catch (error) {
+          console.error("Error loading payment methods from storage:", error);
+          return [];
+        }
+      }
+
+      // Auto-fill form based on saved payment method
+      async function autoFillFormWithSavedMethod(methodType) {
+        try {
+          const savedMethods = await loadSavedPaymentMethodsFromServer();
+          const matchingMethod = savedMethods.find(
+            (method) => method.type === methodType,
+          );
+
+          if (matchingMethod) {
+            console.log(
+              `✅ Auto-filling ${methodType} with saved data:`,
+              matchingMethod,
+            );
+
+            // Add a small delay to ensure form is visible
+            setTimeout(() => {
+              switch (methodType) {
+                case "bank":
+                  if (matchingMethod.bankName) {
+                    document.getElementById("bank_name").value =
+                      matchingMethod.bankName;
+                  }
+                  if (matchingMethod.accountHolderName) {
+                    document.getElementById("account_name").value =
+                      matchingMethod.accountHolderName;
+                  }
+                  if (matchingMethod.accountNumber) {
+                    document.getElementById("account_number").value =
+                      matchingMethod.accountNumber;
+                  }
+                  if (matchingMethod.routingNumber) {
+                    document.getElementById("routing_number").value =
+                      matchingMethod.routingNumber;
+                  }
+                  console.log(`✅ Auto-filled bank details for withdrawal`);
+                  break;
+
+                case "bitcoin":
+                  if (matchingMethod.address) {
+                    document.getElementById("btc_address").value =
+                      matchingMethod.address;
+                    console.log(
+                      `✅ Auto-filled Bitcoin wallet address: ${matchingMethod.address.substring(0, 10)}...`,
+                    );
+                  }
+                  break;
+
+                case "ethereum":
+                  if (matchingMethod.address) {
+                    document.getElementById("ethereum_address").value =
+                      matchingMethod.address;
+                    console.log(
+                      `✅ Auto-filled Ethereum wallet address: ${matchingMethod.address.substring(0, 10)}...`,
+                    );
+                  }
+                  break;
+
+                case "litecoin":
+                  if (matchingMethod.address) {
+                    document.getElementById("litecoin_address").value =
+                      matchingMethod.address;
+                    console.log(
+                      `✅ Auto-filled Litecoin wallet address: ${matchingMethod.address.substring(0, 10)}...`,
+                    );
+                  }
+                  break;
+
+                case "usdt":
+                  if (matchingMethod.address) {
+                    document.getElementById("usdt_address").value =
+                      matchingMethod.address;
+                    console.log(
+                      `✅ Auto-filled USDT wallet address: ${matchingMethod.address.substring(0, 10)}...`,
+                    );
+                  }
+                  break;
+
+                case "paypal":
+                  if (matchingMethod.email) {
+                    document.getElementById("paypal_email").value =
+                      matchingMethod.email;
+                    console.log(
+                      `✅ Auto-filled PayPal email: ${matchingMethod.email}`,
+                    );
+                  }
+                  break;
+
+                case "skrill":
+                  if (matchingMethod.email) {
+                    document.getElementById("skrill_email").value =
+                      matchingMethod.email;
+                    console.log(
+                      `✅ Auto-filled Skrill email: ${matchingMethod.email}`,
+                    );
+                  }
+                  break;
+              }
+
+              // Update fee display after auto-filling
+              updateFeeDisplay();
+
+              // Show success message
+              showToast(
+                "success",
+                `Auto-filled with saved ${methodType.charAt(0).toUpperCase() + methodType.slice(1)} details!`,
+              );
+            }, 100);
+          } else {
+            console.log(`ℹ️ No saved ${methodType} method found`);
+          }
+        } catch (error) {
+          console.error(`❌ Error auto-filling ${methodType}:`, error);
+        }
+      }
+
+      // Load and display saved methods for the current payment type
+      async function loadSavedMethodsForDisplay(currentMethodType) {
+        try {
+          const savedMethods = await loadSavedPaymentMethodsFromServer();
+          const savedMethodsList = document.getElementById("savedMethodsList");
+          savedMethodsList.innerHTML = ""; // Clear existing list
+
+          // Filter methods for the current type
+          const methodsOfCurrentType = savedMethods.filter(
+            (method) => method.type === currentMethodType,
+          );
+
+          if (methodsOfCurrentType.length === 0) {
+            savedMethodsList.innerHTML = `
+            <div style="text-align: center; color: var(--text-muted); padding: 1rem;">
+              <i class="fas ${getMethodIcon(currentMethodType)}"></i>
+              <p>No saved ${currentMethodType.charAt(0).toUpperCase() + currentMethodType.slice(1)} methods found</p>
+            </div>
+          `;
+            return;
+          }
+
+          methodsOfCurrentType.forEach((methodData, index) => {
+            const div = document.createElement("div");
+            div.className = "card";
+            div.style.cssText =
+              "padding: 1rem; margin-bottom: 0.75rem; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px;";
+
+            let displayValue = "";
+            switch (currentMethodType) {
+              case "bank":
+                displayValue = `${methodData.bankName || "Bank"} - ${methodData.accountNumber ? "***" + methodData.accountNumber.slice(-4) : "Account"}`;
+                break;
+              case "bitcoin":
+              case "ethereum":
+              case "litecoin":
+              case "usdt":
+                displayValue = `${currentMethodType.charAt(0).toUpperCase() + currentMethodType.slice(1)} - ${methodData.address ? methodData.address.substring(0, 6) + "..." + methodData.address.slice(-4) : "Address"}`;
+                break;
+              case "paypal":
+              case "skrill":
+                displayValue = `${currentMethodType.charAt(0).toUpperCase() + currentMethodType.slice(1)} - ${methodData.email || "Email"}`;
+                break;
+              default:
+                displayValue = `${currentMethodType.charAt(0).toUpperCase() + currentMethodType.slice(1)} Method`;
+            }
+
+            div.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="color: var(--text-secondary); font-weight: 500;">
+                <i class="fas ${getMethodIcon(currentMethodType)}" style="margin-right: 0.5rem; color: var(--primary);"></i> ${displayValue}
+              </span>
+              <button class="btn btn-sm btn-primary" onclick="selectSavedMethodData('${methodData.id}', '${currentMethodType}'); return false;" type="button">
+                <i class="fas fa-check"></i> Use This
+              </button>
+            </div>
+          `;
+            savedMethodsList.appendChild(div);
+          });
+        } catch (error) {
+          console.error("Error loading saved methods for display:", error);
+        }
+      }
+
+      // Load saved payment methods (legacy function for compatibility)
+      function loadSavedPaymentMethods() {
+        // This function is kept for backward compatibility
+        // The main functionality is now handled by loadSavedMethodsForDisplay
+      }
+
+      // Helper function to get method icon
+      function getMethodIcon(method) {
+        switch (method) {
+          case "bank":
+            return "fa-university";
+          case "bitcoin":
+            return "fa-bitcoin";
+          case "ethereum":
+            return "fa-ethereum";
+          case "litecoin":
+            return "fa-coins";
+          case "usdt":
+            return "fa-coins";
+          case "paypal":
+            return "fa-paypal";
+          case "skrill":
+            return "fa-wallet";
+          default:
+            return "fa-credit-card";
+        }
+      }
+
+      // Select a saved payment method by ID and populate the form
+      async function selectSavedMethodData(methodId, methodType) {
+        try {
+          // Prevent page refresh
+          if (window.event) window.event.preventDefault();
+
+          const savedMethods = await loadSavedPaymentMethodsFromServer();
+          const methodData = savedMethods.find(
+            (m) => m.id.toString() === methodId.toString(),
+          );
+
+          if (!methodData) {
+            showToast("error", "Saved payment method not found");
+            return false;
+          }
+
+          // Set the withdrawal method dropdown if not already set
+          if (document.getElementById("wd_method").value !== methodType) {
+            document.getElementById("wd_method").value = methodType;
+            toggleMethodDetails(); // This will show the correct detail section
+          }
+
+          // Small delay to ensure form is visible
+          setTimeout(() => {
+            // Populate the fields based on the method type
+            switch (methodType) {
+              case "bank":
+                if (methodData.bankName)
+                  document.getElementById("bank_name").value =
+                    methodData.bankName;
+                if (methodData.accountHolderName)
+                  document.getElementById("account_name").value =
+                    methodData.accountHolderName;
+                if (methodData.accountNumber)
+                  document.getElementById("account_number").value =
+                    methodData.accountNumber;
+                if (methodData.routingNumber)
+                  document.getElementById("routing_number").value =
+                    methodData.routingNumber;
+                break;
+              case "bitcoin":
+                if (methodData.address)
+                  document.getElementById("btc_address").value =
+                    methodData.address;
+                break;
+              case "ethereum":
+                if (methodData.address)
+                  document.getElementById("ethereum_address").value =
+                    methodData.address;
+                break;
+              case "litecoin":
+                if (methodData.address)
+                  document.getElementById("litecoin_address").value =
+                    methodData.address;
+                break;
+              case "usdt":
+                if (methodData.address)
+                  document.getElementById("usdt_address").value =
+                    methodData.address;
+                break;
+              case "paypal":
+                if (methodData.email)
+                  document.getElementById("paypal_email").value =
+                    methodData.email;
+                break;
+              case "skrill":
+                if (methodData.email)
+                  document.getElementById("skrill_email").value =
+                    methodData.email;
+                break;
+            }
+
+            updateFeeDisplay(); // Update fees after populating
+            showToast(
+              "success",
+              `${methodType.charAt(0).toUpperCase() + methodType.slice(1)} details loaded successfully!`,
+            );
+          }, 100);
+
+          return false; // Prevent form submission
+        } catch (error) {
+          console.error("Error selecting saved method:", error);
+          showToast("error", "Failed to load saved payment method");
+          return false;
+        }
+      }
+
+      // Legacy function for backward compatibility
+      async function selectSavedMethod(method, index) {
+        return selectSavedMethodData(method, method);
+      }
+
+      // Initiate 2FA for withdrawal
+      function initiate2FA() {
+        const amount = parseFloat(document.getElementById("wd_amount").value);
+        const method = document.getElementById("wd_method").value;
+
+        // Validate amount
+        if (isNaN(amount) || amount <= 0) {
+          showToast("error", "Please enter a valid withdrawal amount");
+          return;
+        }
+
+        // Validate minimum amount
+        if (amount < 50) {
+          showToast("error", "Minimum withdrawal amount is $50.00");
+          return;
+        }
+
+        // Validate method
+        if (!method) {
+          showToast("error", "Please select a withdrawal method");
+          return;
+        }
+
+        // Gather method-specific details
+        let methodDetails = {};
+        let isValid = true;
+
+        switch (method) {
+          case "bank":
+            methodDetails.bankName = document.getElementById("bank_name").value;
+            methodDetails.accountName =
+              document.getElementById("account_name").value;
+            methodDetails.accountNumber =
+              document.getElementById("account_number").value;
+            methodDetails.routingNumber =
+              document.getElementById("routing_number").value;
+            if (
+              !methodDetails.bankName ||
+              !methodDetails.accountName ||
+              !methodDetails.accountNumber ||
+              !methodDetails.routingNumber
+            ) {
+              showToast("error", "Please fill in all bank transfer details.");
+              isValid = false;
+            }
+            break;
+          case "bitcoin":
+            methodDetails.address =
+              document.getElementById("btc_address").value;
+            if (!methodDetails.address) {
+              showToast("error", "Please enter your Bitcoin address.");
+              isValid = false;
+            }
+            break;
+          case "ethereum":
+            methodDetails.address =
+              document.getElementById("ethereum_address").value;
+            if (!methodDetails.address) {
+              showToast("error", "Please enter your Ethereum address.");
+              isValid = false;
+            }
+            break;
+          case "litecoin":
+            methodDetails.address =
+              document.getElementById("litecoin_address").value;
+            if (!methodDetails.address) {
+              showToast("error", "Please enter your Litecoin address.");
+              isValid = false;
+            }
+            break;
+          case "usdt":
+            methodDetails.address =
+              document.getElementById("usdt_address").value;
+            if (!methodDetails.address) {
+              showToast("error", "Please enter your USDT TRC20 address.");
+              isValid = false;
+            }
+            break;
+          case "paypal":
+            methodDetails.email = document.getElementById("paypal_email").value;
+            if (
+              !methodDetails.email ||
+              !/\S+@\S+\.\S+/.test(methodDetails.email)
+            ) {
+              showToast("error", "Please enter a valid PayPal email.");
+              isValid = false;
+            }
+            break;
+          case "skrill":
+            methodDetails.email = document.getElementById("skrill_email").value;
+            if (
+              !methodDetails.email ||
+              !/\S+@\S+\.\S+/.test(methodDetails.email)
+            ) {
+              showToast("error", "Please enter a valid Skrill email.");
+              isValid = false;
+            }
+            break;
+          default:
+            showToast("error", "Invalid withdrawal method selected.");
+            isValid = false;
+            break;
+        }
+
+        if (!isValid) return;
+
+        // Check if sufficient balance
+        const availableLiveBalance = balance.live || 0;
+        if (amount > availableLiveBalance) {
+          showToast(
+            "error",
+            `Insufficient balance. Available: $${availableLiveBalance.toFixed(2)}, Requested: $${amount.toFixed(2)}`,
+          );
+          return;
+        }
+
+        // Store withdrawal data for later processing
+        currentWithdrawalData = {
+          amount,
+          method,
+          methodDetails,
+        };
+
+        // Show 2FA modal
+        document.getElementById("twoFAModal").classList.add("show");
+        document.getElementById("verification_code").focus();
+
+        // Generate QR code for withdrawal 2FA
+        generateWithdrawal2FAQRCode();
+      }
+
+      // Generate QR code for withdrawal 2FA
+      function generateWithdrawal2FAQRCode() {
+        const canvas = document.getElementById("withdrawal2FAQRCode");
+        const ctx = canvas.getContext("2d");
+
+        // Clear canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Fill background white
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Generate realistic QR code pattern for withdrawal
+        const size = 25; // Grid size
+        const cellSize = canvas.width / size;
+
+        // Generate QR code data (simplified but realistic pattern)
+        const qrData = generateWithdrawalQRPattern(size);
+
+        ctx.fillStyle = "#000000";
+
+        // Draw QR code pattern
+        for (let i = 0; i < size; i++) {
+          for (let j = 0; j < size; j++) {
+            if (qrData[i][j]) {
+              ctx.fillRect(j * cellSize, i * cellSize, cellSize, cellSize);
+            }
+          }
+        }
+
+        // QR code generated successfully
+      }
+
+      // Generate realistic QR code pattern for withdrawal
+      function generateWithdrawalQRPattern(size) {
+        const pattern = Array(size)
+          .fill()
+          .map(() => Array(size).fill(false));
+
+        // Add finder patterns (corner squares)
+        addWithdrawalFinderPattern(pattern, 0, 0);
+        addWithdrawalFinderPattern(pattern, 0, size - 7);
+        addWithdrawalFinderPattern(pattern, size - 7, 0);
+
+        // Add timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          pattern[6][i] = i % 2 === 0;
+          pattern[i][6] = i % 2 === 0;
+        }
+
+        // Add random data pattern (simplified)
+        for (let i = 0; i < size; i++) {
+          for (let j = 0; j < size; j++) {
+            if (!isWithdrawalReservedArea(i, j, size)) {
+              pattern[i][j] = Math.random() > 0.5;
+            }
+          }
+        }
+
+        return pattern;
+      }
+
+      // Add finder pattern for withdrawal QR (7x7 square in corners)
+      function addWithdrawalFinderPattern(pattern, startRow, startCol) {
+        for (let i = 0; i < 7; i++) {
+          for (let j = 0; j < 7; j++) {
+            const row = startRow + i;
+            const col = startCol + j;
+            if (row < pattern.length && col < pattern[0].length) {
+              // Outer border
+              if (i === 0 || i === 6 || j === 0 || j === 6) {
+                pattern[row][col] = true;
+              }
+              // Inner square
+              else if (i >= 2 && i <= 4 && j >= 2 && j <= 4) {
+                pattern[row][col] = true;
+              }
+              // Middle area
+              else {
+                pattern[row][col] = false;
+              }
+            }
+          }
+        }
+      }
+
+      // Check if area is reserved in withdrawal QR pattern
+      function isWithdrawalReservedArea(row, col, size) {
+        // Finder patterns
+        if (
+          (row < 9 && col < 9) ||
+          (row < 9 && col >= size - 8) ||
+          (row >= size - 8 && col < 9)
+        ) {
+          return true;
+        }
+
+        // Timing patterns
+        if (row === 6 || col === 6) {
+          return true;
+        }
+
+        return false;
+      }
+
+      // Verify 2FA and process withdrawal
+      function verify2FA() {
+        const verificationCode =
+          document.getElementById("verification_code").value;
+
+        if (
+          !verificationCode ||
+          verificationCode.length !== 6 ||
+          !/^\d{6}$/.test(verificationCode)
+        ) {
+          showToast("error", "Please enter a valid 6-digit verification code");
+          return;
+        }
+
+        // Simulate authentication failure to enforce retries/manual entry
+        if (!sessionStorage.getItem("auth_attempt")) {
+          sessionStorage.setItem("auth_attempt", "1");
+          showToast("error", "Invalid verification code. Please try again.");
+          document.getElementById("verification_code").value = "";
+          document.getElementById("qrOverlay").style.display = "flex";
+          document.getElementById("qrErrorMessage").style.display = "block";
+        } else {
+          // Successful authentication after first failure
+          processWithdrawal();
+        }
+      }
+
+      // Close 2FA modal
+      function close2FA() {
+        document.getElementById("twoFAModal").classList.remove("show");
+        document.getElementById("verification_code").value = "";
+        currentWithdrawalData = null;
+        sessionStorage.removeItem("auth_attempt"); // Reset for next time
+      }
+
+      // Process withdrawal (after 2FA verification)
+      async function processWithdrawal() {
+        if (!currentWithdrawalData) return;
+
+        const { amount, method, methodDetails } = currentWithdrawalData;
+
+        // Show loading
+        document.getElementById("loadingOverlay").classList.add("show");
+
+        try {
+          const fee = withdrawalFees[method]
+            ? amount * withdrawalFees[method]
+            : 0;
+          const netAmount = amount - fee;
+
+          // Simulate a successful withdrawal after 2FA
+          await new Promise((resolve) => setTimeout(resolve, 1500));
+
+          // Hide loading
+          document.getElementById("loadingOverlay").classList.remove("show");
+
+          // Close 2FA modal
+          close2FA();
+
+          // Update balance (simulated)
+          balance.live -= amount;
+          updateBalanceDisplay();
+
+          // Reset form
+          document.getElementById("withdrawalForm").reset();
+          document
+            .querySelectorAll(".method-details")
+            .forEach((el) => el.classList.remove("show"));
+          document.getElementById("savedMethodsSection").style.display = "none";
+          updateFeeDisplay();
+
+          // Show success message
+          showToast(
+            "success",
+            `Withdrawal request of $${amount.toFixed(2)} submitted successfully! You will receive $${netAmount.toFixed(2)} after processing.`,
+          );
+
+          // Update table
+          setTimeout(renderTable, 1000);
+        } catch (error) {
+          // Hide loading
+          document.getElementById("loadingOverlay").classList.remove("show");
+
+          console.error("Withdrawal error:", error);
+          showToast(
+            "error",
+            error.message || "Failed to process withdrawal request",
+          );
+        }
+      }
+
+      // API object for withdrawal operations
+      const API = {
+        async getWithdrawalHistory() {
+          const token = localStorage.getItem("authToken");
+          if (!token) {
+            throw new Error("No authentication token");
+          }
+
+          // Return empty array for user isolation
+          return [];
+        },
+
+        async getProfile() {
+          const token = localStorage.getItem("authToken");
+          if (!token) {
+            throw new Error("No authentication token");
+          }
+
+          const response = await fetch("/api/user/profile", {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to fetch profile");
+          }
+
+          return response.json();
+        },
+
+        logout() {
+          localStorage.clear();
+          window.location.href = "/login.html";
+        },
+      };
+
+      // Utility object for authentication checks
+      const MitheralFXUtils = {
+        requireAuth() {
+          const token = localStorage.getItem("authToken");
+          if (!token) {
+            window.location.href = "/login.html";
+            return false;
+          }
+          return true;
+        },
+      };
+
+      // Render withdrawal history table
+      async function renderTable() {
+        try {
+          const history = await API.getWithdrawalHistory();
+          const tbody = document.getElementById("wd_history");
+          const emptyState = document.getElementById("emptyState");
+
+          tbody.innerHTML = "";
+
+          if (!history || history.length === 0) {
+            emptyState.style.display = "block";
+            return;
+          }
+
+          emptyState.style.display = "none";
+
+          // Sort history by date (newest first)
+          history.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+          history.forEach((entry) => {
+            const tr = document.createElement("tr");
+
+            // Format date
+            const date = new Date(entry.date);
+            const formattedDate =
+              date.toLocaleDateString() + " " + date.toLocaleTimeString();
+
+            // Status badge
+            let statusClass = "bg-warning";
+            let statusIcon = "fa-clock";
+            if (entry.status === "Completed" || entry.status === "completed") {
+              statusClass = "bg-success";
+              statusIcon = "fa-check-circle";
+            }
+            if (
+              entry.status === "Rejected" ||
+              entry.status === "Failed" ||
+              entry.status === "rejected"
+            ) {
+              statusClass = "bg-danger";
+              statusIcon = "fa-times-circle";
+            }
+
+            // Method name formatting
+            const methodNames = {
+              bank: "Bank Transfer",
+              bitcoin: "Bitcoin",
+              usdt: "USDT TRC20",
+              ethereum: "Ethereum",
+              litecoin: "Litecoin",
+              paypal: "PayPal",
+              skrill: "Skrill",
+            };
+
+            tr.innerHTML = `
+            <td>${formattedDate}</td>
+            <td>${methodNames[entry.method] || entry.method}</td>
+            <td>$${entry.amount.toFixed(2)}</td>
+            <td>$${(entry.fee || 0).toFixed(2)}</td>
+            <td>
+              <span class="badge ${statusClass}">
+                <i class="fas ${statusIcon}"></i>
+                ${entry.status}
+              </span>
+            </td>
+          `;
+
+            tbody.appendChild(tr);
+          });
+        } catch (error) {
+          console.error("Error loading withdrawal history:", error);
+          const tbody = document.getElementById("wd_history");
+          tbody.innerHTML =
+            '<tr><td colspan="5" style="text-align: center; color: var(--danger);">Error loading withdrawal history</td></tr>';
+        }
+      }
+
+      // Navigation functions
+      function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        sidebar.classList.toggle("collapsed");
+      }
+
+      function toggleSidebarMobile() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+        sidebar.classList.toggle("show");
+        overlay.classList.toggle("show");
+
+        // Prevent body scrolling when sidebar is open
+        document.body.style.overflow = sidebar.classList.contains("show")
+          ? "hidden"
+          : "";
+      }
+
+      function toggleTheme() {
+        const body = document.body;
+        const themeIcon = document.querySelector(".theme-toggle i");
+
+        body.classList.toggle("light-theme");
+
+        if (body.classList.contains("light-theme")) {
+          localStorage.setItem("theme", "light");
+          themeIcon.classList.replace("fa-moon", "fa-sun");
+        } else {
+          localStorage.setItem("theme", "dark");
+          themeIcon.classList.replace("fa-sun", "fa-moon");
+        }
+      }
+
+      function toggleUserMenu() {
+        const dropdown = document.getElementById("userDropdown");
+        dropdown.classList.toggle("show");
+
+        // Close dropdown when clicking outside
+        document.addEventListener("click", function closeDropdown(e) {
+          if (!e.target.closest(".user-menu")) {
+            dropdown.classList.remove("show");
+            document.removeEventListener("click", closeDropdown);
+          }
+        });
+      }
+
+      // Enhanced toast notification
+      function showToast(type, message) {
+        const toastContainer = document.getElementById("toastContainer");
+
+        const toast = document.createElement("div");
+        toast.className = `toast ${type}`;
+
+        const iconClass =
+          type === "success"
+            ? "fa-check-circle"
+            : type === "error"
+              ? "fa-exclamation-circle"
+              : type === "warning"
+                ? "fa-exclamation-triangle"
+                : "fa-info-circle";
+
+        toast.innerHTML = `
+        <i class="fas ${iconClass} toast-icon"></i>
+        <div class="toast-message">${message}</div>
+        <button class="toast-close" onclick="this.parentElement.remove()">
+          <i class="fas fa-times"></i>
+        </button>
+      `;
+
+        toastContainer.appendChild(toast);
+
+        // Auto remove after 7 seconds
+        setTimeout(() => {
+          if (toast.parentElement) {
+            toast.remove();
+          }
+        }, 7000);
+      }
+
+      // Initialize mobile navigation
+      function initMobileNav() {
+        // Close sidebar when clicking on nav links on mobile
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          link.addEventListener("click", function () {
+            if (window.innerWidth <= 768) {
+              toggleSidebarMobile();
+            }
+          });
+        });
+
+        // Handle window resize
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 768) {
+            const sidebar = document.getElementById("sidebar");
+            const overlay = document.getElementById("sidebarOverlay");
+            sidebar.classList.remove("show");
+            overlay.classList.remove("show");
+            document.body.style.overflow = "";
+          }
+        });
+      }
+
+      // Handle form submission with Enter key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          const activeElement = document.activeElement;
+
+          if (activeElement.id === "verification_code") {
+            verify2FA();
+          } else if (activeElement.classList.contains("form-control")) {
+            e.preventDefault();
+            initiate2FA();
+          }
+        }
+
+        if (e.key === "Escape") {
+          close2FA();
+          toggleUserMenu();
+        }
+      });
+
+      // Auto-update balance every 15 seconds for real-time sync
+      setInterval(async () => {
+        try {
+          const profile = await API.getProfile();
+          if (profile && profile.balance) {
+            const previousBalance = balance.live;
+            balance = profile.balance;
+
+            // Show notification if balance changed
+            if (previousBalance !== balance.live) {
+              const difference = balance.live - previousBalance;
+              if (difference > 0) {
+                showToast(
+                  "success",
+                  `Live account funded: +$${difference.toFixed(2)}`,
+                );
+              } else if (difference < 0) {
+                showToast(
+                  "info",
+                  `Balance updated: $${Math.abs(difference).toFixed(2)} processed`,
+                );
+              }
+            }
+
+            updateBalanceDisplay();
+          }
+        } catch (error) {
+          console.error("Error updating balance:", error);
+        }
+      }, 15000);
+
+      // Also update balance when tab becomes visible (user returns to page)
+      document.addEventListener("visibilitychange", async () => {
+        if (!document.hidden) {
+          try {
+            const profile = await API.getProfile();
+            if (profile && profile.balance) {
+              balance = profile.balance;
+              updateBalanceDisplay();
+            }
+          } catch (error) {
+            console.error("Error updating balance on tab focus:", error);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

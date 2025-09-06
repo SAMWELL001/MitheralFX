@@ -1,0 +1,4209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MitheralFX - Account Settings</title>
+
+  <!-- External Libraries -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="/public/js/api.js"></script>
+
+  <style>
+    :root {
+      --bg-primary: #0a0b1e;
+      --bg-secondary: #151933;
+      --bg-tertiary: #1a1f3a;
+      --bg-card: #1a1f3a;
+      --bg-input: #252b4a;
+      --bg-hover: #252b4a;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --primary-gradient: linear-gradient(135deg, #3b82f6, #60a5fa, #3b82f6);
+      --success: #10b981;
+      --success-gradient: linear-gradient(135deg, #10b981, #34d399);
+      --danger: #ef4444;
+      --danger-gradient: linear-gradient(135deg, #ef4444, #f87171);
+      --warning: #f59e0b;
+      --info: #3b82f6;
+      --accent: #8b5cf6;
+      --accent-gradient: linear-gradient(135deg, #8b5cf6, #a78bfa);
+      --text-primary: #ffffff;
+      --text-secondary: #a0a9c9;
+      --text-muted: #6b7280;
+      --border: #2a3050;
+      --border-focus: rgba(59, 130, 246, 0.4);
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.3);
+      --shadow-primary: 0 8px 32px rgba(59, 130, 246, 0.2);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius: 12px;
+      --radius-lg: 16px;
+      --glow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      font-size: 16px;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 50%),
+                  radial-gradient(circle at 40% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* Header Styles */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+      position: relative;
+    }
+
+    .header-title::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--primary-gradient);
+      border-radius: 2px;
+      opacity: 0.6;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Layout */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+    }
+    
+    /* Mobile first approach */
+    @media (max-width: 1200px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      
+      .sidebar {
+        position: static;
+        order: 1;
+      }
+      
+      .content {
+        order: 2;
+      }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      height: fit-content;
+      position: sticky;
+      top: 2rem;
+      transition: var(--transition);
+    }
+
+    .sidebar:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .nav-menu {
+      list-style: none;
+    }
+
+    .nav-item {
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: var(--transition);
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 0;
+      background: var(--primary-gradient);
+      transition: var(--transition);
+      opacity: 0.1;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.1);
+    }
+
+    .nav-link:hover::before {
+      width: 4px;
+    }
+
+    .nav-link.active {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--primary);
+      box-shadow: var(--shadow-primary);
+    }
+
+    .nav-link.active::before {
+      width: 4px;
+      opacity: 1;
+    }
+
+    /* Content Area */
+    .content {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .content:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Profile Section */
+    .profile-section {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      padding: 2.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--primary-gradient);
+      opacity: 0.6;
+    }
+
+    .profile-avatar-container {
+      position: relative;
+    }
+
+    .profile-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid transparent;
+      background: var(--primary-gradient);
+      padding: 4px;
+      box-shadow: var(--glow), var(--shadow);
+      transition: var(--transition);
+    }
+
+    .profile-avatar:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.5), var(--shadow-hover);
+    }
+
+    .avatar-upload {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: var(--primary);
+      color: var(--bg-primary);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .avatar-upload:hover {
+      transform: scale(1.1);
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-name {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .profile-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .profile-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .detail-label {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .detail-value {
+      font-weight: 600;
+    }
+
+    .account-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--primary-gradient);
+      color: var(--bg-primary);
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-primary);
+      transition: var(--transition);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .account-badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+    }
+
+    /* Settings Sections */
+    .settings-section {
+      margin-bottom: 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .section-title i {
+      color: var(--primary);
+      padding: 0.75rem;
+      background: rgba(255, 215, 0, 0.1);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 2px;
+      background: var(--primary-gradient);
+      border-radius: 2px;
+    }
+
+    /* Form Styles */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      color: var(--text-primary);
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.15), var(--shadow-primary);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .form-input:hover {
+      border-color: rgba(255, 215, 0, 0.3);
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .form-textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .form-checkbox input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    /* Button Styles */
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary-gradient);
+      background-size: 200% 200%;
+      color: var(--bg-primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-primary:hover {
+      background-position: right center;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-primary), 0 8px 25px rgba(255, 215, 0, 0.4);
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-secondary {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #d32f2f;
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+    }
+
+    .btn-icon {
+      padding: 0.5rem;
+      border-radius: 6px;
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #ffc107, #ffb300);
+      color: #212529;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-warning:hover {
+      background: linear-gradient(135deg, #ffb300, #ff8f00);
+      transform: translateY(-2px);
+    }
+
+    /* Payment Methods */
+    .payment-methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .payment-method {
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .payment-method:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .payment-method.active {
+      border-color: var(--primary);
+      background: rgba(255, 204, 0, 0.1);
+    }
+
+    .payment-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .saved-payments {
+      margin-top: 2rem;
+    }
+
+    .saved-payment {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      background: var(--bg-input);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+    }
+
+    .payment-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .payment-type {
+      font-weight: 600;
+    }
+
+    .payment-number {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    /* Security Section */
+    .security-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: var(--transition);
+    }
+
+    .security-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .security-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .security-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--bg-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .security-details h4 {
+      margin-bottom: 0.25rem;
+    }
+
+    .security-details p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+    }
+
+    .security-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .status-active {
+      background: var(--success);
+    }
+
+    .status-inactive {
+      background: var(--danger);
+    }
+
+    .sessions-list {
+      margin-top: 1rem;
+    }
+
+    .session-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .session-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .session-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 204, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+
+    .session-details h4 {
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .session-details p {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .session-badge {
+      padding: 0.25rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .current-session {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--success);
+    }
+
+    .loading-sessions {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 1rem;
+    }
+
+
+    /* Danger Zone */
+    .danger-zone {
+      background: rgba(239, 68, 68, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .danger-zone::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--danger-gradient);
+      opacity: 0.8;
+    }
+
+    .danger-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .danger-header i {
+      font-size: 2rem;
+      color: var(--danger);
+    }
+
+    .danger-header h3 {
+      color: var(--danger);
+    }
+
+    .danger-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .danger-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 2rem;
+      flex: 1;
+      min-width: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .danger-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .danger-info h4 {
+      color: var(--danger);
+      margin-bottom: 0.5rem;
+    }
+
+    .danger-info p {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .danger-actions .btn-danger,
+    .danger-actions .btn-warning {
+      width: auto;
+      align-self: flex-end;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      border: none;
+      font-size: 0.875rem;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #ffc107, #ffb300);
+      color: #212529;
+    }
+
+    .btn-warning:hover {
+      background: linear-gradient(135deg, #ffb300, #ff8f00);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 193, 7, 0.3);
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: var(--primary);
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .settings-section {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .settings-section:nth-child(odd) {
+      animation-delay: 0.1s;
+    }
+
+    .settings-section:nth-child(even) {
+      animation-delay: 0.2s;
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: relative;
+      display: inline-block;
+    }
+
+    .tooltip .tooltiptext {
+      visibility: hidden;
+      width: 200px;
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      text-align: center;
+      border-radius: 6px;
+      padding: 0.5rem;
+      position: absolute;
+      z-index: 1;
+      bottom: 125%;
+      left: 50%;
+      margin-left: -100px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      font-size: 0.875rem;
+      box-shadow: var(--shadow);
+    }
+
+    .tooltip:hover .tooltiptext {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      margin: 5% auto;
+      padding: 0;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      width: 90%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .close {
+      color: var(--text-secondary);
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .close:hover {
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+      .container {
+        padding: 1rem;
+      }
+      
+      .main-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .sidebar {
+        position: static;
+        padding: 1.5rem;
+        order: -1;
+        background: var(--bg-card);
+        margin-bottom: 1rem;
+        border: 1px solid var(--border);
+      }
+      
+      .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+      
+      .header-title {
+        font-size: 2rem;
+      }
+      
+      .profile-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+        padding: 2rem 1rem;
+      }
+      
+      .profile-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        justify-content: center;
+      }
+
+      .nav-menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.75rem;
+        padding: 0.5rem 0;
+      }
+
+      .nav-item {
+        margin-bottom: 0;
+      }
+
+      .nav-link {
+        white-space: nowrap;
+        padding: 0.75rem;
+        font-size: 0.875rem;
+        border-radius: 12px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        text-align: center;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+      }
+
+      .content {
+        padding: 1.5rem;
+      }
+
+      .header {
+        padding: 1rem 0;
+        text-align: center;
+      }
+
+      .header-title {
+        font-size: 1.75rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 1rem;
+        margin-top: 0;
+      }
+
+      .main-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      
+      .header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
+      }
+      
+      .header-title {
+        font-size: 2rem;
+      }
+      
+      .profile-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1.5rem;
+        gap: 1.5rem;
+      }
+      
+      .profile-details {
+        justify-content: center;
+        gap: 1rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+      
+      .content {
+        padding: 1.5rem;
+      }
+      
+      /* Form improvements for mobile */
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      
+      .btn {
+        padding: 0.875rem 1.5rem;
+        min-height: 44px;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 280px;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.3s ease;
+        overflow-y: auto;
+      }
+
+      .sidebar.show {
+        left: 0;
+        box-shadow: 2px 0 20px rgba(0, 0, 0, 0.5);
+      }
+
+      .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-overlay.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--bg-card);
+        padding: 1rem;
+        border-radius: var(--radius);
+        margin-bottom: 1rem;
+        border: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-hover);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        width: 40px;
+        height: 40px;
+        color: var(--text-primary);
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .mobile-menu-btn:hover {
+        background: var(--primary);
+        color: var(--bg-primary);
+      }
+
+      .header-title {
+        font-size: 1.25rem;
+        background: linear-gradient(135deg, var(--primary), #ffd700);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .header-right {
+        gap: 0.5rem;
+      }
+
+      .content {
+        padding: 1rem;
+        border-radius: 16px;
+        margin-top: 0;
+      }
+
+      .profile-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+        gap: 1.5rem;
+      }
+
+      .profile-avatar {
+        width: 100px;
+        height: 100px;
+        box-shadow: 0 8px 24px rgba(255, 204, 0, 0.4);
+      }
+
+      .profile-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .profile-detail {
+        background: var(--bg-input);
+        padding: 1rem;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        text-align: center;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        padding: 1rem;
+        font-size: 16px; /* Prevents zoom on iOS */
+        border-radius: 12px;
+        min-height: 48px; /* Better touch targets */
+        -webkit-appearance: none;
+        appearance: none;
+      }
+
+      .btn {
+        padding: 1rem 1.5rem;
+        min-height: 48px;
+        font-size: 1rem;
+        border-radius: 12px;
+        font-weight: 600;
+        width: 100%;
+        margin-bottom: 0.5rem;
+      }
+
+      .payment-methods {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .payment-method {
+        padding: 1.5rem;
+        min-height: 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .payment-method:active {
+        transform: scale(0.98);
+      }
+
+      .saved-payment {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+        padding: 1.5rem;
+        border-radius: 12px;
+      }
+
+      .session-item,
+      .security-item {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+        padding: 1.5rem;
+        border-radius: 12px;
+      }
+
+      .security-info {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .security-icon {
+        margin: 0 auto;
+      }
+
+      .danger-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .danger-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
+        padding: 1.5rem;
+      }
+
+      .danger-actions .btn-danger,
+      .danger-actions .btn-warning {
+        width: 100%;
+        align-self: center;
+      }
+
+      .settings-section {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: var(--bg-hover);
+        border-radius: 16px;
+        border: 1px solid var(--border);
+      }
+
+      .section-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .section-title {
+        font-size: 1.125rem;
+        justify-content: center;
+      }
+
+      .modal-content {
+        margin: 1rem;
+        width: calc(100% - 2rem);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+        border-radius: 16px;
+      }
+
+      .modal-header,
+      .modal-body,
+      .modal-footer {
+        padding: 1.5rem;
+      }
+
+      .form-checkbox {
+        padding: 1rem;
+        background: var(--bg-input);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        margin-bottom: 0.75rem;
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .form-checkbox input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-right: 0.75rem;
+        flex-shrink: 0;
+      }
+
+      /* Enhanced animations for mobile */
+      .btn:active {
+        transform: translateY(1px) scale(0.98);
+      }
+
+      .nav-link:active {
+        transform: scale(0.95);
+      }
+
+      /* Improved scrolling */
+      .nav-menu {
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+      }
+
+      /* Navigation menu mobile styles */
+      .nav-menu {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem 0;
+      }
+
+      .nav-link {
+        padding: 1rem;
+        border-radius: 12px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        margin-bottom: 0.5rem;
+        text-align: left;
+        font-size: 0.95rem;
+      }
+
+      .nav-link.active {
+        background: var(--primary);
+        color: var(--bg-primary);
+        border-color: var(--primary);
+      }
+
+      .avatar-upload {
+        width: 32px;
+        height: 32px;
+        bottom: 5px;
+        right: 5px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0.75rem;
+      }
+      
+      .header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      
+      .header-title {
+        font-size: 1.75rem;
+      }
+
+      .profile-avatar {
+        width: 100px;
+        height: 100px;
+      }
+      
+      .profile-section {
+        flex-direction: column;
+        padding: 1.5rem 1rem;
+        text-align: center;
+      }
+      
+      .profile-name {
+        font-size: 1.5rem;
+      }
+
+      .profile-details {
+        flex-direction: column;
+        gap: 0.75rem;
+        justify-content: center;
+      }
+
+      .profile-detail {
+        text-align: center;
+      }
+      
+      .content {
+        padding: 1rem;
+      }
+      
+      .sidebar {
+        padding: 1rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .payment-method {
+        padding: 1rem;
+      }
+
+      .form-input, .form-select, .form-textarea, .form-control {
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: 0.875rem;
+      }
+      
+      .btn {
+        min-height: 44px;
+        padding: 0.875rem 1.5rem;
+        width: 100%;
+        margin: 0.5rem 0;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      
+      .payment-methods {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      
+      /* Modal mobile improvements */
+      .modal-content {
+        width: 95vw;
+        max-width: 400px;
+        margin: 5vh auto;
+      }
+      
+      .modal-body {
+        padding: 1rem;
+      }
+      
+      .modal-footer {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      
+      .modal-footer .btn {
+        width: 100%;
+      }
+
+      .nav-link {
+        font-size: 0.875rem;
+        padding: 0.75rem;
+        min-height: 44px;
+        touch-action: manipulation;
+      }
+      
+      /* Touch-friendly elements */
+      .avatar-upload, .btn, .nav-link {
+        min-height: 44px;
+        min-width: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Welcome Modal -->
+  <div id="welcomeModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 style="color: var(--primary);">
+          <i class="fas fa-star"></i> Welcome Back!
+        </h3>
+        <span class="close" onclick="closeWelcomeModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div style="text-align: center; padding: 1rem;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;">
+            <i class="fas fa-user-circle" style="color: var(--primary);"></i>
+          </div>
+          <h3 style="margin-bottom: 1rem; color: var(--text-primary);">Welcome to Your Account Dashboard!</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.6;">
+            Your account is ready to go. Here you can manage your personal information, 
+            security settings, payment methods, and notifications. Take a moment to review 
+            and update your profile information.
+          </p>
+          <div style="background: var(--bg-hover); padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+            <p style="color: var(--primary); font-weight: 600;">
+              <i class="fas fa-shield-alt"></i> Your account is secure and verified
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closeWelcomeModal()">
+          <i class="fas fa-check"></i> Get Started
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <header class="header">
+      <div class="header-left">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()" style="display: none;">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1 class="header-title">Account Settings</h1>
+      </div>
+      <div class="header-right">
+        <div class="tooltip">
+          <button class="btn btn-icon btn-secondary" onclick="exportData()">
+            <i class="fas fa-download"></i>
+          </button>
+          <span class="tooltiptext">Export your data</span>
+        </div>
+        <div class="tooltip">
+          <button class="btn btn-icon btn-secondary" onclick="showHelp()">
+            <i class="fas fa-question-circle"></i>
+          </button>
+          <span class="tooltiptext">Get help</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar">
+        <nav>
+          <ul class="nav-menu">
+            <li class="nav-item">
+              <a href="#profile" class="nav-link active" onclick="scrollToSection('profile', this)">
+                <i class="fas fa-user"></i> Profile
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#personal" class="nav-link" onclick="scrollToSection('personal', this)">
+                <i class="fas fa-id-card"></i> Personal Info
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#security" class="nav-link" onclick="scrollToSection('security', this)">
+                <i class="fas fa-shield-alt"></i> Security
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#payments" class="nav-link" onclick="scrollToSection('payments', this)">
+                <i class="fas fa-credit-card"></i> Payment Methods
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#notifications" class="nav-link" onclick="scrollToSection('notifications', this)">
+                <i class="fas fa-bell"></i> Notifications
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#sessions" class="nav-link" onclick="scrollToSection('sessions', this)">
+                <i class="fas fa-laptop"></i> Active Sessions
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#danger" class="nav-link" onclick="scrollToSection('danger', this)">
+                <i class="fas fa-exclamation-triangle"></i> Danger Zone
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="content">
+        <!-- Profile Section -->
+        <section id="profile" class="settings-section">
+          <div class="profile-section">
+            <div class="profile-avatar-container">
+              <img src="https://via.placeholder.com/120" alt="Profile Avatar" class="profile-avatar" id="profileAvatar">
+              <label for="avatarUpload" class="avatar-upload">
+                <i class="fas fa-camera"></i>
+              </label>
+              <input type="file" id="avatarUpload" accept="image/*" style="display: none;" onchange="uploadAvatar(event)">
+            </div>
+
+            <div class="profile-info">
+              <h2 class="profile-name" id="profileName">John Doe</h2>
+              <div class="account-badge">
+                <i class="fas fa-crown"></i>
+                <span id="accountType">Premium Account</span>
+              </div>
+
+              <div class="profile-details">
+                <div class="profile-detail">
+                  <span class="detail-label">Account ID</span>
+                  <span class="detail-value" id="accountId">MFX982451</span>
+                </div>
+                <div class="profile-detail">
+                  <span class="detail-label">Member Since</span>
+                  <span class="detail-value" id="memberSince">Jan 2023</span>
+                </div>
+                <div class="profile-detail">
+                  <span class="detail-label">Last Login</span>
+                  <span class="detail-value" id="lastLogin">Today, 10:30 AM</span>
+                </div>
+                <div class="profile-detail">
+                  <span class="detail-label">Account Status</span>
+                  <span class="detail-value">
+                    <span class="status-indicator status-active"></span>
+                    Active
+                  </span>
+                </div>
+                <div class="profile-detail" id="referrerInfo" style="display: none;">
+                  <span class="detail-label">Referred By</span>
+                  <span class="detail-value" style="color: var(--primary);">
+                    <i class="fas fa-user-friends"></i>
+                    <span id="referrerDisplay"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Personal Information -->
+        <section id="personal" class="settings-section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <i class="fas fa-id-card"></i>
+              Personal Information
+            </h2>
+          </div>
+
+          <form id="personalInfoForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="firstName">First Name</label>
+                <input type="text" id="firstName" class="form-input" value="John">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="lastName">Last Name</label>
+                <input type="text" id="lastName" class="form-input" value="Doe">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input type="email" id="email" class="form-input" value="john.doe@example.com">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone Number</label>
+                <input type="tel" id="phone" class="form-input" value="+1 (555) 123-4567">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="dob">Date of Birth</label>
+                <input type="date" id="dob" class="form-input" value="1990-01-01">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="country">Country</label>
+                <select id="country" class="form-select">
+                  <option value="US" selected>United States</option>
+                  <option value="CA">Canada</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="AU">Australia</option>
+                  <option value="DE">Germany</option>
+                  <option value="FR">France</option>
+                  <option value="JP">Japan</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bio">Bio</label>
+              <textarea id="bio" class="form-textarea" placeholder="Tell us about yourself...">Professional trader with 5+ years of experience in forex and cryptocurrency markets.</textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="savePersonalInfo()">
+              <i class="fas fa-save"></i> Save Changes
+            </button>
+          </form>
+        </section>
+
+        <!-- Security Settings -->
+        <section id="security" class="settings-section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <i class="fas fa-shield-alt"></i>
+              Security Settings
+            </h2>
+          </div>
+
+          <div class="security-item">
+            <div class="security-info">
+              <div class="security-icon">
+                <i class="fas fa-lock"></i>
+              </div>
+              <div class="security-details">
+                <h4>Password</h4>
+                <p>Last changed 3 months ago</p>
+              </div>
+            </div>
+            <button class="btn btn-secondary" onclick="showPasswordModal()">
+              Change Password
+            </button>
+          </div>
+
+          <div class="security-item">
+            <div class="security-info">
+              <div class="security-icon">
+                <i class="fas fa-mobile-alt"></i>
+              </div>
+              <div class="security-details">
+                <h4>Two-Factor Authentication</h4>
+                <p>Add an extra layer of security to your account</p>
+              </div>
+            </div>
+            <div class="security-status">
+              <span class="status-indicator status-inactive" id="twoFactorStatus"></span>
+              <button class="btn btn-primary" id="twoFactorBtn" onclick="enable2FA()">
+                Enable
+              </button>
+            </div>
+          </div>
+
+          <div class="security-item">
+            <div class="security-info">
+              <div class="security-icon">
+                <i class="fas fa-key"></i>
+              </div>
+              <div class="security-details">
+                <h4>API Keys</h4>
+                <p>Manage your API access keys</p>
+              </div>
+            </div>
+            <button class="btn btn-secondary" onclick="manageAPIKeys()">
+              Manage Keys
+            </button>
+          </div>
+        </section>
+
+        <!-- Payment Methods -->
+        <section id="payments" class="settings-section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <i class="fas fa-credit-card"></i>
+              Payment Methods
+            </h2>
+            <button class="btn btn-primary btn-sm" onclick="showAddPaymentModal()">
+              <i class="fas fa-plus"></i> Add Method
+            </button>
+          </div>
+
+          <div class="payment-methods">
+            <div class="payment-method" onclick="selectPaymentMethod('card')">
+              <div class="payment-icon">
+                <i class="fas fa-credit-card"></i>
+              </div>
+              <div class="payment-name">Credit/Debit Card</div>
+            </div>
+
+            <div class="payment-method" onclick="selectPaymentMethod('paypal')">
+              <div class="payment-icon">
+                <i class="fab fa-paypal"></i>
+              </div>
+              <div class="payment-name">PayPal</div>
+            </div>
+
+            <div class="payment-method" onclick="selectPaymentMethod('bank')">
+              <div class="payment-icon">
+                <i class="fas fa-university"></i>
+              </div>
+              <div class="payment-name">Bank Transfer</div>
+            </div>
+
+            <div class="payment-method" onclick="selectPaymentMethod('bitcoin')">
+              <div class="payment-icon">
+                <i class="fab fa-bitcoin"></i>
+              </div>
+              <div class="payment-name">Bitcoin (BTC)</div>
+            </div>
+
+            <div class="payment-method" onclick="selectPaymentMethod('ethereum')">
+              <div class="payment-icon">
+                <i class="fab fa-ethereum"></i>
+              </div>
+              <div class="payment-name">Ethereum (ETH)</div>
+            </div>
+
+            <div class="payment-method" onclick="selectPaymentMethod('litecoin')">
+              <div class="payment-icon">
+                <i class="fas fa-coins"></i>
+              </div>
+              <div class="payment-name">Litecoin (LTC)</div>
+            </div>
+
+            <div class="payment-method" onclick="selectPaymentMethod('usdt')">
+              <div class="payment-icon">
+                <i class="fas fa-dollar-sign"></i>
+              </div>
+              <div class="payment-name">USDT (TRC20)</div>
+            </div>
+
+            <div class="payment-method" onclick="selectPaymentMethod('skrill')">
+              <div class="payment-icon">
+                <i class="fas fa-wallet"></i>
+              </div>
+              <div class="payment-name">Skrill</div>
+            </div>
+          </div>
+
+          <div class="saved-payments">
+            <h3>Saved Payment Methods</h3>
+            <div id="savedPaymentsList">
+              <!-- Saved payment methods will be loaded here -->
+            </div>
+            <div id="noPaymentMethods" style="display: none; text-align: center; padding: 2rem; color: var(--text-muted);">
+              <i class="fas fa-credit-card" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+              <p>No payment methods saved yet</p>
+              <p style="font-size: 0.9rem;">Add a payment method above to get started</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Notification Settings -->
+        <section id="notifications" class="settings-section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <i class="fas fa-bell"></i>
+              Notification Preferences
+            </h2>
+          </div>
+
+          <form id="notificationForm">
+            <div class="form-group">
+              <div class="form-checkbox">
+                <input type="checkbox" id="emailNotifications" checked>
+                <label for="emailNotifications">Email Notifications</label>
+              </div>
+              <p style="color: var(--text-secondary); font-size: 0.875rem; margin-left: 1.5rem;">
+                Receive important account updates via email
+              </p>
+            </div>
+
+            <div class="form-group">
+              <div class="form-checkbox">
+                <input type="checkbox" id="smsNotifications">
+                <label for="smsNotifications">SMS Notifications</label>
+              </div>
+              <p style="color: var(--text-secondary); font-size: 0.875rem; margin-left: 1.5rem;">
+                Get security alerts via SMS
+              </p>
+            </div>
+
+            <div class="form-group">
+              <div class="form-checkbox">
+                <input type="checkbox" id="pushNotifications" checked>
+                <label for="pushNotifications">Push Notifications</label>
+              </div>
+              <p style="color: var(--text-secondary); font-size: 0.875rem; margin-left: 1.5rem;">
+                Receive real-time notifications on your devices
+              </p>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem;">Notification Types</h3>
+
+            <div class="form-group">
+              <div class="form-checkbox">
+                <input type="checkbox" id="tradeAlerts" checked>
+                <label for="tradeAlerts">Trade Alerts</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-checkbox">
+                <input type="checkbox" id="marketUpdates" checked>
+                <label for="marketUpdates">Market Updates</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-checkbox">
+                <input type="checkbox" id="promotionalOffers">
+                <label for="promotionalOffers">Promotional Offers</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-checkbox">
+                <input type="checkbox" id="securityAlerts" checked>
+                <label for="securityAlerts">Security Alerts</label>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="saveNotificationSettings()">
+              <i class="fas fa-save"></i> Save Preferences
+            </button>
+          </form>
+        </section>
+
+        <!-- Active Sessions -->
+        <section id="sessions" class="settings-section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <i class="fas fa-desktop"></i>
+              Active Sessions
+            </h2>
+            <button class="btn btn-danger btn-sm" onclick="terminateAllOtherSessions()">
+              <i class="fas fa-sign-out-alt"></i> Terminate All Others
+            </button>
+          </div>
+          <div class="sessions-list" id="sessionsList">
+            <div class="loading-sessions">
+              <i class="fas fa-spinner fa-spin"></i> Loading your active sessions...
+            </div>
+          </div>
+        </section>
+
+        <!-- Danger Zone -->
+        <section id="danger" class="settings-section">
+          <div class="danger-zone">
+            <div class="danger-header">
+              <i class="fas fa-exclamation-triangle"></i>
+              <h3>Danger Zone</h3>
+            </div>
+
+            <p style="margin-bottom: 1.5rem;">
+              These actions are irreversible and will have permanent effects on your account. 
+              Please proceed with caution and make sure you understand the consequences.
+            </p>
+
+            <div class="danger-actions">
+              <div class="danger-item">
+                <div class="danger-info">
+                  <h4>Request Account Deletion</h4>
+                  <p>Request permanent deletion of your account and all associated data. Admin approval required.</p>
+                </div>
+                <button type="button" class="btn-danger" onclick="requestAccountDeletion()">
+                  <i class="fas fa-trash"></i>
+                  Request Deletion
+                </button>
+              </div>
+              <div class="danger-item">
+                <div class="danger-info">
+                  <h4>Freeze Account</h4>
+                  <p>Temporarily freeze your account. Only admin can unfreeze your account.</p>
+                </div>
+                <button type="button" class="btn-warning" onclick="freezeAccount()">
+                  <i class="fas fa-snowflake"></i>
+                  Freeze Account
+                </button>
+              </div>
+              <div class="danger-item">
+                <div class="danger-info">
+                  <h4>Delete Account</h4>
+                  <p>Permanently delete your account and all associated data immediately. This action cannot be undone.</p>
+                </div>
+                <button type="button" class="btn-danger" onclick="deleteAccount()">
+                  <i class="fas fa-user-times"></i>
+                  Delete Account
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Password Change Modal -->
+  <div id="passwordModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Change Password</h3>
+        <span class="close" onclick="closeModal('passwordModal')">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="passwordForm">
+          <div class="form-group">
+            <label class="form-label">Current Password</label>
+            <input type="password" id="currentPassword" class="form-input" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">New Password</label>
+            <input type="password" id="newPassword" class="form-input" required>
+            <small style="color: var(--text-secondary);">Must be at least 8 characters long</small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Confirm New Password</label>
+            <input type="password" id="confirmPassword" class="form-input" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('passwordModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="changePassword()">
+          <i class="fas fa-key"></i> Change Password
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Payment Method Modal -->
+  <div id="paymentModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="paymentModalTitle">Add Payment Method</h3>
+        <span class="close" onclick="closeModal('paymentModal')">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Payment Method Type</label>
+          <select id="paymentType" class="form-select" onchange="showPaymentForm()">
+            <option value="">Select payment method</option>
+            <option value="card">Credit/Debit Card</option>
+            <option value="paypal">PayPal</option>
+            <option value="bank">Bank Transfer</option>
+            <option value="bitcoin">Bitcoin (BTC)</option>
+            <option value="ethereum">Ethereum (ETH)</option>
+            <option value="litecoin">Litecoin (LTC)</option>
+            <option value="usdt">USDT (TRC20)</option>
+            <option value="skrill">Skrill</option>
+          </select>
+        </div>
+
+        <!-- Card Payment Form -->
+        <div id="cardForm" class="payment-form" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">Card Number</label>
+            <input type="text" id="cardNumber" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19">
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Expiry Date</label>
+              <input type="text" id="expiryDate" class="form-input" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div class="form-group">
+              <label class="form-label">CVV</label>
+              <input type="text" id="cvv" class="form-input" placeholder="123" maxlength="4">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cardholder Name</label>
+            <input type="text" id="cardholderName" class="form-input" placeholder="John Doe">
+          </div>
+        </div>
+
+        <!-- PayPal Form -->
+        <div id="paypalForm" class="payment-form" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">PayPal Email</label>
+            <input type="email" id="paypalEmail" class="form-input" placeholder="your-email@example.com">
+          </div>
+        </div>
+
+        <!-- Bank Transfer Form -->
+        <div id="bankForm" class="payment-form" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">Bank Name</label>
+            <input type="text" id="bankName" class="form-input" placeholder="Enter bank name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Account Holder Name</label>
+            <input type="text" id="accountHolderName" class="form-input" placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Account Number</label>
+            <input type="text" id="accountNumber" class="form-input" placeholder="Enter account number">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Routing Number</label>
+            <input type="text" id="routingNumber" class="form-input" placeholder="Enter routing number">
+          </div>
+          <div class="form-group">
+            <label class="form-label">SWIFT Code (for international)</label>
+            <input type="text" id="swiftCode" class="form-input" placeholder="Enter SWIFT code (optional)">
+          </div>
+        </div>
+
+        <!-- Cryptocurrency Forms -->
+        <div id="bitcoinForm" class="payment-form" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">Bitcoin Wallet Address</label>
+            <input type="text" id="bitcoinAddress" class="form-input" placeholder="Enter your Bitcoin wallet address">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Wallet Label (Optional)</label>
+            <input type="text" id="bitcoinLabel" class="form-input" placeholder="e.g., My Bitcoin Wallet">
+          </div>
+        </div>
+
+        <div id="ethereumForm" class="payment-form" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">Ethereum Wallet Address</label>
+            <input type="text" id="ethereumAddress" class="form-input" placeholder="Enter your Ethereum wallet address">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Wallet Label (Optional)</label>
+            <input type="text" id="ethereumLabel" class="form-input" placeholder="e.g., My Ethereum Wallet">
+          </div>
+        </div>
+
+        <div id="litecoinForm" class="payment-form" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">Litecoin Wallet Address</label>
+            <input type="text" id="litecoinAddress" class="form-input" placeholder="Enter your Litecoin wallet address">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Wallet Label (Optional)</label>
+            <input type="text" id="litecoinLabel" class="form-input" placeholder="e.g., My Litecoin Wallet">
+          </div>
+        </div>
+
+        <div id="usdtForm" class="payment-form" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">USDT TRC20 Wallet Address</label>
+            <input type="text" id="usdtAddress" class="form-input" placeholder="Enter your USDT TRC20 wallet address">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Wallet Label (Optional)</label>
+            <input type="text" id="usdtLabel" class="form-input" placeholder="e.g., My USDT Wallet">
+          </div>
+        </div>
+
+        <!-- Skrill Form -->
+        <div id="skrillForm" class="payment-form" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">Skrill Email</label>
+            <input type="email" id="skrillEmail" class="form-input" placeholder="your-skrill@example.com">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('paymentModal')">Cancel</button>
+        <button class="btn btn-primary" id="savePaymentBtn" onclick="addPaymentMethod()">
+          <i class="fas fa-plus"></i> Add Method
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2FA Setup Modal -->
+  <div id="twoFactorModal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3 style="color: var(--primary);">
+          <i class="fas fa-shield-alt"></i> Setup Two-Factor Authentication
+        </h3>
+        <span class="close" onclick="closeModal('twoFactorModal')">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div style="text-align: center; padding: 1rem;">
+          <div style="margin-bottom: 2rem;">
+            <h4 style="margin-bottom: 1rem; color: var(--text-primary);">Step 1: Download an Authenticator App</h4>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">
+              Download Google Authenticator, Authy, or any compatible TOTP authenticator app on your mobile device.
+            </p>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <h4 style="margin-bottom: 1rem; color: var(--text-primary);">Step 2: Scan QR Code</h4>
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; margin: 1rem auto; width: fit-content; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+              <canvas id="qrCodeCanvas" width="200" height="200" style="display: block;"></canvas>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem;">
+              Scan this QR code with your authenticator app
+            </p>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <h4 style="margin-bottom: 1rem; color: var(--text-primary);">Step 3: Enter Verification Code</h4>
+            <div class="form-group">
+              <label class="form-label" style="text-align: center; display: block;">Enter the 6-digit code from your app</label>
+              <input type="text" id="twoFactorCode" class="form-input" placeholder="000000" maxlength="6" style="text-align: center; font-size: 1.2rem; letter-spacing: 0.2rem; width: 200px; margin: 0 auto; display: block;">
+            </div>
+          </div>
+
+          <div style="background: var(--bg-hover); padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+            <p style="color: var(--info); font-weight: 600; margin-bottom: 0.5rem;">
+              <i class="fas fa-info-circle"></i> Important Security Notice
+            </p>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
+              Keep your authenticator app safe. You'll need it to log in after enabling 2FA.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('twoFactorModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="verify2FASetup()">
+          <i class="fas fa-check"></i> Enable 2FA
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      loadUserData();
+      initializeFormatters();
+      showWelcomeMessage();
+      updateMobileUI(); // Ensure mobile UI is set on load
+      loadSavedPaymentMethods(); // Load saved payment methods
+    });
+
+    // Show welcome message for first-time visitors
+    function showWelcomeMessage() {
+      const hasSeenWelcome = localStorage.getItem('hasSeenAccountWelcome');
+      if (!hasSeenWelcome) {
+        setTimeout(() => {
+          document.getElementById('welcomeModal').style.display = 'block';
+        }, 1000);
+      }
+    }
+
+    // Close welcome modal
+    function closeWelcomeModal() {
+      document.getElementById('welcomeModal').style.display = 'none';
+      localStorage.setItem('hasSeenAccountWelcome', 'true');
+    }
+
+    // Toggle sidebar for mobile view
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+
+      if (window.innerWidth <= 768) {
+        sidebar.classList.toggle('show');
+        overlay.classList.toggle('show');
+
+        // Prevent body scroll when sidebar is open
+        if (sidebar.classList.contains('show')) {
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.body.style.overflow = '';
+        }
+      }
+    }
+
+    // Show mobile menu button based on screen size
+    function updateMobileUI() {
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      if (window.innerWidth <= 768) {
+        mobileMenuBtn.style.display = 'flex';
+      } else {
+        mobileMenuBtn.style.display = 'none';
+        // Close sidebar if open when switching to desktop
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        if (sidebar.classList.contains('show')) {
+          sidebar.classList.remove('show');
+          overlay.classList.remove('show');
+          document.body.style.overflow = '';
+        }
+      }
+    }
+
+    // Handle window resize event
+    window.addEventListener('resize', updateMobileUI);
+
+    // Load user data from backend
+    async function loadUserData() {
+      try {
+        // Check authentication
+        const token = localStorage.getItem('authToken');
+        if (!token) {
+          window.location.href = '/login.html';
+          return;
+        }
+
+        // Load profile data from backend
+        const response = await fetch('/api/user/profile', {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to load profile');
+        }
+
+        const userData = await response.json();
+
+        // Update profile information
+        document.getElementById('profileName').textContent = `${userData.firstName} ${userData.lastName}`;
+        document.getElementById('firstName').value = userData.firstName || '';
+        document.getElementById('lastName').value = userData.lastName || '';
+        document.getElementById('email').value = userData.email || '';
+        document.getElementById('phone').value = userData.phone || '';
+        document.getElementById('dob').value = userData.dob || '';
+        document.getElementById('country').value = userData.country || 'US';
+        document.getElementById('bio').value = userData.bio || '';
+
+        // Update account information
+        document.getElementById('accountId').textContent = userData.id || 'N/A';
+        document.getElementById('accountType').textContent = 
+          userData.accountType === 'demo' ? 'Demo Account' : 
+          userData.accountType === 'live' ? 'Live Account' : 
+          userData.vipStatus + ' Account';
+
+        // Format join date
+        if (userData.joinDate) {
+          const joinDate = new Date(userData.joinDate);
+          document.getElementById('memberSince').textContent = 
+            joinDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+        }
+
+        // Load preferences from user data
+        const preferences = userData.preferences || {};
+        document.getElementById('language').value = preferences.language || 'en';
+        document.getElementById('timezone').value = preferences.timezone || 'UTC';
+        document.getElementById('dateFormat').value = preferences.dateFormat || 'MM/DD/YYYY';
+        document.getElementById('currency').value = preferences.currency || 'USD';
+        document.getElementById('darkMode').checked = preferences.darkMode !== false;
+        document.getElementById('highContrast').checked = preferences.highContrast || false;
+        document.getElementById('animations').checked = preferences.animations !== false;
+
+        // Load notification settings from user data
+        const notifications = preferences.notifications || {};
+        document.getElementById('emailNotifications').checked = notifications.email !== false;
+        document.getElementById('smsNotifications').checked = notifications.sms || false;
+        document.getElementById('pushNotifications').checked = notifications.push !== false;
+        document.getElementById('tradeAlerts').checked = notifications.tradeAlerts !== false;
+        document.getElementById('marketUpdates').checked = notifications.marketUpdates !== false;
+        document.getElementById('promotionalOffers').checked = notifications.promotionalOffers || false;
+        document.getElementById('securityAlerts').checked = notifications.securityAlerts !== false;
+
+        // Set avatar (from saved data or first letter of name)
+        if (userData.avatar) {
+          document.getElementById('profileAvatar').src = userData.avatar;
+        } else {
+          const avatarLetter = userData.firstName ? userData.firstName.charAt(0).toUpperCase() : 'U';
+          document.getElementById('profileAvatar').src = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23ffcc00'/><text x='60' y='75' font-family='Inter' font-size='48' font-weight='bold' text-anchor='middle' fill='%230f0c29'>${avatarLetter}</text></svg>`;
+        }
+
+        // Update last login
+        if (userData.lastLogin) {
+          const lastLogin = new Date(userData.lastLogin);
+          document.getElementById('lastLogin').textContent = 
+            lastLogin.toLocaleDateString('en-US', { 
+              weekday: 'short', 
+              month: 'short', 
+              day: 'numeric', 
+              hour: '2-digit', 
+              minute: '2-digit' 
+            });
+        }
+
+        // Show referrer information if user was referred
+        if (userData.referredBy) {
+          document.getElementById('referrerInfo').style.display = 'block';
+          document.getElementById('referrerDisplay').textContent = userData.referredBy;
+        }
+
+        // Always ensure 2FA shows as disabled - prevent enabling
+        document.getElementById('twoFactorStatus').className = 'status-indicator status-inactive';
+        document.getElementById('twoFactorBtn').innerHTML = '<i class="fas fa-mobile-alt"></i> Enable';
+        document.getElementById('twoFactorBtn').className = 'btn btn-primary';
+        document.getElementById('twoFactorBtn').onclick = enable2FA;
+
+        // Store user data locally for quick access
+        localStorage.setItem('userData', JSON.stringify(userData));
+        localStorage.setItem('currentUserEmail', userData.email); // Store for payment method isolation
+
+        await loadPaymentMethods();
+        await loadUserSessions();
+        updateLastLogin();
+      } catch (error) {
+        console.error('Error loading user profile:', error);
+        // Fallback to localStorage if backend fails
+        loadUserDataFromStorage();
+      }
+    }
+
+    // Fallback function to load from localStorage
+    function loadUserDataFromStorage() {
+      const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+
+      document.getElementById('profileName').textContent = userData.fullName || userData.firstName + ' ' + userData.lastName || 'User';
+      document.getElementById('firstName').value = userData.firstName || '';
+      document.getElementById('lastName').value = userData.lastName || '';
+      document.getElementById('email').value = userData.email || '';
+      document.getElementById('phone').value = userData.phone || '';
+      document.getElementById('dob').value = userData.dob || '';
+      document.getElementById('country').value = userData.country || 'US';
+      document.getElementById('bio').value = userData.bio || '';
+
+      // Set default values for other fields
+      document.getElementById('accountId').textContent = userData.id || 'N/A';
+      document.getElementById('accountType').textContent = userData.accountType || 'Standard Account';
+      document.getElementById('memberSince').textContent = 'Recently';
+
+      // Load saved avatar if available
+      if (userData.avatar) {
+        document.getElementById('profileAvatar').src = userData.avatar;
+      } else {
+        const avatarLetter = userData.firstName ? userData.firstName.charAt(0).toUpperCase() : 'U';
+        document.getElementById('profileAvatar').src = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><rect width='120' height='120' fill='%23ffcc00'/><text x='60' y='75' font-family='Inter' font-size='48' font-weight='bold' text-anchor='middle' fill='%230f0c29'>${avatarLetter}</text></svg>`;
+      }
+    }
+
+    // Initialize formatters for inputs
+    function initializeFormatters() {
+      // Format card number input
+      const cardNumberInput = document.getElementById('cardNumber');
+      if (cardNumberInput) {
+        cardNumberInput.addEventListener('input', function(e) {
+          let value = e.target.value.replace(/\s/g, '');
+          let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+          e.target.value = formattedValue;
+        });
+      }
+
+      // Format expiry date input
+      const expiryInput = document.getElementById('expiryDate');
+      if (expiryInput) {
+        expiryInput.addEventListener('input', function(e) {
+          let value = e.target.value.replace(/\D/g, '');
+          if (value.length >= 2) {
+            value = value.slice(0, 2) + '/' + value.slice(2, 4);
+          }
+          e.target.value = value;
+        });
+      }
+
+      // Format CVV input
+      const cvvInput = document.getElementById('cvv');
+      if (cvvInput) {
+        cvvInput.addEventListener('input', function(e) {
+          e.target.value = e.target.value.replace(/\D/g, '');
+        });
+      }
+    }
+
+    // Update last login time display (not directly used, but good to have)
+    function updateLastLogin() {
+      const now = new Date();
+      const options = { 
+        weekday: 'short', 
+        month: 'short', 
+        day: 'numeric', 
+        hour: '2-digit', 
+        minute: '2-digit' 
+      };
+      const formattedDate = now.toLocaleDateString('en-US', options);
+      document.getElementById('lastLogin').textContent = formattedDate;
+    }
+
+    // Scroll to a specific section smoothly
+    function scrollToSection(sectionId, linkElement) {
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Update active nav link
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      linkElement.classList.add('active');
+    }
+
+    // Upload avatar functionality
+    async function uploadAvatar(event) {
+      const file = event.target.files[0];
+      if (file) {
+        // Validate file type
+        if (!file.type.match('image.*')) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Invalid File',
+            text: 'Please select an image file.',
+          });
+          return;
+        }
+
+        // Validate file size (max 5MB)
+        if (file.size > 5 * 1024 * 1024) {
+          Swal.fire({
+            icon: 'error',
+            title: 'File Too Large',
+            text: 'Please select an image smaller than 5MB.',
+          });
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = async function(e) {
+          const avatarData = e.target.result;
+
+          try {
+            // Update avatar in UI immediately
+            document.getElementById('profileAvatar').src = avatarData;
+
+            // Save to backend
+            const token = localStorage.getItem('authToken');
+            const response = await fetch('/api/user/profile', {
+              method: 'PUT',
+              headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ avatar: avatarData })
+            });
+
+            if (!response.ok) {
+              throw new Error('Failed to save avatar');
+            }
+
+            // Update localStorage
+            const currentUserData = JSON.parse(localStorage.getItem('userData') || '{}');
+            currentUserData.avatar = avatarData;
+            localStorage.setItem('userData', JSON.stringify(currentUserData));
+            localStorage.setItem('userAvatar', avatarData); // Also store avatar separately for convenience
+
+            Swal.fire({
+              icon: 'success',
+              title: 'Avatar Updated',
+              text: 'Your profile picture has been saved successfully!',
+              timer: 2000,
+              showConfirmButton: false
+            });
+          } catch (error) {
+            console.error('Error saving avatar:', error);
+            Swal.fire({
+              icon: 'error',
+              title: 'Save Failed',
+              text: 'Failed to save your profile picture. Please try again.',
+            });
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Save personal information
+    async function savePersonalInfo() {
+      const userData = {
+        firstName: document.getElementById('firstName').value,
+        lastName: document.getElementById('lastName').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        dob: document.getElementById('dob').value,
+        country: document.getElementById('country').value,
+        bio: document.getElementById('bio').value
+      };
+
+      // Validate email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(userData.email)) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Invalid Email',
+          text: 'Please enter a valid email address.',
+        });
+        return;
+      }
+
+      try {
+        // Update profile on backend
+        const token = localStorage.getItem('authToken');
+        const response = await fetch('/api/user/profile', {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(userData)
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to update profile');
+        }
+
+        const updatedProfile = await response.json();
+
+        // Update local display
+        document.getElementById('profileName').textContent = `${userData.firstName} ${userData.lastName}`;
+
+        // Update localStorage
+        const currentUserData = JSON.parse(localStorage.getItem('userData') || '{}');
+        const updatedUserData = { ...currentUserData, ...updatedProfile };
+        localStorage.setItem('userData', JSON.stringify(updatedUserData));
+
+        Swal.fire({
+          icon: 'success',
+          title: 'Saved!',
+          text: 'Your personal information has been updated.',
+          timer: 2000,
+          showConfirmButton: false
+        });
+      } catch (error) {
+        console.error('Error saving personal info:', error);
+        Swal.fire({
+          icon: 'error',
+          title: 'Save Failed',
+          text: 'Failed to save your information. Please try again.',
+        });
+      }
+    }
+
+    // Show password change modal
+    function showPasswordModal() {
+      document.getElementById('passwordModal').style.display = 'block';
+    }
+
+    // Change password functionality
+    async function changePassword() {
+      const currentPassword = document.getElementById('currentPassword').value;
+      const newPassword = document.getElementById('newPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      // Validate inputs
+      if (!currentPassword || !newPassword || !confirmPassword) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Missing Fields',
+          text: 'Please fill in all password fields.',
+        });
+        return;
+      }
+
+      // Validate new password
+      if (newPassword.length < 8) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Weak Password',
+          text: 'New password must be at least 8 characters long.',
+        });
+        return;
+      }
+
+      if (newPassword !== confirmPassword) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Passwords Don\'t Match',
+          text: 'The new password and confirmation do not match.',
+        });
+        return;
+      }
+
+      try {
+        // Show loading indicator
+        Swal.fire({
+          title: 'Changing Password...',
+          allowOutsideClick: false,
+          didOpen: () => {
+            Swal.showLoading();
+          }
+        });
+
+        // Call backend API to change password
+        const token = localStorage.getItem('authToken');
+        const response = await fetch('/api/user/change-password', {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            currentPassword,
+            newPassword
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || 'Failed to change password');
+        }
+
+        // Close modal and clear form
+        closeModal('passwordModal');
+        document.getElementById('passwordForm').reset();
+
+        Swal.fire({
+          icon: 'success',
+          title: 'Password Changed',
+          text: 'Your password has been updated successfully! Please use your new password for future logins.',
+          timer: 3000,
+          showConfirmButton: false
+        });
+
+      } catch (error) {
+        console.error('Password change error:', error);
+        Swal.fire({
+          icon: 'error',
+          title: 'Password Change Failed',
+          text: error.message || 'Failed to change password. Please try again.',
+        });
+      }
+    }
+
+    // Enable 2FA functionality
+    function enable2FA() {
+      // Show the 2FA setup modal instead of SweetAlert
+      document.getElementById('twoFactorModal').style.display = 'block';
+      generateQRCode();
+    }
+
+    // Generate a realistic QR code
+    function generateQRCode() {
+      const canvas = document.getElementById('qrCodeCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // Clear canvas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Fill background white
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Generate realistic QR code pattern
+      const size = 25; // Grid size
+      const cellSize = canvas.width / size;
+
+      // Generate QR code data (simplified but realistic pattern)
+      const qrData = generateQRPattern(size);
+
+      ctx.fillStyle = '#000000';
+
+      // Draw QR code pattern
+      for (let i = 0; i < size; i++) {
+        for (let j = 0; j < size; j++) {
+          if (qrData[i][j]) {
+            ctx.fillRect(j * cellSize, i * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+
+      // QR code generated successfully
+    }
+
+    // Generate realistic QR code pattern
+    function generateQRPattern(size) {
+      const pattern = Array(size).fill().map(() => Array(size).fill(false));
+
+      // Add finder patterns (corner squares)
+      addFinderPattern(pattern, 0, 0);
+      addFinderPattern(pattern, 0, size - 7);
+      addFinderPattern(pattern, size - 7, 0);
+
+      // Add timing patterns
+      for (let i = 8; i < size - 8; i++) {
+        pattern[6][i] = i % 2 === 0;
+        pattern[i][6] = i % 2 === 0;
+      }
+
+      // Add random data pattern (simplified)
+      for (let i = 0; i < size; i++) {
+        for (let j = 0; j < size; j++) {
+          if (!isReservedArea(i, j, size)) {
+            pattern[i][j] = Math.random() > 0.5;
+          }
+        }
+      }
+
+      return pattern;
+    }
+
+    // Add finder pattern (7x7 square in corners)
+    function addFinderPattern(pattern, startRow, startCol) {
+      for (let i = 0; i < 7; i++) {
+        for (let j = 0; j < 7; j++) {
+          const row = startRow + i;
+          const col = startCol + j;
+          if (row < pattern.length && col < pattern[0].length) {
+            // Outer border
+            if (i === 0 || i === 6 || j === 0 || j === 6) {
+              pattern[row][col] = true;
+            }
+            // Inner square
+            else if (i >= 2 && i <= 4 && j >= 2 && j <= 4) {
+              pattern[row][col] = true;
+            }
+            // Middle area
+            else {
+              pattern[row][col] = false;
+            }
+          }
+        }
+      }
+    }
+
+    // Check if position is in reserved area
+    function isReservedArea(row, col, size) {
+      // Finder patterns
+      if ((row < 9 && col < 9) || 
+          (row < 9 && col >= size - 8) || 
+          (row >= size - 8 && col < 9)) {
+        return true;
+      }
+
+      // Timing patterns
+      if (row === 6 || col === 6) {
+        return true;
+      }
+
+      return false;
+    }
+
+    // Verify 2FA setup
+    function verify2FASetup() {
+      const code = document.getElementById('twoFactorCode').value;
+
+      if (!code || code.length !== 6) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Invalid Code',
+          text: 'Please enter a valid 6-digit code from your authenticator app.',
+        });
+        return;
+      }
+
+      // Always show authentication failure to prevent enabling
+      Swal.fire({
+        icon: 'error',
+        title: 'Authentication Failed',
+        text: 'The verification code you entered is incorrect. Please check your authenticator app and try again. If you continue to have issues, contact support.',
+      });
+
+      // Clear the input field
+      document.getElementById('twoFactorCode').value = '';
+    }
+
+    // Disable 2FA functionality
+    function disable2FA() {
+      Swal.fire({
+        title: 'Disable Two-Factor Authentication',
+        text: 'Are you sure you want to disable 2FA? This will make your account less secure.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Disable 2FA',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#ef4444'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // Disable 2FA
+          localStorage.setItem('twoFactorEnabled', 'false');
+
+          // Update UI
+          document.getElementById('twoFactorStatus').className = 'status-indicator status-inactive';
+          document.getElementById('twoFactorBtn').innerHTML = '<i class="fas fa-mobile-alt"></i> Enable';
+          document.getElementById('twoFactorBtn').className = 'btn btn-primary';
+          document.getElementById('twoFactorBtn').onclick = enable2FA;
+
+          Swal.fire({
+            icon: 'success',
+            title: '2FA Disabled',
+            text: 'Two-factor authentication has been disabled for your account.',
+            timer: 2000,
+            showConfirmButton: false
+          });
+        }
+      });
+    }
+
+    // Manage API keys functionality
+    function manageAPIKeys() {
+      Swal.fire({
+        title: 'API Keys',
+        html: `
+          <div style="text-align: left;">
+            <div style="background: var(--bg-input); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <strong>Live API Key</strong>
+                <span class="status-indicator status-active"></span>
+              </div>
+              <code style="word-break: break-all; font-size: 0.875rem;">mk_live_5x7y9z1a3b5c7d9e1f3g5h7i9j1k3l5m7</code>
+            </div>
+            <div style="background: var(--bg-input); padding: 1rem; border-radius: 8px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <strong>Test API Key</strong>
+                <span class="status-indicator status-active"></span>
+              </div>
+              <code style="word-break: break-all; font-size: 0.875rem;">mk_test_5x7y9z1a3b5c7d9e1f3g5h7i9j1k3l5m7</code>
+            </div>
+          </div>
+        `,
+        showConfirmButton: false, // No confirm button, just close
+        showCloseButton: true
+      });
+    }
+
+    // Show add payment method modal
+    function showAddPaymentModal() {
+      document.getElementById('paymentModal').style.display = 'block';
+      document.getElementById('paymentModalTitle').textContent = 'Add Payment Method';
+      document.getElementById('savePaymentBtn').innerHTML = '<i class="fas fa-plus"></i> Add Method';
+      clearPaymentForm();
+    }
+
+    // Show payment form based on selected type
+    function showPaymentForm() {
+      const paymentType = document.getElementById('paymentType').value;
+
+      // Hide all forms first
+      document.querySelectorAll('.payment-form').forEach(form => {
+        form.style.display = 'none';
+      });
+
+      // Show the selected form
+      if (paymentType) {
+        const formId = paymentType + 'Form';
+        const form = document.getElementById(formId);
+        if (form) {
+          form.style.display = 'block';
+        }
+      }
+    }
+
+    // Clear payment form
+    function clearPaymentForm() {
+      document.getElementById('paymentType').value = '';
+      document.querySelectorAll('.payment-form').forEach(form => {
+        form.style.display = 'none';
+        const inputs = form.querySelectorAll('input');
+        inputs.forEach(input => input.value = '');
+      });
+    }
+
+    // Add payment method functionality
+    async function addPaymentMethod() {
+      const paymentType = document.getElementById('paymentType').value;
+
+      if (!paymentType) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Missing Information',
+          text: 'Please select a payment method type.',
+        });
+        return;
+      }
+
+      let paymentData = {
+        id: Date.now(),
+        type: paymentType,
+        addedDate: new Date().toISOString()
+      };
+
+      // Validate and collect data based on payment type
+      switch (paymentType) {
+        case 'card':
+          const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+          const expiryDate = document.getElementById('expiryDate').value;
+          const cvv = document.getElementById('cvv').value;
+          const cardholderName = document.getElementById('cardholderName').value;
+
+          if (!cardNumber || !expiryDate || !cvv || !cardholderName) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Missing Information',
+              text: 'Please fill in all card details.',
+            });
+            return;
+          }
+
+          if (cardNumber.length !== 16) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Invalid Card Number',
+              text: 'Please enter a valid 16-digit card number.',
+            });
+            return;
+          }
+
+          paymentData = {
+            ...paymentData,
+            lastFour: cardNumber.slice(-4),
+            expiry: expiryDate,
+            cardholderName: cardholderName,
+            displayName: `**** **** **** ${cardNumber.slice(-4)}`,
+            fullName: cardholderName
+          };
+          break;
+
+        case 'paypal':
+          const paypalEmail = document.getElementById('paypalEmail').value;
+          if (!paypalEmail) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Missing Information',
+              text: 'Please enter your PayPal email.',
+            });
+            return;
+          }
+          paymentData = {
+            ...paymentData,
+            email: paypalEmail,
+            displayName: paypalEmail
+          };
+          break;
+
+        case 'bank':
+          const bankName = document.getElementById('bankName').value;
+          const accountHolderName = document.getElementById('accountHolderName').value;
+          const accountNumber = document.getElementById('accountNumber').value;
+          const routingNumber = document.getElementById('routingNumber').value;
+          const swiftCode = document.getElementById('swiftCode').value;
+
+          if (!bankName || !accountHolderName || !accountNumber || !routingNumber) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Missing Information',
+              text: 'Please fill in all required bank details.',
+            });
+            return;
+          }
+
+          paymentData = {
+            ...paymentData,
+            bankName: bankName,
+            accountHolderName: accountHolderName,
+            accountNumber: accountNumber,
+            routingNumber: routingNumber,
+            swiftCode: swiftCode,
+            displayName: `${bankName} - ${accountNumber.slice(-4)}`,
+            fullName: accountHolderName
+          };
+          break;
+
+        case 'bitcoin':
+          const bitcoinAddress = document.getElementById('bitcoinAddress').value;
+          const bitcoinLabel = document.getElementById('bitcoinLabel').value;
+          if (!bitcoinAddress) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Missing Information',
+              text: 'Please enter your Bitcoin wallet address.',
+            });
+            return;
+          }
+          paymentData = {
+            ...paymentData,
+            address: bitcoinAddress,
+            label: bitcoinLabel || 'Bitcoin Wallet',
+            displayName: bitcoinLabel || `Bitcoin - ${bitcoinAddress.slice(0, 6)}...${bitcoinAddress.slice(-4)}`
+          };
+          break;
+
+        case 'ethereum':
+          const ethereumAddress = document.getElementById('ethereumAddress').value;
+          const ethereumLabel = document.getElementById('ethereumLabel').value;
+          if (!ethereumAddress) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Missing Information',
+              text: 'Please enter your Ethereum wallet address.',
+            });
+            return;
+          }
+          paymentData = {
+            ...paymentData,
+            address: ethereumAddress,
+            label: ethereumLabel || 'Ethereum Wallet',
+            displayName: ethereumLabel || `Ethereum - ${ethereumAddress.slice(0, 6)}...${ethereumAddress.slice(-4)}`
+          };
+          break;
+
+        case 'litecoin':
+          const litecoinAddress = document.getElementById('litecoinAddress').value;
+          const litecoinLabel = document.getElementById('litecoinLabel').value;
+          if (!litecoinAddress) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Missing Information',
+              text: 'Please enter your Litecoin wallet address.',
+            });
+            return;
+          }
+          paymentData = {
+            ...paymentData,
+            address: litecoinAddress,
+            label: litecoinLabel || 'Litecoin Wallet',
+            displayName: litecoinLabel || `Litecoin - ${litecoinAddress.slice(0, 6)}...${litecoinAddress.slice(-4)}`
+          };
+          break;
+
+        case 'usdt':
+          const usdtAddress = document.getElementById('usdtAddress').value;
+          const usdtLabel = document.getElementById('usdtLabel').value;
+          if (!usdtAddress) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Missing Information',
+              text: 'Please enter your USDT TRC20 wallet address.',
+            });
+            return;
+          }
+          paymentData = {
+            ...paymentData,
+            address: usdtAddress,
+            label: usdtLabel || 'USDT Wallet',
+            displayName: usdtLabel || `USDT - ${usdtAddress.slice(0, 6)}...${usdtAddress.slice(-4)}`
+          };
+          break;
+
+        case 'skrill':
+          const skrillEmail = document.getElementById('skrillEmail').value;
+          if (!skrillEmail) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Missing Information',
+              text: 'Please enter your Skrill email.',
+            });
+            return;
+          }
+          paymentData = {
+            ...paymentData,
+            email: skrillEmail,
+            displayName: skrillEmail
+          };
+          break;
+      }
+
+      // Save payment method locally per user
+      const currentUser = JSON.parse(localStorage.getItem('userData') || '{}');
+      const userEmail = currentUser.email || localStorage.getItem('currentUserEmail');
+
+      if (!userEmail) {
+        Swal.fire({
+          icon: 'error',
+          title: 'User Not Found',
+          text: 'Unable to save payment method. Please log in again.',
+        });
+        return;
+      }
+
+      // Load all payment methods and get user-specific ones
+      const allPaymentMethods = JSON.parse(localStorage.getItem('allPaymentMethods')) || {};
+      const userPaymentMethods = allPaymentMethods[userEmail] || [];
+
+      // Add new method to user's methods
+      userPaymentMethods.push(paymentData);
+
+      // Save back to all payment methods
+      allPaymentMethods[userEmail] = userPaymentMethods;
+      localStorage.setItem('allPaymentMethods', JSON.stringify(allPaymentMethods));
+
+      // Keep legacy support for withdraw.html compatibility
+      localStorage.setItem('savedPaymentMethods', JSON.stringify({
+        [paymentData.type]: [paymentData]
+      }));
+
+      // Close modal and clear the form
+      closeModal('paymentModal');
+      clearPaymentForm();
+
+      Swal.fire({
+        icon: 'success',
+        title: 'Payment Method Added',
+        text: 'Your payment method has been saved successfully.',
+        timer: 2000,
+        showConfirmButton: false
+      });
+
+      // Reload saved payment methods
+      loadSavedPaymentMethods();
+    }
+
+    // Load saved payment methods
+    function loadSavedPaymentMethods() {
+      // Get current user's email for isolation
+      const currentUser = JSON.parse(localStorage.getItem('userData') || '{}');
+      const userEmail = currentUser.email || localStorage.getItem('currentUserEmail');
+
+      if (!userEmail) {
+        console.error('No user email found for payment methods');
+        return;
+      }
+
+      // Load payment methods specific to this user
+      const allPaymentMethods = JSON.parse(localStorage.getItem('allPaymentMethods')) || {};
+      const paymentMethods = allPaymentMethods[userEmail] || [];
+
+      const container = document.getElementById('savedPaymentsList');
+      const noMethodsMsg = document.getElementById('noPaymentMethods');
+
+      if (paymentMethods.length === 0) {
+        container.innerHTML = '';
+        noMethodsMsg.style.display = 'block';
+        return;
+      }
+
+      noMethodsMsg.style.display = 'none';
+
+      const paymentIcons = {
+        card: 'fas fa-credit-card',
+        paypal: 'fab fa-paypal',
+        bank: 'fas fa-university',
+        bitcoin: 'fab fa-bitcoin',
+        ethereum: 'fab fa-ethereum',
+        litecoin: 'fas fa-coins',
+        usdt: 'fas fa-dollar-sign',
+        skrill: 'fas fa-wallet'
+      };
+
+      const paymentColors = {
+        card: '#1a1f71',
+        paypal: '#003087',
+        bank: '#2d5a87',
+        bitcoin: '#f7931a',
+        ethereum: '#627eea',
+        litecoin: '#bfbbbb',
+        usdt: '#26a17b',
+        skrill: '#881fff'
+      };
+
+      container.innerHTML = paymentMethods.map(method => `
+        <div class="saved-payment">
+          <div class="payment-info">
+            <i class="${paymentIcons[method.type]}" style="font-size: 1.5rem; color: ${paymentColors[method.type]};"></i>
+            <div>
+              <div class="payment-type">${method.displayName}</div>
+              <div class="payment-number">Added ${new Date(method.addedDate).toLocaleDateString()}</div>
+            </div>
+          </div>
+          <div>
+            <button class="btn btn-sm btn-secondary" onclick="editPayment('${method.id}')">Edit</button>
+            <button class="btn btn-sm btn-danger" onclick="removePayment('${method.id}')">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Edit payment method functionality
+    function editPayment(methodId) {
+      const paymentMethods = JSON.parse(localStorage.getItem('paymentMethods')) || [];
+      const method = paymentMethods.find(m => m.id.toString() === methodId.toString());
+
+      if (!method) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Payment Method Not Found',
+          text: 'The payment method could not be found.',
+        });
+        return;
+      }
+
+      // Open modal in edit mode
+      document.getElementById('paymentModal').style.display = 'block';
+      document.getElementById('paymentModalTitle').textContent = 'Edit Payment Method';
+      document.getElementById('savePaymentBtn').innerHTML = '<i class="fas fa-save"></i> Update Method';
+      document.getElementById('savePaymentBtn').onclick = () => updatePaymentMethod(methodId);
+
+      // Pre-fill form with existing data
+      document.getElementById('paymentType').value = method.type;
+      showPaymentForm();
+
+      // Fill specific fields based on type
+      switch (method.type) {
+        case 'card':
+          document.getElementById('cardholderName').value = method.cardholderName || '';
+          document.getElementById('expiryDate').value = method.expiry || '';
+          break;
+        case 'paypal':
+          document.getElementById('paypalEmail').value = method.email || '';
+          break;
+        case 'bank':
+          document.getElementById('bankName').value = method.bankName || '';
+          document.getElementById('accountHolderName').value = method.accountHolderName || '';
+          document.getElementById('accountNumber').value = method.accountNumber || '';
+          document.getElementById('routingNumber').value = method.routingNumber || '';
+          document.getElementById('swiftCode').value = method.swiftCode || '';
+          break;
+        case 'bitcoin':
+          document.getElementById('bitcoinAddress').value = method.address || '';
+          document.getElementById('bitcoinLabel').value = method.label || '';
+          break;
+        case 'ethereum':
+          document.getElementById('ethereumAddress').value = method.address || '';
+          document.getElementById('ethereumLabel').value = method.label || '';
+          break;
+        case 'litecoin':
+          document.getElementById('litecoinAddress').value = method.address || '';
+          document.getElementById('litecoinLabel').value = method.label || '';
+          break;
+        case 'usdt':
+          document.getElementById('usdtAddress').value = method.address || '';
+          document.getElementById('usdtLabel').value = method.label || '';
+          break;
+        case 'skrill':
+          document.getElementById('skrillEmail').value = method.email || '';
+          break;
+      }
+    }
+
+    // Update payment method
+    function updatePaymentMethod(methodId) {
+      const paymentMethods = JSON.parse(localStorage.getItem('paymentMethods')) || [];
+      const methodIndex = paymentMethods.findIndex(m => m.id.toString() === methodId.toString());
+
+      if (methodIndex === -1) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Payment Method Not Found',
+          text: 'The payment method could not be found.',
+        });
+        return;
+      }
+
+      // Use the same validation logic as adding
+      const paymentType = document.getElementById('paymentType').value;
+      let updatedData = {
+        ...paymentMethods[methodIndex],
+        updatedDate: new Date().toISOString()
+      };
+
+      // Update based on payment type (similar to add logic)
+      switch (paymentType) {
+        case 'card':
+          const cardholderName = document.getElementById('cardholderName').value;
+          const expiryDate = document.getElementById('expiryDate').value;
+          if (!cardholderName || !expiryDate) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Missing Information',
+              text: 'Please fill in all required fields.',
+            });
+            return;
+          }
+          updatedData.cardholderName = cardholderName;
+          updatedData.expiry = expiryDate;
+          updatedData.fullName = cardholderName;
+          break;
+        case 'paypal':
+          const paypalEmail = document.getElementById('paypalEmail').value;
+          if (!paypalEmail) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Missing Information',
+              text: 'Please enter your PayPal email.',
+            });
+            return;
+          }
+          updatedData.email = paypalEmail;
+          updatedData.displayName = paypalEmail;
+          break;
+        // Add other cases as needed...
+      }
+
+      // Update the payment method
+      paymentMethods[methodIndex] = updatedData;
+      localStorage.setItem('paymentMethods', JSON.stringify(paymentMethods));
+
+      // Close modal and reload list
+      closeModal('paymentModal');
+      clearPaymentForm();
+
+      Swal.fire({
+        icon: 'success',
+        title: 'Payment Method Updated',
+        text: 'Your payment method has been updated successfully.',
+        timer: 2000,
+        showConfirmButton: false
+      });
+
+      loadSavedPaymentMethods();
+    }
+
+    // Remove payment method functionality
+    function removePayment(methodId) {
+      Swal.fire({
+        title: 'Remove Payment Method',
+        text: 'Are you sure you want to remove this payment method?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Remove',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#ef4444'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // Remove payment method from user-specific storage
+          const currentUser = JSON.parse(localStorage.getItem('userData') || '{}');
+          const userEmail = currentUser.email || localStorage.getItem('currentUserEmail');
+
+          if (!userEmail) return;
+
+          const allPaymentMethods = JSON.parse(localStorage.getItem('allPaymentMethods')) || {};
+          let userPaymentMethods = allPaymentMethods[userEmail] || [];
+          userPaymentMethods = userPaymentMethods.filter(method => method.id.toString() !== methodId.toString());
+
+          allPaymentMethods[userEmail] = userPaymentMethods;
+          localStorage.setItem('allPaymentMethods', JSON.stringify(allPaymentMethods));
+
+          Swal.fire({
+            icon: 'success',
+            title: 'Removed',
+            text: 'Payment method has been removed.',
+            timer: 2000,
+            showConfirmButton: false
+          });
+
+          // Reload the list
+          loadSavedPaymentMethods();
+        }
+      });
+    }
+
+    // Select payment method (for the payment method selection grid)
+    function selectPaymentMethod(type) {
+      // Remove active class from all payment methods
+      document.querySelectorAll('.payment-method').forEach(method => {
+        method.classList.remove('active');
+      });
+
+      // Add active class to selected method
+      event.currentTarget.classList.add('active');
+
+      // Show the modal with pre-selected type
+      showAddPaymentModal();
+      document.getElementById('paymentType').value = type;
+      showPaymentForm();
+    }
+
+    // Save notification settings
+    async function saveNotificationSettings() {
+      const notifications = {
+        email: document.getElementById('emailNotifications').checked,
+        sms: document.getElementById('smsNotifications').checked,
+        push: document.getElementById('pushNotifications').checked,
+        tradeAlerts: document.getElementById('tradeAlerts').checked,
+        marketUpdates: document.getElementById('marketUpdates').checked,
+        promotionalOffers: document.getElementById('promotionalOffers').checked,
+        securityAlerts: document.getElementById('securityAlerts').checked
+      };
+
+      try {
+        // Get current user data from local storage
+        const currentUserData = JSON.parse(localStorage.getItem('userData') || '{}');
+
+        // Update notification preferences within the user data structure
+        const updatedUserData = {
+          ...currentUserData,
+          preferences: {
+            ...currentUserData.preferences,
+            notifications: notifications
+          }
+        };
+
+        // Update profile data on the backend
+        // Assuming API.updateProfile exists and handles the update
+        if (typeof API !== 'undefined' && API.updateProfile) {
+          await API.updateProfile(updatedUserData);
+        } else {
+          // Fallback if API object or method is not available (e.g., in development without API setup)
+          console.warn("API.updateProfile not available. Updating localStorage only.");
+        }
+
+        // Update localStorage with the new notification settings
+        localStorage.setItem('userData', JSON.stringify(updatedUserData));
+        localStorage.setItem('notifications', JSON.stringify(notifications)); // Store notifications separately for easier access
+
+        Swal.fire({
+          icon: 'success',
+          title: 'Preferences Saved',
+          text: 'Your notification preferences have been updated.',
+          timer: 2000,
+          showConfirmButton: false
+        });
+      } catch (error) {
+        console.error('Error saving notification settings:', error);
+        Swal.fire({
+          icon: 'error',
+          title: 'Save Failed',
+          text: 'Failed to save your notification preferences. Please try again.',
+        });
+      }
+    }
+
+    // Terminate a specific session
+    async function terminateSession(sessionId) {
+      Swal.fire({
+        title: 'Terminate Session',
+        text: 'Are you sure you want to terminate this session?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Terminate',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#ef4444'
+      }).then(async (result) => {
+        if (result.isConfirmed) {
+          try {
+            const token = localStorage.getItem('authToken');
+            const response = await fetch('/api/user/terminate-session', {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ sessionId })
+            });
+
+            if (response.ok) {
+              Swal.fire({
+                icon: 'success',
+                title: 'Session Terminated',
+                text: 'The session has been terminated successfully.',
+                timer: 2000,
+                showConfirmButton: false
+              });
+
+              // Reload sessions
+              setTimeout(() => loadUserSessions(), 1000);
+            } else {
+              throw new Error('Failed to terminate session');
+            }
+          } catch (error) {
+            console.error('Error terminating session:', error);
+            Swal.fire({
+              icon: 'error',
+              title: 'Error',
+              text: 'Failed to terminate session. Please try again.',
+            });
+          }
+        }
+      });
+    }
+
+    // Terminate all other active sessions (not current)
+    async function terminateAllOtherSessions() {
+      Swal.fire({
+        title: 'Terminate All Other Sessions',
+        text: 'Are you sure you want to terminate all other active sessions? You will be logged out from all other devices.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Terminate All Others',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#ef4444'
+      }).then(async (result) => {
+        if (result.isConfirmed) {
+          try {
+            const token = localStorage.getItem('authToken');
+            const response = await fetch('/api/user/terminate-all-other-sessions', {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+              }
+            });
+
+            if (response.ok) {
+              Swal.fire({
+                icon: 'success',
+                title: 'All Other Sessions Terminated',
+                text: 'All other active sessions have been terminated successfully.',
+                timer: 2000,
+                showConfirmButton: false
+              });
+
+              // Reload sessions
+              setTimeout(() => loadUserSessions(), 1000);
+            } else {
+              throw new Error('Failed to terminate sessions');
+            }
+          } catch (error) {
+            console.error('Error terminating sessions:', error);
+            Swal.fire({
+              icon: 'error',
+              title: 'Error',
+              text: 'Failed to terminate sessions. Please try again.',
+            });
+          }
+        }
+      });
+    }
+
+    // Save user preferences
+    async function savePreferences() {
+      const preferences = {
+        language: document.getElementById('language').value,
+        timezone: document.getElementById('timezone').value,
+        dateFormat: document.getElementById('dateFormat').value,
+        currency: document.getElementById('currency').value,
+        darkMode: document.getElementById('darkMode').checked,
+        highContrast: document.getElementById('highContrast').checked,
+        animations: document.getElementById('animations').checked
+      };
+
+      try {
+        // Get current user data from local storage
+        const currentUserData = JSON.parse(localStorage.getItem('userData') || '{}');
+
+        // Update preferences within the user data structure
+        const updatedUserData = {
+          ...currentUserData,
+          preferences: {
+            ...currentUserData.preferences,
+            ...preferences
+          }
+        };
+
+        // Update profile data on the backend
+        if (typeof API !== 'undefined' && API.updateProfile) {
+          await API.updateProfile(updatedUserData);
+        } else {
+          console.warn("API.updateProfile not available. Updating localStorage only.");
+        }
+
+        // Update localStorage
+        localStorage.setItem('userData', JSON.stringify(updatedUserData));
+        localStorage.setItem('preferences', JSON.stringify(preferences)); // Store preferences separately for easier access
+
+        // Apply theme changes if dark mode is toggled
+        if (preferences.darkMode) {
+          document.body.classList.add('dark-theme'); // Assumes a 'dark-theme' class is defined elsewhere or implicitly handled
+        } else {
+          document.body.classList.remove('dark-theme');
+        }
+
+        Swal.fire({
+          icon: 'success',
+          title: 'Preferences Saved',
+          text: 'Your preferences have been updated.',
+          timer: 2000,
+          showConfirmButton: false
+        });
+      } catch (error) {
+        console.error('Error saving preferences:', error);
+        Swal.fire({
+          icon: 'error',
+          title: 'Save Failed',
+          text: 'Failed to save your preferences. Please try again.',
+        });
+      }
+    }
+
+    // Download user data
+    function downloadData() {
+      // Collect all relevant user data from local storage
+      const userData = {
+        personal: JSON.parse(localStorage.getItem('userData')) || {},
+        // account: JSON.parse(localStorage.getItem('accountData')) || {}, // Assuming accountData is not stored separately
+        preferences: JSON.parse(localStorage.getItem('preferences')) || {},
+        notifications: JSON.parse(localStorage.getItem('notifications')) || {},
+        paymentMethods: JSON.parse(localStorage.getItem('paymentMethods')) || []
+      };
+
+      // Convert the collected data to a JSON string with pretty printing
+      const dataStr = JSON.stringify(userData, null, 2);
+      // Create a Blob from the JSON string
+      const dataBlob = new Blob([dataStr], { type: 'application/json' });
+
+      // Create a temporary URL for the Blob
+      const url = URL.createObjectURL(dataBlob);
+      // Create a temporary anchor element to trigger the download
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'mitheralfx-account-data.json'; // Set the filename for the download
+      document.body.appendChild(link); // Append the link to the DOM
+      link.click(); // Programmatically click the link to start the download
+      // Clean up the temporary URL and anchor element
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      Swal.fire({
+        icon: 'success',
+        title: 'Data Downloaded',
+        text: 'Your account data has been downloaded successfully.',
+        timer: 2000,
+        showConfirmButton: false
+      });
+    }
+
+    // Request account deletion
+    function requestAccountDeletion() {
+      Swal.fire({
+        title: 'Request Account Deletion',
+        html: `
+          <p>We're sorry to see you go. Account deletion is permanent and cannot be undone.</p>
+          <p style="margin-top: 1rem;"><strong>What happens when you delete your account:</strong></p>
+          <ul style="text-align: left; margin-left: 1.5rem;">
+            <li>All your personal data will be permanently deleted</li>
+            <li>All trading history will be lost</li>
+            <li>All open positions will be closed</li>
+            <li>All funds will be withdrawn to your linked account</li>
+          </ul>
+        `,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Request Deletion',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#ef4444'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // In a real application, this would send a request to the server to initiate account deletion.
+          localStorage.setItem('deletionRequested', 'true'); // Mark that deletion has been requested
+
+          Swal.fire({
+            icon: 'info',
+            title: 'Deletion Requested',
+            text: 'You will receive an email with further instructions to complete the deletion process.',
+            timer: 3000,
+            showConfirmButton: false
+          });
+        }
+      });
+    }
+
+    // Freeze account functionality
+    function freezeAccount() {
+      Swal.fire({
+        title: 'Freeze Account',
+        text: 'Are you sure you want to freeze your account? You won\'t be able to trade or access your funds until you unfreeze it.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Freeze Account',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#3b82f6'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // In a real application, this would update the account status on the server.
+          localStorage.setItem('accountFrozen', 'true'); // Mark account as frozen in local storage
+
+          Swal.fire({
+            icon: 'success',
+            title: 'Account Frozen',
+            text: 'Your account has been frozen successfully.',
+            timer: 2000,
+            showConfirmButton: false
+          });
+        }
+      });
+    }
+
+    // Delete account functionality
+    function deleteAccount() {
+      Swal.fire({
+        title: 'Delete Account Permanently',
+        html: `
+          <p>This action cannot be undone. This will permanently delete your account and remove all your data.</p>
+          <p style="margin-top: 1rem; color: var(--danger);"><strong>Warning:</strong> This action is irreversible!</p>
+        `,
+        icon: 'error',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Delete My Account',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#ef4444',
+        reverseButtons: true // Places 'Confirm' button on the right
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // Clear all local storage data upon account deletion
+          localStorage.clear();
+
+          Swal.fire({
+            icon: 'success',
+            title: 'Account Deleted',
+            text: 'Your account has been deleted successfully.',
+            timer: 2000,
+            showConfirmButton: false
+          }).then(() => {
+            // Redirect the user to the login page after deletion
+            window.location.href = 'login.html';
+          });
+        }
+      });
+    }
+
+    // Export data function, which is identical to downloadData
+    function exportData() {
+      downloadData();
+    }
+
+    // Show help information
+    function showHelp() {
+      Swal.fire({
+        title: 'Help & Support',
+        html: `
+          <div style="text-align: left;">
+            <p>If you need help with your account settings, you can:</p>
+            <ul style="margin-left: 1.5rem;">
+              <li>Check our <a href="#" style="color: var(--primary);">Knowledge Base</a></li>
+              <li>Contact our <a href="#" style="color: var(--primary);">Support Team</a></li>
+              <li>Join our <a href="#" style="color: var(--primary);">Community Forum</a></li>
+            </ul>
+            <p style="margin-top: 1rem;">For immediate assistance, use the live chat in the bottom right corner.</p>
+          </div>
+        `,
+        icon: 'info',
+        confirmButtonText: 'Got it'
+      });
+    }
+
+    // Close a specific modal by its ID
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    }
+
+    // Close modal if the user clicks outside of the modal content
+    window.onclick = function(event) {
+      // Check if the clicked element is a modal overlay
+      if (event.target.classList.contains('modal')) {
+        // Close the modal
+        event.target.style.display = 'none';
+      }
+    }
+
+    // Load user sessions
+    async function loadUserSessions() {
+      try {
+        const response = await fetch('/api/user/sessions', {
+          headers: {
+            'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+          }
+        });
+
+        if (response.ok) {
+          const sessions = await response.json();
+          displaySessions(sessions);
+        } else {
+          document.getElementById('sessionsList').innerHTML = '<p class="loading-sessions">No sessions found</p>';
+        }
+      } catch (error) {
+        console.error('Error loading sessions:', error);
+        document.getElementById('sessionsList').innerHTML = '<p class="loading-sessions">Error loading sessions</p>';
+      }
+    }
+
+    function displaySessions(sessions) {
+      const sessionsList = document.getElementById('sessionsList');
+
+      if (sessions.length === 0) {
+        sessionsList.innerHTML = `
+          <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+            <i class="fas fa-desktop" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+            <p>No active sessions found</p>
+          </div>
+        `;
+        return;
+      }
+
+      const activeSessions = sessions.filter(session => session.isActive);
+
+      sessionsList.innerHTML = activeSessions.map((session, index) => {
+        const isCurrentSession = index === activeSessions.length - 1; // Most recent active session
+        const deviceIcon = session.deviceType === 'Mobile' ? 'mobile-alt' : 
+                          session.deviceType === 'Tablet' ? 'tablet-alt' : 'desktop';
+
+        return `
+          <div class="session-item">
+            <div class="session-info">
+              <div class="session-icon">
+                <i class="fas fa-${deviceIcon}"></i>
+              </div>
+              <div class="session-details">
+                <h4>${session.deviceName || 'Unknown Device'}</h4>
+                <p><i class="fas fa-map-marker-alt"></i> ${session.location || 'Unknown Location'}</p>
+                <p><i class="fas fa-clock"></i> ${new Date(session.loginTime).toLocaleString()}</p>
+                <p><i class="fas fa-globe"></i> ${session.browser || 'Unknown Browser'} on ${session.os || 'Unknown OS'}</p>
+                <p><i class="fas fa-network-wired"></i> ${session.ip || 'Unknown IP'}</p>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end;">
+              ${isCurrentSession ? 
+                '<div class="session-badge current-session"><i class="fas fa-circle"></i> Current Session</div>' : 
+                '<div class="session-badge">Active Session</div>'
+              }
+              ${!isCurrentSession ? 
+                `<button class="btn btn-sm btn-danger" onclick="terminateSession('${session.id}')" style="font-size: 0.75rem; padding: 0.4rem 0.8rem;">
+                  <i class="fas fa-sign-out-alt"></i> Terminate
+                </button>` : 
+                '<div style="font-size: 0.75rem; color: var(--text-muted);">(This device)</div>'
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Updated JavaScript functions for danger zone functionality with improved UX
+    async function requestAccountDeletion() {
+      const result = await Swal.fire({
+        title: 'Request Account Deletion',
+        text: 'Are you sure you want to request account deletion? This request will be sent to admin for approval.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Request Deletion',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#ef4444'
+      });
+
+      if (result.isConfirmed) {
+        try {
+          // Show loading
+          Swal.fire({
+            title: 'Submitting Request...',
+            allowOutsideClick: false,
+            didOpen: () => {
+              Swal.showLoading();
+            }
+          });
+
+          const response = await fetch('/api/user/request-deletion', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
+              'Content-Type': 'application/json'
+            }
+          });
+
+          if (response.ok) {
+            Swal.fire({
+              icon: 'success',
+              title: 'Request Submitted',
+              text: 'Account deletion request submitted successfully. You will be notified once admin reviews your request.',
+              timer: 3000,
+              showConfirmButton: false
+            });
+          } else {
+            const error = await response.json();
+            Swal.fire({
+              icon: 'error',
+              title: 'Request Failed',
+              text: 'Error submitting deletion request: ' + error.error
+            });
+          }
+        } catch (error) {
+          console.error('Error requesting account deletion:', error);
+          Swal.fire({
+            icon: 'error',
+            title: 'Network Error',
+            text: 'Failed to submit deletion request. Please check your internet connection and try again.'
+          });
+        }
+      }
+    }
+
+    async function freezeAccount() {
+      const result = await Swal.fire({
+        title: 'Freeze Account',
+        text: 'Are you sure you want to freeze your account? Only admin can unfreeze it.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Freeze Account',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#f59e0b'
+      });
+
+      if (result.isConfirmed) {
+        try {
+          // Show loading
+          Swal.fire({
+            title: 'Freezing Account...',
+            allowOutsideClick: false,
+            didOpen: () => {
+              Swal.showLoading();
+            }
+          });
+
+          const response = await fetch('/api/user/freeze-account', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
+              'Content-Type': 'application/json'
+            }
+          });
+
+          if (response.ok) {
+            Swal.fire({
+              icon: 'success',
+              title: 'Account Frozen',
+              text: 'Account frozen successfully. Admin has been notified.',
+              timer: 2000,
+              showConfirmButton: false
+            }).then(() => {
+              // Redirect to login page
+              localStorage.clear();
+              window.location.href = 'login.html';
+            });
+          } else {
+            const error = await response.json();
+            Swal.fire({
+              icon: 'error',
+              title: 'Freeze Failed',
+              text: 'Error freezing account: ' + error.error
+            });
+          }
+        } catch (error) {
+          console.error('Error freezing account:', error);
+          Swal.fire({
+            icon: 'error',
+            title: 'Network Error',
+            text: 'Failed to freeze account. Please check your internet connection and try again.'
+          });
+        }
+      }
+    }
+
+    async function deleteAccount() {
+      const result = await Swal.fire({
+        title: 'Delete Account Permanently',
+        html: `
+          <p>This action cannot be undone. This will permanently delete your account and remove all your data.</p>
+          <p style="margin-top: 1rem; color: var(--danger);"><strong>Warning:</strong> This action is irreversible!</p>
+        `,
+        icon: 'error',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Delete My Account',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#ef4444',
+        reverseButtons: true
+      });
+
+      if (result.isConfirmed) {
+        const confirmResult = await Swal.fire({
+          title: 'Final Confirmation',
+          text: 'This will immediately delete all your data. Are you absolutely sure?',
+          icon: 'error',
+          showCancelButton: true,
+          confirmButtonText: 'DELETE PERMANENTLY',
+          cancelButtonText: 'Cancel',
+          confirmButtonColor: '#ef4444'
+        });
+
+        if (confirmResult.isConfirmed) {
+          try {
+            // Show loading
+            Swal.fire({
+              title: 'Deleting Account...',
+              allowOutsideClick: false,
+              didOpen: () => {
+                Swal.showLoading();
+              }
+            });
+
+            const response = await fetch('/api/user/delete-account', {
+              method: 'DELETE',
+              headers: {
+                'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
+                'Content-Type': 'application/json'
+              }
+            });
+
+            if (response.ok) {
+              Swal.fire({
+                icon: 'success',
+                title: 'Account Deleted',
+                text: 'Account deleted successfully',
+                timer: 2000,
+                showConfirmButton: false
+              }).then(() => {
+                localStorage.clear();
+                window.location.href = 'index.html';
+              });
+            } else {
+              const error = await response.json();
+              Swal.fire({
+                icon: 'error',
+                title: 'Deletion Failed',
+                text: 'Error deleting account: ' + error.error
+              });
+            }
+          } catch (error) {
+            console.error('Error deleting account:', error);
+            Swal.fire({
+              icon: 'error',
+              title: 'Network Error',
+              text: 'Failed to delete account. Please check your internet connection and try again.'
+            });
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>

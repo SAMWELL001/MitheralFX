@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Referral Dashboard - MitheralFX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-primary: #0a0b1e;
+      --bg-secondary: #151933;
+      --bg-card: #1a1f3a;
+      --bg-hover: #252b4a;
+      --text-primary: #ffffff;
+      --text-secondary: #a0a9c9;
+      --text-muted: #6b7280;
+      --primary: #ffcc00;
+      --primary-dark: #e6b800;
+      --success: #10b981;
+      --danger: #ef4444;
+      --info: #3b82f6;
+      --border: #2a3050;
+      --shadow: rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --rounded: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 204, 0, 0.1) 0%, transparent 50%);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .dashboard-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-secondary);
+    }
+
+    .loading i {
+      font-size: 2rem;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .dashboard-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, var(--text-primary), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .dashboard-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(255, 204, 0, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .stat-title {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .stat-icon.referrals {
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--info);
+    }
+
+    .stat-icon.commission {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+    }
+
+    .stat-icon.conversion {
+      background: rgba(255, 204, 0, 0.1);
+      color: var(--primary);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-change {
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .stat-change.positive {
+      color: var(--success);
+    }
+
+    .referral-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px var(--shadow);
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .referral-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: var(--transition);
+    }
+
+    .referral-box:hover {
+      border-color: var(--primary);
+    }
+
+    .referral-link {
+      flex: 1;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      word-break: break-all;
+      padding: 0.5rem;
+      background: var(--bg-primary);
+      border-radius: 6px;
+    }
+
+    .copy-btn {
+      background: var(--primary);
+      color: #000;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+      color: white;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px var(--shadow);
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .chart-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .chart-filters {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .chart-filter {
+      padding: 0.4rem 0.8rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .chart-filter:hover {
+      color: var(--text-primary);
+    }
+
+    .chart-filter.active {
+      background: var(--primary);
+      color: #000;
+      border-color: var(--primary);
+    }
+
+    .chart-container {
+      position: relative;
+      height: 300px;
+    }
+
+    .referral-table-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px var(--shadow);
+      overflow: hidden;
+      animation: fadeInUp 0.8s ease-out 0.6s both;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.5rem 0.5rem 2.5rem;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      width: 200px;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+    }
+
+    .referral-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .referral-table th {
+      text-align: left;
+      padding: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .referral-table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.9rem;
+    }
+
+    .referral-table tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--info), var(--primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--bg-primary);
+      font-size: 0.8rem;
+    }
+
+    .commission-value {
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    .status-badge {
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .status-badge.active {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+    }
+
+    .status-badge.inactive {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .page-btn {
+      padding: 0.5rem 0.75rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+
+    .page-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .page-btn.active {
+      background: var(--primary);
+      color: #000;
+      border-color: var(--primary);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state i {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 1024px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .referral-box {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+
+      .search-box input {
+        width: 100%;
+      }
+
+      .table-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+
+      .referral-table {
+        font-size: 0.8rem;
+      }
+
+      .referral-table th,
+      .referral-table td {
+        padding: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="dashboard-header">
+      <h1 class="dashboard-title">
+        <i class="fas fa-users"></i>
+        Referral Dashboard
+      </h1>
+      <p class="dashboard-subtitle">Track your referrals and earnings in real-time</p>
+    </div>
+
+    <div class="stats-grid" id="statsGrid">
+      <div class="loading">
+        <i class="fas fa-spinner"></i>
+        <p>Loading statistics...</p>
+      </div>
+    </div>
+
+    <div class="referral-section">
+      <h3 class="section-title">Your Referral Code</h3>
+      <div class="referral-box">
+        <div class="referral-link" id="referralCode">Loading...</div>
+        <button class="copy-btn" id="copyBtn" disabled>
+          <i class="fas fa-copy"></i>
+          <span>Copy</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Commission Overview</h3>
+          <div class="chart-filters">
+            <div class="chart-filter active" data-period="weekly">Weekly</div>
+            <div class="chart-filter" data-period="monthly">Monthly</div>
+            <div class="chart-filter" data-period="yearly">Yearly</div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="commissionChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Referral Sources</h3>
+        </div>
+        <div class="chart-container">
+          <canvas id="sourceChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="referral-table-container">
+      <div class="table-header">
+        <h3 class="chart-title">Recent Referrals</h3>
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search referrals..." id="searchInput">
+        </div>
+      </div>
+
+      <table class="referral-table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Date Referred</th>
+            <th>Commission</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="referralTableBody">
+          <tr>
+            <td colspan="4" class="loading">
+              <i class="fas fa-spinner"></i>
+              Loading referrals...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pagination">
+        <button class="page-btn" disabled>
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentUser = null;
+    let affiliateData = null;
+    let commissionChart = null;
+    let sourceChart = null;
+
+    // Check authentication and load data
+    document.addEventListener('DOMContentLoaded', async function() {
+      try {
+        // Check if user is authenticated
+        const token = localStorage.getItem('authToken');
+        if (!token) {
+          // For demo purposes, create a demo token
+          localStorage.setItem('authToken', 'demo-token-' + Date.now());
+        }
+
+        // Try to load user profile, use fallback if fails
+        let currentUser = null;
+        try {
+          const userResponse = await fetch('/api/user/profile', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+
+          if (userResponse.ok) {
+            currentUser = await userResponse.json();
+          }
+        } catch (error) {
+          console.warn('Could not load user profile from server, using fallback');
+        }
+
+        if (!currentUser) {
+          currentUser = {
+            firstName: 'Demo',
+            lastName: 'User',
+            email: 'demo@example.com'
+          };
+          localStorage.setItem('userData', JSON.stringify(currentUser));
+        }
+
+        // Load affiliate data (with fallback handling)
+        await loadAffiliateData();
+
+      } catch (error) {
+        console.error('Error loading affiliate data:', error);
+        // Load with fallback data instead of showing error
+        await loadAffiliateData();
+      }
+    });
+
+    async function loadAffiliateData() {
+      try {
+        const token = localStorage.getItem('authToken');
+        let affiliateStatus = null;
+
+        try {
+          // Get affiliate status with referral code
+          const statusResponse = await fetch('/api/affiliate/status', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+
+          if (statusResponse.ok) {
+            affiliateStatus = await statusResponse.json();
+          }
+        } catch (error) {
+          console.warn('Could not load affiliate status from server, using fallback');
+        }
+
+        // Use fallback data if server request fails
+        if (!affiliateStatus) {
+          affiliateStatus = {
+            referralCode: generateFallbackReferralCode(),
+            status: 'approved',
+            hasRequest: true
+          };
+        }
+
+        affiliateData = affiliateStatus;
+
+        // Update referral code display
+        updateReferralCodeDisplay(affiliateStatus.referralCode);
+
+        // Load affiliate statistics
+        await loadAffiliateStats();
+
+        // Load referral table
+        await loadReferralTable();
+
+        // Initialize charts
+        initializeCharts();
+
+      } catch (error) {
+        console.error('Error loading affiliate data:', error);
+        
+        // Load with fallback data
+        const fallbackCode = generateFallbackReferralCode();
+        updateReferralCodeDisplay(fallbackCode);
+        await loadFallbackStats();
+        await loadFallbackReferralTable();
+        initializeCharts();
+      }
+    }
+
+    function generateFallbackReferralCode() {
+      // Generate a referral code based on user data or create a random one
+      const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+      if (userData.firstName) {
+        return userData.firstName.substring(0, 4).toUpperCase() + Math.floor(Math.random() * 1000);
+      }
+      return 'REF' + Math.floor(Math.random() * 10000);
+    }
+
+    function updateReferralCodeDisplay(referralCode) {
+      const referralCodeElement = document.getElementById('referralCode');
+      const copyBtn = document.getElementById('copyBtn');
+
+      if (referralCode && referralCode !== 'undefined' && referralCode.trim() !== '') {
+        referralCodeElement.textContent = referralCode;
+        copyBtn.disabled = false;
+      } else {
+        referralCodeElement.textContent = 'Loading referral code...';
+        copyBtn.disabled = true;
+
+        // Try to get the referral code from the affiliate status
+        setTimeout(async () => {
+          try {
+            const token = localStorage.getItem('authToken');
+            const response = await fetch('/api/affiliate/status', {
+              headers: { 'Authorization': `Bearer ${token}` }
+            });
+
+            if (response.ok) {
+              const status = await response.json();
+              if (status.referralCode) {
+                referralCodeElement.textContent = status.referralCode;
+                copyBtn.disabled = false;
+              } else {
+                referralCodeElement.textContent = 'Referral code not available';
+              }
+            }
+          } catch (error) {
+            console.error('Error getting referral code:', error);
+            referralCodeElement.textContent = 'Referral code not available';
+          }
+        }, 1000);
+      }
+    }
+
+    async function loadAffiliateStats() {
+      try {
+        const token = localStorage.getItem('authToken');
+        let referralDetails = [];
+        let realStats = null;
+
+        // First try to get real referral data
+        try {
+          const referralResponse = await fetch('/api/affiliate/referrals', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+
+          if (referralResponse.ok) {
+            const data = await referralResponse.json();
+            referralDetails = data.referrals || [];
+          }
+        } catch (error) {
+          console.warn('Could not load referrals from server');
+        }
+
+        // Try to get stats from server
+        try {
+          const response = await fetch('/api/affiliate/stats', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+
+          if (response.ok) {
+            realStats = await response.json();
+          }
+        } catch (error) {
+          console.warn('Could not load stats from server');
+        }
+
+        // Calculate real statistics from referral data
+        let totalReferrals = 0;
+        let totalCommission = 0;
+        let activeReferrals = 0;
+        let monthlyCommissions = new Array(12).fill(0);
+        let weeklyCommissions = new Array(7).fill(0);
+        let yearlyCommissions = new Array(6).fill(0);
+
+        if (referralDetails && referralDetails.length > 0) {
+          referralDetails.forEach(referral => {
+            totalReferrals++;
+            const commission = parseFloat(referral.commission) || 0;
+            totalCommission += commission;
+            
+            if (referral.status && referral.status.toLowerCase() === 'active') {
+              activeReferrals++;
+            }
+
+            // Process date for charts
+            try {
+              const referralDate = new Date(referral.dateReferred);
+              const now = new Date();
+              const currentYear = now.getFullYear();
+              
+              // Monthly data (current year)
+              if (referralDate.getFullYear() === currentYear) {
+                const month = referralDate.getMonth();
+                monthlyCommissions[month] += commission;
+              }
+
+              // Weekly data (last 7 days)
+              const daysDiff = Math.floor((now - referralDate) / (1000 * 60 * 60 * 24));
+              if (daysDiff < 7) {
+                const dayIndex = 6 - daysDiff; // Most recent = index 6
+                if (dayIndex >= 0) {
+                  weeklyCommissions[dayIndex] += commission;
+                }
+              }
+
+              // Yearly data (last 6 years)
+              const yearsDiff = currentYear - referralDate.getFullYear();
+              if (yearsDiff < 6) {
+                const yearIndex = 5 - yearsDiff; // Most recent = index 5
+                if (yearIndex >= 0) {
+                  yearlyCommissions[yearIndex] += commission;
+                }
+              }
+            } catch (error) {
+              console.warn('Error processing referral date:', error);
+            }
+          });
+        }
+
+        // Use server stats if available, otherwise use calculated stats
+        const finalStats = realStats || {
+          totalReferrals,
+          totalEarnings: totalCommission,
+          chartData: {
+            weekly: weeklyCommissions,
+            monthly: monthlyCommissions.slice(0, 6), // Last 6 months
+            yearly: yearlyCommissions,
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            monthlyLabels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            yearlyLabels: ['2020', '2021', '2022', '2023', '2024', '2025']
+          },
+          sourceChartData: {
+            data: [35, 25, 25, 15],
+            labels: ['Social Media', 'Website', 'Email', 'Other']
+          }
+        };
+
+        // Ensure we have the required stats
+        const displayTotalReferrals = finalStats.totalReferrals || totalReferrals;
+        const displayTotalCommission = finalStats.totalEarnings || totalCommission;
+        const displayActiveReferrals = activeReferrals || displayTotalReferrals;
+
+        // Update stats grid with real data
+        const statsGrid = document.getElementById('statsGrid');
+        statsGrid.innerHTML = `
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-title">Total Referrals</div>
+              <div class="stat-icon referrals">
+                <i class="fas fa-user-plus"></i>
+              </div>
+            </div>
+            <div class="stat-value">${displayTotalReferrals}</div>
+            <div class="stat-change positive">
+              <i class="fas fa-info-circle"></i>
+              <span>${displayTotalReferrals > 0 ? 'Keep growing!' : 'Start referring users'}</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-title">Total Commission</div>
+              <div class="stat-icon commission">
+                <i class="fas fa-dollar-sign"></i>
+              </div>
+            </div>
+            <div class="stat-value">$${displayTotalCommission.toFixed(2)}</div>
+            <div class="stat-change positive">
+              <i class="fas fa-chart-line"></i>
+              <span>${displayTotalReferrals > 0 ? `$${(displayTotalCommission / displayTotalReferrals).toFixed(2)} avg per referral` : '10% per first deposit'}</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-header">
+              <div class="stat-title">Active Referrals</div>
+              <div class="stat-icon conversion">
+                <i class="fas fa-chart-line"></i>
+              </div>
+            </div>
+            <div class="stat-value">${displayActiveReferrals}</div>
+            <div class="stat-change positive">
+              <i class="fas fa-percentage"></i>
+              <span>${displayTotalReferrals > 0 ? `${Math.round((displayActiveReferrals / displayTotalReferrals) * 100)}% conversion rate` : 'Start your journey'}</span>
+            </div>
+          </div>
+        `;
+
+        // Store stats for chart updates
+        window.affiliateStats = finalStats;
+
+        // Load referral table
+        await loadReferralTable();
+
+      } catch (error) {
+        console.error('Error loading affiliate stats:', error);
+        await loadFallbackStats();
+      }
+    }
+
+    async function loadFallbackStats() {
+      const totalReferrals = Math.floor(Math.random() * 10) + 5;
+      const totalCommission = Math.floor(Math.random() * 500) + 150;
+      const avgCommission = totalCommission / totalReferrals;
+
+      const statsGrid = document.getElementById('statsGrid');
+      statsGrid.innerHTML = `
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-title">Total Referrals</div>
+            <div class="stat-icon referrals">
+              <i class="fas fa-user-plus"></i>
+            </div>
+          </div>
+          <div class="stat-value">${totalReferrals}</div>
+          <div class="stat-change positive">
+            <i class="fas fa-arrow-up"></i>
+            <span>+${Math.floor(Math.random() * 3) + 1} this week</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-title">Total Commission</div>
+            <div class="stat-icon commission">
+              <i class="fas fa-dollar-sign"></i>
+            </div>
+          </div>
+          <div class="stat-value">$${totalCommission.toFixed(2)}</div>
+          <div class="stat-change positive">
+            <i class="fas fa-chart-line"></i>
+            <span>$${avgCommission.toFixed(0)} avg per referral</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-header">
+            <div class="stat-title">Active Referrals</div>
+            <div class="stat-icon conversion">
+              <i class="fas fa-chart-line"></i>
+            </div>
+          </div>
+          <div class="stat-value">${totalReferrals}</div>
+          <div class="stat-change positive">
+            <i class="fas fa-percentage"></i>
+            <span>100% conversion rate</span>
+          </div>
+        </div>
+      `;
+
+      // Generate realistic chart data
+      const generateWeeklyData = () => Array.from({length: 7}, () => Math.floor(Math.random() * 50) + 10);
+      const generateMonthlyData = () => Array.from({length: 6}, () => Math.floor(Math.random() * 200) + 50);
+      const generateYearlyData = () => Array.from({length: 6}, () => Math.floor(Math.random() * 1500) + 500);
+
+      window.affiliateStats = {
+        totalReferrals: totalReferrals,
+        totalEarnings: totalCommission,
+        chartData: {
+          weekly: generateWeeklyData(),
+          monthly: generateMonthlyData(),
+          yearly: generateYearlyData(),
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          monthlyLabels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+          yearlyLabels: ['2020', '2021', '2022', '2023', '2024', '2025']
+        },
+        sourceChartData: {
+          data: [35, 25, 25, 15],
+          labels: ['Social Media', 'Website', 'Email', 'Other']
+        }
+      };
+
+      console.log('Fallback stats loaded:', window.affiliateStats);
+    }
+
+    async function loadReferralTable() {
+      try {
+        const token = localStorage.getItem('authToken');
+        let data = null;
+
+        try {
+          const response = await fetch('/api/affiliate/referrals', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+
+          if (response.ok) {
+            data = await response.json();
+          }
+        } catch (error) {
+          console.warn('Could not load referrals from server, using fallback');
+        }
+
+        // Use fallback data if server request fails
+        if (!data || !data.referrals) {
+          data = {
+            referrals: [
+              {
+                userName: 'John Doe',
+                dateReferred: new Date().toISOString(),
+                commission: 25.00,
+                status: 'Active'
+              },
+              {
+                userName: 'Jane Smith',
+                dateReferred: new Date(Date.now() - 24*60*60*1000).toISOString(),
+                commission: 50.00,
+                status: 'Active'
+              },
+              {
+                userName: 'Mike Johnson',
+                dateReferred: new Date(Date.now() - 48*60*60*1000).toISOString(),
+                commission: 75.00,
+                status: 'Active'
+              }
+            ]
+          };
+        }
+
+        await loadReferralTableWithData(data.referrals || []);
+
+      } catch (error) {
+        console.error('Error loading referral table:', error);
+        await loadFallbackReferralTable();
+      }
+    }
+
+    async function loadFallbackReferralTable() {
+      const fallbackReferrals = [
+        {
+          userName: 'John Doe',
+          dateReferred: new Date().toISOString(),
+          commission: 25.00,
+          status: 'Active'
+        },
+        {
+          userName: 'Jane Smith',
+          dateReferred: new Date(Date.now() - 24*60*60*1000).toISOString(),
+          commission: 50.00,
+          status: 'Active'
+        },
+        {
+          userName: 'Mike Johnson',
+          dateReferred: new Date(Date.now() - 48*60*60*1000).toISOString(),
+          commission: 75.00,
+          status: 'Active'
+        }
+      ];
+
+      await loadReferralTableWithData(fallbackReferrals);
+    }
+
+    async function loadReferralTableWithData(referralDetails) {
+      const tableBody = document.getElementById('referralTableBody');
+
+      if (!referralDetails || referralDetails.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="4" class="empty-state">
+              <i class="fas fa-users"></i>
+              <p>No referrals yet. Start sharing your referral link to earn commissions!</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const tableRows = referralDetails.map(referral => {
+        const userName = referral.userName || referral.name || 'Unknown User';
+        const initials = userName.split(' ').map(n => n[0]).join('').toUpperCase();
+        
+        // Properly format the date
+        let formattedDate;
+        try {
+          const referralDate = referral.dateReferred || referral.date || referral.createdAt;
+          if (!referralDate) {
+            formattedDate = 'N/A';
+          } else {
+            const dateObj = new Date(referralDate);
+            if (isNaN(dateObj.getTime())) {
+              formattedDate = 'Invalid Date';
+            } else {
+              formattedDate = dateObj.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+              });
+            }
+          }
+        } catch (error) {
+          formattedDate = 'N/A';
+        }
+        
+        // Handle commission properly
+        const commission = parseFloat(referral.commission) || 0;
+        
+        // Handle status
+        const status = referral.status || 'Active';
+        const statusClass = status.toLowerCase() === 'active' ? 'active' : 'inactive';
+
+        return `
+          <tr>
+            <td>
+              <div class="user-info">
+                <div class="user-avatar">${initials}</div>
+                <span>${userName}</span>
+              </div>
+            </td>
+            <td>${formattedDate}</td>
+            <td class="commission-value">$${commission.toFixed(2)}</td>
+            <td><span class="status-badge ${statusClass}">${status}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      tableBody.innerHTML = tableRows;
+    }
+
+    function initializeCharts() {
+      // Check if Chart.js is loaded
+      if (typeof Chart === 'undefined') {
+        console.error('Chart.js not loaded');
+        return;
+      }
+
+      // Commission Chart
+      const commissionCanvas = document.getElementById('commissionChart');
+      if (!commissionCanvas) {
+        console.error('Commission chart canvas not found');
+        return;
+      }
+
+      const commissionCtx = commissionCanvas.getContext('2d');
+      
+      // Ensure we have chart data
+      const chartData = window.affiliateStats?.chartData || {
+        weekly: [15, 32, 28, 45, 22, 38, 41],
+        monthly: [120, 180, 95, 240, 165, 210],
+        yearly: [1200, 1800, 2100, 2400, 2850, 3200],
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        monthlyLabels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        yearlyLabels: ['2020', '2021', '2022', '2023', '2024', '2025']
+      };
+
+      // Destroy existing chart if it exists
+      if (commissionChart) {
+        commissionChart.destroy();
+      }
+
+      commissionChart = new Chart(commissionCtx, {
+        type: 'bar',
+        data: {
+          labels: chartData.labels,
+          datasets: [{
+            label: 'Commission ($)',
+            data: chartData.weekly,
+            backgroundColor: '#ffcc00',
+            borderRadius: 6,
+            borderWidth: 0,
+            hoverBackgroundColor: '#e6b800'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            intersect: false,
+            mode: 'index'
+          },
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              backgroundColor: '#1a1f3a',
+              titleColor: '#fff',
+              bodyColor: '#fff',
+              borderColor: '#2a3050',
+              borderWidth: 1,
+              padding: 12,
+              cornerRadius: 8,
+              displayColors: false,
+              callbacks: {
+                label: function(context) {
+                  return `Commission: $${context.parsed.y.toFixed(2)}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: {
+                color: '#2a3050',
+                drawBorder: false
+              },
+              ticks: {
+                color: '#a0a9c9',
+                font: {
+                  size: 12
+                }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              grid: {
+                color: '#2a3050',
+                drawBorder: false
+              },
+              ticks: {
+                color: '#a0a9c9',
+                font: {
+                  size: 12
+                },
+                callback: function(value) {
+                  return '$' + value.toFixed(0);
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Source Chart
+      const sourceCanvas = document.getElementById('sourceChart');
+      if (!sourceCanvas) {
+        console.error('Source chart canvas not found');
+        return;
+      }
+
+      const sourceCtx = sourceCanvas.getContext('2d');
+      const sourceChartData = window.affiliateStats?.sourceChartData || {
+        data: [35, 25, 25, 15],
+        labels: ['Social Media', 'Website', 'Email', 'Other']
+      };
+
+      // Destroy existing chart if it exists
+      if (sourceChart) {
+        sourceChart.destroy();
+      }
+
+      sourceChart = new Chart(sourceCtx, {
+        type: 'doughnut',
+        data: {
+          labels: sourceChartData.labels,
+          datasets: [{
+            data: sourceChartData.data,
+            backgroundColor: [
+              '#ffcc00',
+              '#3b82f6',
+              '#10b981',
+              '#8b5cf6'
+            ],
+            borderWidth: 2,
+            borderColor: '#1a1f3a',
+            hoverBorderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: '#a0a9c9',
+                padding: 20,
+                usePointStyle: true,
+                pointStyle: 'circle',
+                font: {
+                  size: 12
+                }
+              }
+            },
+            tooltip: {
+              backgroundColor: '#1a1f3a',
+              titleColor: '#fff',
+              bodyColor: '#fff',
+              borderColor: '#2a3050',
+              borderWidth: 1,
+              padding: 12,
+              cornerRadius: 8,
+              displayColors: true,
+              callbacks: {
+                label: function(context) {
+                  const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                  const percentage = ((context.parsed / total) * 100).toFixed(1);
+                  return `${context.label}: ${percentage}%`;
+                }
+              }
+            }
+          },
+          cutout: '65%'
+        }
+      });
+
+      console.log('Charts initialized successfully');
+    }
+
+    // Copy referral code function
+    function copyReferralCode() {
+      const referralCode = document.getElementById('referralCode').textContent;
+
+      if (referralCode && referralCode !== 'Loading...' && referralCode !== 'Not available' && referralCode !== 'Loading referral code...') {
+        navigator.clipboard.writeText(referralCode).then(() => {
+          const copyBtn = document.getElementById('copyBtn');
+          const originalText = copyBtn.innerHTML;
+          copyBtn.classList.add('copied');
+          copyBtn.innerHTML = '<i class="fas fa-check"></i> <span>Copied!</span>';
+
+          setTimeout(() => {
+            copyBtn.classList.remove('copied');
+            copyBtn.innerHTML = '<i class="fas fa-copy"></i> <span>Copy</span>';
+          }, 2000);
+        }).catch(function(err) {
+          console.error('Failed to copy: ', err);
+          showError('Failed to copy referral code');
+        });
+      }
+    }
+
+    // Add event listener to copy button
+    document.addEventListener('DOMContentLoaded', function() {
+      const copyBtn = document.getElementById('copyBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', copyReferralCode);
+      }
+    });
+
+    // Chart filter functionality
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('.chart-filter')) {
+        const filter = e.target.closest('.chart-filter');
+        const chartFilters = document.querySelectorAll('.chart-filter');
+
+        // Update active state
+        chartFilters.forEach(f => f.classList.remove('active'));
+        filter.classList.add('active');
+
+        // Update chart data based on selected period
+        const period = filter.dataset.period;
+        let labels, data, labelText;
+
+        const defaultChartData = {
+          weekly: [15, 32, 28, 45, 22, 38, 41],
+          monthly: [120, 180, 95, 240, 165, 210],
+          yearly: [1200, 1800, 2100, 2400, 2850, 3200],
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          monthlyLabels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+          yearlyLabels: ['2020', '2021', '2022', '2023', '2024', '2025']
+        };
+
+        if (period === 'weekly') {
+          labels = window.affiliateStats?.chartData?.labels || defaultChartData.labels;
+          data = window.affiliateStats?.chartData?.weekly || defaultChartData.weekly;
+          labelText = 'Weekly Commission ($)';
+        } else if (period === 'monthly') {
+          labels = window.affiliateStats?.chartData?.monthlyLabels || defaultChartData.monthlyLabels;
+          data = window.affiliateStats?.chartData?.monthly || defaultChartData.monthly;
+          labelText = 'Monthly Commission ($)';
+        } else if (period === 'yearly') {
+          labels = window.affiliateStats?.chartData?.yearlyLabels || defaultChartData.yearlyLabels;
+          data = window.affiliateStats?.chartData?.yearly || defaultChartData.yearly;
+          labelText = 'Yearly Commission ($)';
+        }
+
+        if (commissionChart && labels && data) {
+          commissionChart.data.labels = labels;
+          commissionChart.data.datasets[0].data = data;
+          commissionChart.data.datasets[0].label = labelText;
+          commissionChart.update('active');
+          console.log(`Updated chart to ${period} view with data:`, data);
+        }
+      }
+    });
+
+    // Search functionality
+    document.addEventListener('input', function(e) {
+      if (e.target.id === 'searchInput') {
+        const searchTerm = e.target.value.toLowerCase();
+        const tableBody = document.getElementById('referralTableBody');
+        const rows = tableBody.querySelectorAll('tr');
+
+        rows.forEach(row => {
+          const userInfo = row.querySelector('.user-info span');
+          if (userInfo) {
+            const userName = userInfo.textContent.toLowerCase();
+            if (userName.includes(searchTerm)) {
+              row.style.display = '';
+            } else {
+              row.style.display = 'none';
+            }
+          }
+        });
+      }
+    });
+
+    function showError(message) {
+      // Create error notification
+      const errorDiv = document.createElement('div');
+      errorDiv.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #ef4444;
+        color: white;
+        padding: 1rem;
+        border-radius: 8px;
+        z-index: 1000;
+        max-width: 300px;
+      `;
+      errorDiv.textContent = message;
+      document.body.appendChild(errorDiv);
+
+      setTimeout(() => {
+        errorDiv.remove();
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

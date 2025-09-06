@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MitheralFX - My Bonuses</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1d1e5a;
+      --secondary: #2a2b75;
+      --accent: #ffcc00;
+      --accent-hover: #ffd633;
+      --text: #ffffff;
+      --text-secondary: #b8b9d6;
+      --success: #4caf50;
+      --warning: #ff9800;
+      --danger: #f44336;
+      --card-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      --hover-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1d1e5a 0%, #0a0b2e 100%);
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated background particles */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffcc00' fill-opacity='0.05'%3E%3Ccircle cx='20' cy='20' r='1'/%3E%3C/g%3E%3C/svg%3E");
+      animation: float 20s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .logo i {
+      color: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--warning));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--primary);
+      box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
+    }
+
+    .user-info {
+      text-align: right;
+    }
+
+    .user-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .user-tier {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2.8rem;
+      font-weight: 700;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--warning));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(255, 204, 0, 0.5);
+    }
+
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--warning));
+      border-radius: 2px;
+      box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .stats-card {
+      background: rgba(42, 43, 117, 0.8);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255, 204, 0, 0.1), rgba(255, 152, 0, 0.05));
+      pointer-events: none;
+    }
+
+    .stats-card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      color: var(--accent);
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .stat-value {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--accent);
+      text-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3.5rem;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 20px rgba(255, 204, 0, 0.2);
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .filter-sort {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .filter-sort select {
+      flex: 1;
+      padding: 1rem;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .filter-sort select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 20px rgba(255, 204, 0, 0.2);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      background: rgba(42, 43, 117, 0.6);
+      padding: 0.5rem;
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(15px);
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 1rem 1.5rem;
+      border-radius: 15px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--warning));
+      color: var(--primary);
+      box-shadow: 0 8px 25px rgba(255, 204, 0, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .bonus-card {
+      background: rgba(42, 43, 117, 0.8);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bonus-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient, linear-gradient(90deg, var(--accent), var(--warning)));
+    }
+
+    .bonus-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .bonus-card.locked {
+      opacity: 0.7;
+      position: relative;
+    }
+
+    .bonus-card.locked::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      backdrop-filter: blur(2px);
+    }
+
+    .locked-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(135deg, #f44336, #d32f2f);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 8px 25px rgba(244, 67, 54, 0.3);
+      z-index: 10;
+      text-align: center;
+      min-width: 200px;
+    }
+
+    .bonus-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    .bonus-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--gradient, linear-gradient(135deg, var(--accent), var(--warning)));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--primary);
+      box-shadow: 0 8px 25px rgba(255, 204, 0, 0.3);
+      margin-bottom: 1rem;
+    }
+
+    .bonus-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .bonus-type {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 25px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .type-deposit {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.3), rgba(76, 175, 80, 0.1));
+      color: var(--success);
+      border: 1px solid rgba(76, 175, 80, 0.3);
+    }
+
+    .type-referral {
+      background: linear-gradient(135deg, rgba(156, 39, 176, 0.3), rgba(156, 39, 176, 0.1));
+      color: #9c27b0;
+      border: 1px solid rgba(156, 39, 176, 0.3);
+    }
+
+    .type-trading {
+      background: linear-gradient(135deg, rgba(103, 58, 183, 0.3), rgba(103, 58, 183, 0.1));
+      color: #673ab7;
+      border: 1px solid rgba(103, 58, 183, 0.3);
+    }
+
+    .type-loyalty {
+      background: linear-gradient(135deg, rgba(255, 152, 0, 0.3), rgba(255, 152, 0, 0.1));
+      color: var(--warning);
+      border: 1px solid rgba(255, 152, 0, 0.3);
+    }
+
+    .bonus-amount {
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--warning));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+    }
+
+    .bonus-description {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .bonus-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .bonus-date {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .date-label {
+      color: var(--text-secondary);
+    }
+
+    .date-value {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .bonus-expiry {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-secondary);
+    }
+
+    .expiry-countdown {
+      font-weight: 700;
+      color: var(--warning);
+      background: rgba(255, 152, 0, 0.1);
+      padding: 0.2rem 0.5rem;
+      border-radius: 8px;
+    }
+
+    .bonus-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .claim-btn {
+      flex: 1;
+      background: linear-gradient(135deg, var(--accent), var(--warning));
+      color: var(--primary);
+      font-weight: 700;
+      border: none;
+      padding: 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 25px rgba(255, 204, 0, 0.3);
+    }
+
+    .claim-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(255, 204, 0, 0.4);
+    }
+
+    .claim-btn:disabled {
+      background: var(--secondary);
+      color: var(--text-secondary);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .claim-btn.locked {
+      background: linear-gradient(135deg, #757575, #616161);
+      color: var(--text-secondary);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .details-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      font-size: 1.1rem;
+    }
+
+    .details-btn:hover {
+      background: var(--accent);
+      color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 204, 0, 0.3);
+    }
+
+    .claimed-badge {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: linear-gradient(135deg, var(--success), #45a049);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 25px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+    }
+
+    .page-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .page-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .page-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--warning));
+      color: var(--primary);
+      border-color: var(--accent);
+      box-shadow: 0 8px 25px rgba(255, 204, 0, 0.3);
+    }
+
+    .toast {
+      display: none;
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--accent), var(--warning));
+      color: var(--primary);
+      padding: 1.5rem 2.5rem;
+      border-radius: 15px;
+      font-weight: 700;
+      z-index: 9999;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      font-size: 1rem;
+      animation: slideUp 0.3s ease, slideDown 0.3s ease 2.7s forwards;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      to {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+      }
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-content {
+      background: var(--secondary);
+      border-radius: 20px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+      animation: modalFadeIn 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-header {
+      padding: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(255, 204, 0, 0.1), rgba(255, 152, 0, 0.05));
+    }
+
+    .modal-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      transform: scale(1.1);
+    }
+
+    .modal-body {
+      padding: 2rem;
+    }
+
+    .modal-section {
+      margin-bottom: 2rem;
+    }
+
+    .modal-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-section h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .modal-section p {
+      line-height: 1.8;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .terms-list {
+      list-style-type: none;
+    }
+
+    .terms-list li {
+      padding-left: 2rem;
+      position: relative;
+      margin-bottom: 0.8rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .terms-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.5;
+      color: var(--accent);
+    }
+
+    .empty-state h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .empty-state p {
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+      
+      .bonus-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      .tabs {
+        flex-direction: column;
+      }
+
+      .bonus-actions {
+        flex-direction: column;
+      }
+
+      .details-btn {
+        width: 100%;
+        height: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <i class="fas fa-chart-line"></i>
+        <span>MitheralFX</span>
+      </div>
+      <div class="user-profile">
+        <div class="user-info">
+          <div class="user-name">Alex Johnson</div>
+          <div class="user-tier">VIP Gold Trader</div>
+        </div>
+        <div class="user-avatar">AJ</div>
+      </div>
+    </header>
+
+    <h1><i class="fa-solid fa-gift"></i> Premium Trading Bonuses</h1>
+
+    <div class="dashboard">
+      <div class="stats-card">
+        <h2><i class="fas fa-chart-pie"></i> Bonus Overview</h2>
+        <div class="stat-item">
+          <span class="stat-label">Available Bonuses</span>
+          <span class="stat-value" id="totalBonuses">9</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Active Bonuses</span>
+          <span class="stat-value" id="activeBonuses">6</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Locked Bonuses</span>
+          <span class="stat-value" id="lockedBonuses">3</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Total Value</span>
+          <span class="stat-value" id="totalValue">$25,050</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search bonuses by type or amount...">
+        </div>
+        <div class="filter-sort">
+          <select id="typeFilter">
+            <option value="all">All Bonus Types</option>
+            <option value="deposit">Deposit Bonuses</option>
+            <option value="referral">Referral Bonuses</option>
+            <option value="trading">Trading Bonuses</option>
+            <option value="loyalty">Loyalty Rewards</option>
+          </select>
+          <select id="sortBy">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="amount-high">Highest Value</option>
+            <option value="amount-low">Lowest Value</option>
+            <option value="expiring-soon">Expiring Soon</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button id="tabActive" class="tab-btn active" onclick="switchTab('active')">
+        <i class="fas fa-star"></i> Available Bonuses
+      </button>
+      <button id="tabHistory" class="tab-btn" onclick="switchTab('history')">
+        <i class="fas fa-history"></i> Claimed History
+      </button>
+    </div>
+
+    <div id="bonusContainer" class="bonus-grid"></div>
+
+    <div id="pagination" class="pagination"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="bonusModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Bonus Details</h2>
+        <button class="modal-close" onclick="closeModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Modal content will be dynamically inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Professional forex bonuses focused on high deposits with locked features
+    const bonuses = [
+      { 
+        id: 1, 
+        title: "50% Welcome Deposit Bonus", 
+        amount: "Up to $5,000", 
+        claimed: false, 
+        issued: "2025-09-01", 
+        expires: "2025-10-15", 
+        description: "Get 50% extra on your first deposit and start trading with additional capital. Perfect for new traders looking to maximize their initial investment.",
+        type: "deposit",
+        icon: "fa-gift",
+        gradient: "linear-gradient(135deg, #4CAF50 0%, #45a049 100%)",
+        terms: [
+          "Minimum deposit: $500",
+          "Maximum bonus: $5,000",
+          "Trading volume requirement: 15 lots",
+          "Valid for 60 days after claiming",
+          "Available on all major currency pairs",
+          "Bonus cannot be withdrawn directly"
+        ]
+      },
+      { 
+        id: 2, 
+        title: "Premium High Deposit Bonus", 
+        amount: "Up to $10,000", 
+        claimed: false, 
+        issued: "2025-09-01", 
+        expires: "2025-10-31", 
+        description: "Exclusive bonus for serious traders making substantial deposits. Get maximum capital to trade with professional-level funding.",
+        type: "deposit",
+        icon: "fa-star",
+        gradient: "linear-gradient(135deg, #2196F3 0%, #1976D2 100%)",
+        locked: true,
+        lockReason: "Requires $5,000+ deposit",
+        terms: [
+          "Minimum deposit: $5,000",
+          "40% bonus on deposits $5,000-$25,000",
+          "Maximum bonus: $10,000",
+          "Trading volume requirement: 25 lots",
+          "VIP account tier required",
+          "Priority customer support included"
+        ]
+      },
+      { 
+        id: 3, 
+        title: "30% Reload Bonus", 
+        amount: "Up to $3,000", 
+        claimed: true, 
+        issued: "2025-08-20", 
+        expires: "2025-09-20", 
+        description: "Boost your existing account with our reload bonus. Get 30% extra on any deposit above $1,000.",
+        type: "deposit",
+        icon: "fa-refresh",
+        gradient: "linear-gradient(135deg, #FF9800 0%, #F57C00 100%)",
+        terms: [
+          "Minimum deposit: $1,000",
+          "Maximum bonus: $3,000",
+          "Trading volume requirement: 12 lots",
+          "Available once per month",
+          "Existing customers only",
+          "Valid for 45 days"
+        ]
+      },
+      { 
+        id: 4, 
+        title: "Refer-a-Friend Bonus", 
+        amount: "$50 + 10%", 
+        claimed: false, 
+        issued: "2025-09-02", 
+        expires: "2025-12-31", 
+        description: "Earn $50 for each friend you refer plus 10% of their first deposit. Your friends get a special welcome bonus too!",
+        type: "referral",
+        icon: "fa-users",
+        gradient: "linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%)",
+        terms: [
+          "Friend must deposit minimum $500",
+          "$50 bonus + 10% of friend's deposit",
+          "Friend gets 20% extra welcome bonus",
+          "No limit on referrals",
+          "Both accounts must be verified",
+          "Instant credit after friend's first trade"
+        ]
+      },
+      { 
+        id: 5, 
+        title: "Elite Trader Bonus", 
+        amount: "$2,500", 
+        claimed: false, 
+        issued: "2025-09-01", 
+        expires: "2025-10-01", 
+        description: "Exclusive reward for elite traders. You've traded over 200 lots this month and earned this premium bonus.",
+        type: "trading",
+        icon: "fa-chart-line",
+        gradient: "linear-gradient(135deg, #673AB7 0%, #512DA8 100%)",
+        locked: true,
+        lockReason: "Requires 200+ lots traded",
+        terms: [
+          "Minimum 200 lots traded in 30 days",
+          "No wagering requirements",
+          "Instant withdrawal available",
+          "Calculated automatically",
+          "Includes all major and minor pairs",
+          "Elite account tier bonus"
+        ]
+      },
+      { 
+        id: 6, 
+        title: "High Stakes Protection", 
+        amount: "Up to $1,000", 
+        claimed: false, 
+        issued: "2025-09-06", 
+        expires: "2025-09-13", 
+        description: "Trade with confidence on high-impact events. Loss protection for serious traders during volatile market conditions.",
+        type: "trading",
+        icon: "fa-shield-alt",
+        gradient: "linear-gradient(135deg, #00BCD4 0%, #0097A7 100%)",
+        terms: [
+          "Available during major news events",
+          "Maximum refund: $1,000 per trade",
+          "Minimum trade size: 1.0 lots",
+          "Loss refunded as bonus credit",
+          "Valid on major currency pairs only",
+          "Refund processed within 24 hours"
+        ]
+      },
+      { 
+        id: 7, 
+        title: "VIP Platinum Cashback", 
+        amount: "$1,500", 
+        claimed: true, 
+        issued: "2025-08-15", 
+        expires: "2025-09-15", 
+        description: "Premium monthly cashback for VIP Platinum members. Based on your trading volume and account tier, earn up to 20% cashback on spreads.",
+        type: "loyalty",
+        icon: "fa-crown",
+        gradient: "linear-gradient(135deg, #FFD700 0%, #FFA000 100%)",
+        locked: true,
+        lockReason: "VIP Platinum tier required",
+        terms: [
+          "VIP Platinum tier required",
+          "20% cashback on spreads paid",
+          "Minimum $100,000 monthly volume",
+          "No wagering requirements",
+          "Paid monthly on the 15th",
+          "Immediate withdrawal available"
+        ]
+      },
+      { 
+        id: 8, 
+        title: "Professional Swap-Free", 
+        amount: "7 Days Free", 
+        claimed: false, 
+        issued: "2025-09-04", 
+        expires: "2025-09-30", 
+        description: "Extended swap-free period for professional traders. Hold positions for a full week without any swap charges.",
+        type: "trading",
+        icon: "fa-calendar-week",
+        gradient: "linear-gradient(135deg, #607D8B 0%, #455A64 100%)",
+        terms: [
+          "Valid for 7 consecutive days",
+          "All currency pairs included",
+          "Minimum account balance: $2,000",
+          "Automatic application",
+          "Professional accounts only",
+          "Available monthly"
+        ]
+      },
+      { 
+        id: 9, 
+        title: "Institutional Leverage Boost", 
+        amount: "3x Leverage", 
+        claimed: false, 
+        issued: "2025-09-05", 
+        expires: "2025-09-12", 
+        description: "Institutional-grade leverage boost for major economic announcements. Available during high-impact news events.",
+        type: "trading",
+        icon: "fa-newspaper",
+        gradient: "linear-gradient(135deg, #795548 0%, #5D4037 100%)",
+        locked: true,
+        lockReason: "Requires $10,000+ account balance",
+        terms: [
+          "Account balance minimum: $10,000",
+          "Maximum 3:1 leverage boost",
+          "NFP, FOMC, ECB events included",
+          "60-minute window around news",
+          "Major pairs only (EUR/USD, GBP/USD, USD/JPY)",
+          "Maximum position size: 10 lots"
+        ]
+      }
+    ];
+
+    // Global variables
+    let currentTab = "active";
+    let filteredBonuses = [...bonuses];
+    let currentPage = 1;
+    const itemsPerPage = 6;
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load data from localStorage if available
+      const savedBonuses = localStorage.getItem('mitheralBonuses');
+      if (savedBonuses) {
+        const parsed = JSON.parse(savedBonuses);
+        // Update claimed status
+        bonuses.forEach(bonus => {
+          const saved = parsed.find(b => b.id === bonus.id);
+          if (saved) {
+            bonus.claimed = saved.claimed;
+          }
+        });
+      }
+      
+      // Set up event listeners
+      document.getElementById('searchInput').addEventListener('input', filterBonuses);
+      document.getElementById('typeFilter').addEventListener('change', filterBonuses);
+      document.getElementById('sortBy').addEventListener('change', sortBonuses);
+      
+      // Initial render
+      updateStats();
+      filterBonuses();
+    });
+
+    // Update statistics
+    function updateStats() {
+      const total = bonuses.length;
+      const claimed = bonuses.filter(b => b.claimed).length;
+      const locked = bonuses.filter(b => b.locked).length;
+      const active = total - claimed - locked;
+      
+      // Calculate total value (realistic calculation for forex bonuses)
+      const totalValue = bonuses.reduce((sum, bonus) => {
+        let amount = 0;
+        if (bonus.amount.includes('Up to')) {
+          amount = parseFloat(bonus.amount.replace(/[^0-9.,]/g, '').replace(',', '')) || 0;
+        } else if (bonus.amount.includes('$')) {
+          amount = parseFloat(bonus.amount.replace(/[^0-9.]/g, '')) || 0;
+        } else if (bonus.amount.includes('%')) {
+          amount = 200; // Average estimate for percentage bonuses
+        } else {
+          amount = 100; // Default for non-monetary bonuses
+        }
+        return sum + amount;
+      }, 0);
+      
+      document.getElementById('totalBonuses').textContent = total;
+      document.getElementById('activeBonuses').textContent = active;
+      document.getElementById('lockedBonuses').textContent = locked;
+      document.getElementById('totalValue').textContent = `$${totalValue.toLocaleString()}`;
+    }
+
+    // Switch between tabs
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("tabActive").classList.remove("active");
+      document.getElementById("tabHistory").classList.remove("active");
+      document.getElementById(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.add("active");
+      currentPage = 1;
+      filterBonuses();
+    }
+
+    // Filter bonuses based on search and filters
+    function filterBonuses() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const typeFilter = document.getElementById('typeFilter').value;
+      
+      let filtered = bonuses.filter(bonus => {
+        const matchesTab = currentTab === "active" ? !bonus.claimed : bonus.claimed;
+        const matchesSearch = bonus.title.toLowerCase().includes(searchTerm) ||
+                             bonus.description.toLowerCase().includes(searchTerm) ||
+                             bonus.amount.toLowerCase().includes(searchTerm);
+        const matchesType = typeFilter === "all" || bonus.type === typeFilter;
+        
+        return matchesTab && matchesSearch && matchesType;
+      });
+      
+      filteredBonuses = filtered;
+      sortBonuses();
+    }
+
+    // Sort bonuses
+    function sortBonuses() {
+      const sortBy = document.getElementById('sortBy').value;
+      
+      filteredBonuses.sort((a, b) => {
+        switch(sortBy) {
+          case 'newest':
+            return new Date(b.issued) - new Date(a.issued);
+          case 'oldest':
+            return new Date(a.issued) - new Date(b.issued);
+          case 'amount-high':
+            return getNumericAmount(b.amount) - getNumericAmount(a.amount);
+          case 'amount-low':
+            return getNumericAmount(a.amount) - getNumericAmount(b.amount);
+          case 'expiring-soon':
+            return new Date(a.expires) - new Date(b.expires);
+          default:
+            return 0;
+        }
+      });
+      
+      renderBonuses();
+    }
+
+    // Extract numeric amount for sorting
+    function getNumericAmount(amount) {
+      if (amount.includes('Up to')) {
+        return parseFloat(amount.replace(/[^0-9.,]/g, '').replace(',', '')) || 0;
+      } else if (amount.includes('$')) {
+        return parseFloat(amount.replace(/[^0-9.]/g, '')) || 0;
+      } else {
+        return 0;
+      }
+    }
+
+    // Render bonuses
+    function renderBonuses() {
+      const container = document.getElementById('bonusContainer');
+      const startIndex = (currentPage - 1) * itemsPerPage;
+      const endIndex = startIndex + itemsPerPage;
+      const pageData = filteredBonuses.slice(startIndex, endIndex);
+      
+      if (pageData.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-gift"></i>
+            <h3>No bonuses available</h3>
+            <p>Check back later for new trading bonuses and special offers. We regularly add new opportunities for our valued traders.</p>
+          </div>
+        `;
+        document.getElementById('pagination').innerHTML = '';
+        return;
+      }
+      
+      container.innerHTML = pageData.map(bonus => `
+        <div class="bonus-card ${bonus.locked ? 'locked' : ''}" style="--gradient: ${bonus.gradient}">
+          ${bonus.claimed ? '<div class="claimed-badge"><i class="fas fa-check"></i> Claimed</div>' : ''}
+          ${bonus.locked ? `<div class="locked-badge"><i class="fas fa-lock"></i> ${bonus.lockReason}</div>` : ''}
+          <div class="bonus-icon" style="background: ${bonus.gradient}">
+            <i class="fas ${bonus.icon}"></i>
+          </div>
+          <div class="bonus-header">
+            <div>
+              <div class="bonus-title">${bonus.title}</div>
+              <div class="bonus-type type-${bonus.type}">${bonus.type}</div>
+            </div>
+          </div>
+          <div class="bonus-amount">${bonus.amount}</div>
+          <div class="bonus-description">${bonus.description}</div>
+          <div class="bonus-meta">
+            <div class="bonus-date">
+              <span class="date-label">Issued</span>
+              <span class="date-value">${formatDate(bonus.issued)}</span>
+            </div>
+            <div class="bonus-expiry">
+              <i class="fas fa-clock"></i>
+              <span class="expiry-countdown">${getTimeUntilExpiry(bonus.expires)}</span>
+            </div>
+          </div>
+          <div class="bonus-actions">
+            <button class="claim-btn ${bonus.locked ? 'locked' : ''}" ${bonus.claimed || bonus.locked ? 'disabled' : ''} onclick="${bonus.locked ? '' : `claimBonus(${bonus.id})`}">
+              <i class="fas ${bonus.claimed ? 'fa-check' : bonus.locked ? 'fa-lock' : 'fa-gift'}"></i>
+              ${bonus.claimed ? 'Claimed' : bonus.locked ? 'Locked' : 'Claim Now'}
+            </button>
+            <button class="details-btn" onclick="showBonusDetails(${bonus.id})">
+              <i class="fas fa-info"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      
+      renderPagination();
+    }
+
+    // Format date for display
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-US', { 
+        month: 'short', 
+        day: 'numeric', 
+        year: 'numeric' 
+      });
+    }
+
+    // Calculate time until expiry
+    function getTimeUntilExpiry(expiryDate) {
+      const now = new Date();
+      const expiry = new Date(expiryDate);
+      const diffTime = expiry - now;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      
+      if (diffDays < 0) return "Expired";
+      if (diffDays === 0) return "Expires today";
+      if (diffDays === 1) return "1 day left";
+      if (diffDays <= 7) return `${diffDays} days left`;
+      return `${Math.ceil(diffDays/7)} weeks left`;
+    }
+
+    // Render pagination
+    function renderPagination() {
+      const totalPages = Math.ceil(filteredBonuses.length / itemsPerPage);
+      const pagination = document.getElementById('pagination');
+      
+      if (totalPages <= 1) {
+        pagination.innerHTML = '';
+        return;
+      }
+      
+      let paginationHTML = '';
+      
+      // Previous button
+      if (currentPage > 1) {
+        paginationHTML += `<button class="page-btn" onclick="changePage(${currentPage - 1})"><i class="fas fa-chevron-left"></i></button>`;
+      }
+      
+      // Page numbers
+      for (let i = 1; i <= totalPages; i++) {
+        if (i === currentPage) {
+          paginationHTML += `<button class="page-btn active">${i}</button>`;
+        } else {
+          paginationHTML += `<button class="page-btn" onclick="changePage(${i})">${i}</button>`;
+        }
+      }
+      
+      // Next button
+      if (currentPage < totalPages) {
+        paginationHTML += `<button class="page-btn" onclick="changePage(${currentPage + 1})"><i class="fas fa-chevron-right"></i></button>`;
+      }
+      
+      pagination.innerHTML = paginationHTML;
+    }
+
+    // Change page
+    function changePage(page) {
+      currentPage = page;
+      renderBonuses();
+    }
+
+    // Claim bonus
+    function claimBonus(id) {
+      const bonus = bonuses.find(b => b.id === id);
+      if (!bonus || bonus.claimed) return;
+      
+      bonus.claimed = true;
+      
+      // Save to localStorage
+      localStorage.setItem('mitheralBonuses', JSON.stringify(bonuses));
+      
+      // Show success message
+      showToast(`Successfully claimed ${bonus.title}!`);
+      
+      // Update display
+      updateStats();
+      filterBonuses();
+    }
+
+    // Show bonus details modal
+    function showBonusDetails(id) {
+      const bonus = bonuses.find(b => b.id === id);
+      if (!bonus) return;
+      
+      document.getElementById('modalTitle').textContent = bonus.title;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="modal-section">
+          <h3><i class="fas fa-info-circle"></i> Bonus Information</h3>
+          <p><strong>Amount:</strong> ${bonus.amount}</p>
+          <p><strong>Type:</strong> ${bonus.type.charAt(0).toUpperCase() + bonus.type.slice(1)} Bonus</p>
+          <p><strong>Issued:</strong> ${formatDate(bonus.issued)}</p>
+          <p><strong>Expires:</strong> ${formatDate(bonus.expires)}</p>
+          <p><strong>Status:</strong> ${bonus.claimed ? 'Claimed' : 'Available'}</p>
+        </div>
+        <div class="modal-section">
+          <h3><i class="fas fa-align-left"></i> Description</h3>
+          <p>${bonus.description}</p>
+        </div>
+        <div class="modal-section">
+          <h3><i class="fas fa-list-check"></i> Terms & Conditions</h3>
+          <ul class="terms-list">
+            ${bonus.terms.map(term => `<li>${term}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+      
+      document.getElementById('bonusModal').style.display = 'flex';
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById('bonusModal').style.display = 'none';
+    }
+
+    // Show toast notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('bonusModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

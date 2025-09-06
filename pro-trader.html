@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Trader - MitheralFX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-main: #0a0b1e;
+      --bg-secondary: #151933;
+      --card-bg: #1a1f3a;
+      --btn-bg: #ffcc00;
+      --btn-hover: #ffd633;
+      --text-primary: #ffffff;
+      --text-secondary: #ffcc00;
+      --text-muted: #a0a9c9;
+      --highlight: #ffcc00;
+      --success: #10b981;
+      --danger: #ef4444;
+      --info: #3b82f6;
+      --rounded: 16px;
+      --glass: rgba(255, 255, 255, 0.05);
+      --border: #2a3050;
+      --shadow: rgba(0, 0, 0, 0.25);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 204, 0, 0.1) 0%, transparent 50%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--text-primary), var(--text-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .description {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      line-height: 1.6;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.1);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    .pro-section {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeIn 1s ease-out 0.3s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pro-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--btn-bg), #ffd633);
+      color: #000;
+      padding: 1rem 2rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: var(--rounded);
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pro-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .pro-btn:hover::before {
+      left: 100%;
+    }
+
+    .pro-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 204, 0, 0.4);
+    }
+
+    .user-stats {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 3rem;
+      animation: fadeIn 1s ease-out 0.6s both;
+    }
+
+    .user-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: 0 10px 30px var(--shadow);
+      transition: var(--transition);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .user-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .user-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--info), var(--text-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--bg-main);
+      flex-shrink: 0;
+    }
+
+    .user-info {
+      flex: 1;
+    }
+
+    .user-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .user-profit {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .user-rank {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .leaderboard-section {
+      margin-bottom: 3rem;
+      animation: fadeIn 1s ease-out 0.9s both;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 0.25rem;
+    }
+
+    .filter-tab {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--text-muted);
+    }
+
+    .filter-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .filter-tab.active {
+      background: var(--btn-bg);
+      color: #000;
+    }
+
+    .leaderboard {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      box-shadow: 0 10px 30px var(--shadow);
+    }
+
+    .leaderboard-header {
+      display: grid;
+      grid-template-columns: 60px 1fr 120px 120px 120px;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .leaderboard-row {
+      display: grid;
+      grid-template-columns: 60px 1fr 120px 120px 120px;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      align-items: center;
+      transition: var(--transition);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .leaderboard-row:last-child {
+      border-bottom: none;
+    }
+
+    .leaderboard-row:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .rank {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .rank.first {
+      color: #fbbf24;
+    }
+
+    .rank.second {
+      color: #d1d5db;
+    }
+
+    .rank.third {
+      color: #f97316;
+    }
+
+    .trader-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .trader-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--info), var(--text-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--bg-main);
+      flex-shrink: 0;
+    }
+
+    .trader-name {
+      font-weight: 600;
+    }
+
+    .trader-flag {
+      font-size: 1.2rem;
+    }
+
+    .profit-value {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .profit-value.positive {
+      color: var(--success);
+    }
+
+    .profit-value.negative {
+      color: var(--danger);
+    }
+
+    .trades-count {
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .win-rate {
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .win-rate.high {
+      color: var(--success);
+    }
+
+    .win-rate.medium {
+      color: var(--text-secondary);
+    }
+
+    .win-rate.low {
+      color: var(--danger);
+    }
+
+    .no-data {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 3rem 1rem;
+      font-size: 1.1rem;
+    }
+
+    .loading {
+      display: flex;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--btn-bg);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      animation: fadeIn 1s ease-out 1.2s both;
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        padding: 1.5rem 1rem;
+      }
+      
+      h1 { 
+        font-size: 2.5rem; 
+      }
+      
+      .description {
+        font-size: 1rem;
+      }
+      
+      .user-card {
+        padding: 1.2rem 1.5rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+      
+      .user-avatar {
+        width: 50px;
+        height: 50px;
+      }
+      
+      .user-profit {
+        font-size: 1.6rem;
+      }
+      
+      .filter-tabs {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+      
+      .filter-tab {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem 0.5rem;
+      }
+      
+      .container {
+        padding: 1rem;
+      }
+      
+      h1 { 
+        font-size: 2rem; 
+        line-height: 1.2;
+      }
+      
+      .description {
+        font-size: 0.95rem;
+        margin: 0 auto 1.5rem;
+      }
+      
+      .pro-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+        max-width: 100%;
+      }
+      
+      .user-stats {
+        margin-bottom: 2rem;
+      }
+      
+      .user-card {
+        padding: 1rem;
+        max-width: 100%;
+      }
+      
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+      }
+      
+      .user-profit {
+        font-size: 1.4rem;
+      }
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+      
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      
+      .filter-tabs {
+        align-self: stretch;
+        justify-content: center;
+      }
+      
+      .leaderboard-header,
+      .leaderboard-row {
+        grid-template-columns: 40px 1fr 80px;
+        gap: 0.5rem;
+        padding: 1rem 0.8rem;
+      }
+      
+      .trades-count,
+      .win-rate {
+        display: none;
+      }
+      
+      .trader-info {
+        gap: 0.8rem;
+      }
+      
+      .trader-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+      }
+      
+      .trader-name {
+        font-size: 0.9rem;
+      }
+      
+      .profit-value {
+        font-size: 0.85rem;
+      }
+      
+      .rank {
+        font-size: 0.9rem;
+      }
+      
+      .footer {
+        margin-top: 1.5rem;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0.5rem;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      .header {
+        margin-bottom: 2rem;
+      }
+      
+      .description {
+        font-size: 0.9rem;
+      }
+      
+      .pro-btn {
+        padding: 0.75rem 1.2rem;
+        font-size: 0.95rem;
+      }
+      
+      .user-card {
+        padding: 0.8rem;
+      }
+      
+      .user-profit {
+        font-size: 1.2rem;
+      }
+      
+      .leaderboard-header,
+      .leaderboard-row {
+        grid-template-columns: 30px 1fr 70px;
+        padding: 0.8rem 0.5rem;
+        font-size: 0.85rem;
+      }
+      
+      .trader-info {
+        gap: 0.5rem;
+      }
+      
+      .trader-avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+      }
+      
+      .trader-name {
+        font-size: 0.8rem;
+      }
+      
+      .profit-value {
+        font-size: 0.8rem;
+      }
+      
+      .filter-tab {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Top Trader</h1>
+      <p class="description">
+        Traders with the highest profit history. This list updates 
+        <span class="live-indicator">
+          <span class="live-dot"></span>
+          <span>live</span>
+        </span>
+      </p>
+    </div>
+
+    <div class="pro-section">
+      <a href="pro-reg.html" class="pro-btn">
+        <i class="fas fa-rocket"></i>
+        <span>Become A Pro!</span>
+      </a>
+    </div>
+
+    <div class="user-stats">
+      <div class="user-card">
+        <div class="user-avatar" id="userAvatar">-</div>
+        <div class="user-info">
+          <div class="user-label">Your Profit</div>
+          <div class="user-profit" id="userProfit">$0.00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="leaderboard-section">
+      <div class="section-header">
+        <h2>Top 20 Traders</h2>
+        <div class="filter-tabs">
+          <div class="filter-tab active" data-filter="all">All Time</div>
+          <div class="filter-tab" data-filter="monthly">Monthly</div>
+          <div class="filter-tab" data-filter="weekly">Weekly</div>
+        </div>
+      </div>
+
+      <div class="leaderboard" id="leaderboard">
+        <div class="leaderboard-header">
+          <div>Rank</div>
+          <div>Trader</div>
+          <div>Profit</div>
+          <div>Trades</div>
+          <div>Win Rate</div>
+        </div>
+        <div class="loading">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Leaderboard updates every 60 seconds</p>
+    </div>
+  </div>
+
+  <script>
+    const traders = [
+      { name: "Alex Johnson", profit: 995000.00, trades: 4250, winRate: 92, country: "us", lastUpdate: Date.now() },
+      { name: "Robert Williams", profit: 987600.25, trades: 4100, winRate: 90, country: "us", lastUpdate: Date.now() },
+      { name: "Jennifer Davis", profit: 875400.75, trades: 3980, winRate: 88, country: "us", lastUpdate: Date.now() },
+      { name: "Sarah Wilson", profit: 826530.00, trades: 3650, winRate: 87, country: "us", lastUpdate: Date.now() },
+      { name: "Michael Brown", profit: 798420.30, trades: 3540, winRate: 85, country: "us", lastUpdate: Date.now() },
+      { name: "Emma Martinez", profit: 754310.90, trades: 3320, winRate: 84, country: "us", lastUpdate: Date.now() },
+      { name: "David Miller", profit: 732200.60, trades: 3210, winRate: 83, country: "us", lastUpdate: Date.now() },
+      { name: "James Anderson", profit: 721900.40, trades: 3150, winRate: 82, country: "us", lastUpdate: Date.now() },
+      { name: "Lisa Taylor", profit: 710800.20, trades: 3080, winRate: 81, country: "us", lastUpdate: Date.now() },
+      { name: "Christopher Moore", profit: 698700.80, trades: 3020, winRate: 80, country: "us", lastUpdate: Date.now() },
+      { name: "William Garcia", profit: 687650.45, trades: 2980, winRate: 79, country: "us", lastUpdate: Date.now() },
+      { name: "Ashley Rodriguez", profit: 676540.90, trades: 2920, winRate: 78, country: "us", lastUpdate: Date.now() },
+      { name: "Kevin Lopez", profit: 665430.75, trades: 2880, winRate: 77, country: "us", lastUpdate: Date.now() },
+      { name: "Michelle Lee", profit: 660320.60, trades: 2850, winRate: 76, country: "us", lastUpdate: Date.now() },
+      { name: "Daniel Walker", profit: 655210.45, trades: 2820, winRate: 75, country: "us", lastUpdate: Date.now() },
+      { name: "Amanda Hall", profit: 652100.30, trades: 2800, winRate: 74, country: "us", lastUpdate: Date.now() },
+      { name: "Ryan Young", profit: 649900.15, trades: 2780, winRate: 73, country: "us", lastUpdate: Date.now() },
+      { name: "Jessica King", profit: 647800.90, trades: 2760, winRate: 72, country: "us", lastUpdate: Date.now() },
+      { name: "Brandon Wright", profit: 646700.75, trades: 2740, winRate: 71, country: "us", lastUpdate: Date.now() },
+      { name: "Stephanie Scott", profit: 645000.00, trades: 2720, winRate: 70, country: "us", lastUpdate: Date.now() }
+    ];
+
+    // Country flag emojis
+    const countryFlags = {
+      "us": "🇺🇸"
+    };
+
+    const leaderboard = document.getElementById('leaderboard');
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    let currentFilter = 'all';
+
+    // Current user data
+    let currentUser = {
+      firstName: null,
+      liveBalance: 0,
+      totalProfit: 0
+    };
+
+    // Load user data from API
+    async function loadUserData() {
+      try {
+        const token = localStorage.getItem('authToken');
+        if (token) {
+          const response = await fetch('/api/user/profile', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (response.ok) {
+            const userData = await response.json();
+            currentUser.firstName = userData.firstName;
+            currentUser.liveBalance = userData.balance?.live || 0;
+            currentUser.totalProfit = userData.totalProfit || 0;
+            
+            updateUserStats();
+          }
+        }
+      } catch (error) {
+        console.log('Could not load user data:', error);
+        updateUserStats();
+      }
+    }
+
+    // Update user stats display
+    function updateUserStats() {
+      const userAvatar = document.getElementById('userAvatar');
+      const userProfit = document.getElementById('userProfit');
+      
+      if (currentUser.firstName) {
+        userAvatar.textContent = currentUser.firstName.charAt(0).toUpperCase();
+      }
+      
+      const profit = currentUser.liveBalance;
+      userProfit.textContent = `$${profit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+
+    function initLeaderboard() {
+      // Load user data first
+      loadUserData();
+      
+      setTimeout(() => {
+        renderLeaderboard(traders);
+        
+        setInterval(() => {
+          updateTraderProfits();
+          renderLeaderboard(traders);
+        }, 60000);
+      }, 1500);
+    }
+
+    function renderLeaderboard(data) {
+      let html = `
+        <div class="leaderboard-header">
+          <div>Rank</div>
+          <div>Trader</div>
+          <div>Profit</div>
+          <div>Trades</div>
+          <div>Win Rate</div>
+        </div>
+      `;
+
+      if (data.length === 0) {
+        html += '<div class="no-data">No Active Pro Trader</div>';
+      } else {
+        // Show only top 20
+        data.slice(0, 20).forEach((trader, index) => {
+          const rankClass = index === 0 ? 'first' : index === 1 ? 'second' : index === 2 ? 'third' : '';
+          const profitClass = trader.profit >= 0 ? 'positive' : 'negative';
+          const winRateClass = trader.winRate >= 75 ? 'high' : trader.winRate >= 60 ? 'medium' : 'low';
+          
+          html += `
+            <div class="leaderboard-row">
+              <div class="rank ${rankClass}">#${index + 1}</div>
+              <div class="trader-info">
+                <div class="trader-avatar">${trader.name.charAt(0)}</div>
+                <div class="trader-name">${trader.name}</div>
+                <div class="trader-flag">${countryFlags[trader.country] || '🌐'}</div>
+              </div>
+              <div class="profit-value ${profitClass}">$${trader.profit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+              <div class="trades-count">${trader.trades}</div>
+              <div class="win-rate ${winRateClass}">${trader.winRate}%</div>
+            </div>
+          `;
+        });
+      }
+
+      leaderboard.innerHTML = html;
+    }
+
+    // Update trader profits (simulate live changes)
+    function updateTraderProfits() {
+      traders.forEach(trader => {
+        // Every 6 hours, increase by $2000+
+        const now = Date.now();
+        const lastUpdate = trader.lastUpdate || now;
+        const timeDiff = now - lastUpdate;
+        
+        if (timeDiff >= 21600000) { // 6 hours in milliseconds
+          const increase = 2000 + (Math.random() * 3000); // $2000-$5000
+          trader.profit += increase;
+          trader.lastUpdate = now;
+        }
+        
+        // Random smaller changes every minute
+        const changePercent = (Math.random() * 4 - 2) / 100;
+        trader.profit = trader.profit * (1 + changePercent);
+        
+        // Randomly increase trade count
+        if (Math.random() > 0.7) {
+          trader.trades += 1;
+        }
+        
+        // Slightly adjust win rate
+        if (Math.random() > 0.8) {
+          const change = Math.random() > 0.5 ? 1 : -1;
+          trader.winRate = Math.max(40, Math.min(95, trader.winRate + change));
+        }
+      });
+      
+      // Sort by profit
+      traders.sort((a, b) => b.profit - a.profit);
+      
+    }
+
+    // Filter tabs
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentFilter = tab.dataset.filter;
+        
+        // Show loading
+        leaderboard.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+        
+        // Simulate loading data
+        setTimeout(() => {
+          // For demo purposes, we'll use the same data with slight variations
+          let filteredData = [...traders];
+          
+          if (currentFilter === 'monthly') {
+            // Show only top 5 with reduced profits
+            filteredData = traders.slice(0, 5).map(trader => ({
+              ...trader,
+              profit: trader.profit * 0.3,
+              trades: Math.floor(trader.trades * 0.4)
+            }));
+          } else if (currentFilter === 'weekly') {
+            // Show only top 3 with further reduced profits
+            filteredData = traders.slice(0, 3).map(trader => ({
+              ...trader,
+              profit: trader.profit * 0.1,
+              trades: Math.floor(trader.trades * 0.2)
+            }));
+          }
+          
+          renderLeaderboard(filteredData);
+        }, 800);
+      });
+    });
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', initLeaderboard);
+  </script>
+</body>
+</html>
